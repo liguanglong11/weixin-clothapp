@@ -1,166 +1,117 @@
 <view class="explore page-with-tabbar">
   <view class="explore-head page-body">
-    <text class="eyebrow">THE WARDROBE / 衣橱漫游</text>
-    <text class="explore-title serif">今天，穿去哪？</text>
-    <text class="explore-desc">从海边日落走到城市街角，挑一件陪你出门的衣服。</text>
+    <text class="eyebrow">THE WARDROBE / 当季衣橱</text>
+    <text class="explore-title serif">本期衣橱</text>
+    <text class="explore-desc">{{totalCount}} 件可租造型，按次租赁。挑一件喜欢的，慢慢看下去。</text>
   </view>
 
-  <view class="search-wrap page-body">
-    <view class="search">
-      <image class="search__icon" src="/assets/icons/search.png" mode="aspectFit" aria-hidden="{{true}}" />
-      <input
-        class="search__input"
-        value="{{query}}"
-        placeholder="搜名字、场景或材质"
-        placeholder-class="search__placeholder"
-        confirm-type="search"
-        maxlength="30"
-        bindinput="onSearchInput"
-        bindconfirm="onSearchConfirm"
-        aria-label="搜索商品"
-      />
-      <button
-        wx:if="{{query}}"
-        class="search__clear"
-        bindtap="onClearSearch"
-        hover-class="search__clear--pressed"
-        aria-label="清空搜索"
-      >×</button>
-    </view>
-  </view>
-
-  <view class="category-wrap">
-    <scroll-view class="category-scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
-      <view class="category-list">
+  <view class="filter">
+    <scroll-view class="filter__scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="filter__list">
         <button
           wx:for="{{categories}}"
           wx:key="id"
-          class="category-chip {{activeCategory == item.id ? 'category-chip--active' : ''}}"
+          class="category-tab {{activeCategory == item.id ? 'category-tab--active' : ''}}"
           data-id="{{item.id}}"
           bindtap="onCategoryTap"
-          hover-class="category-chip--pressed"
+          hover-class="category-tab--pressed"
           aria-label="筛选分类 {{item.name}}，{{item.count}} 件"
         >
-          <text class="category-chip__name">{{item.name}}</text>
-          <text class="category-chip__count">{{item.count}}</text>
+          <text class="category-tab__name">{{item.name}}</text>
+          <text class="category-tab__count">{{item.count}}</text>
         </button>
       </view>
     </scroll-view>
   </view>
 
-  <view class="result-meta page-body">
-    <view class="result-meta__left">
-      <text class="eyebrow">CURATED FOR YOU</text>
-      <text class="result-count">{{resultSummary}}</text>
-    </view>
+  <view class="result-bar page-body">
+    <text class="result-bar__count">{{activeCategoryName}} · {{resultCount}} 件</text>
     <button
       class="sort-button"
       bindtap="onSortTap"
       hover-class="sort-button--pressed"
       aria-label="当前排序：{{sortLabel}}，点击更改"
     >
-      <text>{{sortLabel}}</text>
+      <text class="sort-button__label">排序</text>
+      <text class="sort-button__value">{{sortLabel}}</text>
       <text class="sort-button__mark">⌄</text>
     </button>
   </view>
 
-  <view wx:if="{{hasActiveFilter}}" class="filter-note page-body">
-    <text class="filter-note__text">正在看：{{activeFilterSummary}}</text>
-    <button class="filter-note__clear" bindtap="onResetFilters" hover-class="pressed">清除</button>
-  </view>
-
-  <view wx:if="{{hasResults}}" class="results page-body">
-    <view wx:if="{{lead}}" class="lead-wrap">
-      <view
-        class="lead"
-        data-id="{{lead.id}}"
-        bindtap="onLeadTap"
-        hover-class="lead--pressed"
-        hover-stay-time="80"
-        aria-role="button"
-        aria-label="查看 {{lead.name}} 详情"
-      >
-        <view class="lead__media">
-          <image
-            wx:if="{{!leadFailed}}"
-            class="lead__image"
-            src="{{lead.cover}}"
-            mode="aspectFill"
-            binderror="onLeadImageError"
-          />
-          <view wx:else class="lead__fallback image-fallback">
-            <text class="image-fallback__mark">ISOLA</text>
-            <text>影像暂缺</text>
-          </view>
-          <view class="lead__veil"></view>
-          <text class="lead__flag">FIRST LOOK / 第一眼</text>
-          <text class="lead__no">{{lead.displayNo}}</text>
+  <view wx:if="{{hasResults}}" class="looks page-body">
+    <view
+      wx:for="{{looks}}"
+      wx:key="id"
+      class="look look--{{item.layout}}"
+      data-id="{{item.id}}"
+      bindtap="onLookTap"
+      hover-class="look--pressed"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="查看 {{item.name}} 详情"
+    >
+      <view class="look__media">
+        <image
+          wx:if="{{!item.imageFailed}}"
+          class="look__image"
+          src="{{item.cover}}"
+          mode="aspectFill"
+          lazy-load="{{true}}"
+          data-index="{{index}}"
+          binderror="onLookImageError"
+        />
+        <view wx:else class="look__fallback image-fallback">
+          <text class="image-fallback__mark">ISOLA</text>
+          <text>影像暂缺</text>
         </view>
-        <view class="lead__info">
-          <text class="lead__category">{{lead.categoryName}}</text>
-          <text class="lead__name serif">{{lead.name}}</text>
-          <view class="lead__bottom">
-            <view class="lead__price-line">
-              <text class="lead__price-symbol">¥</text><text class="lead__price">{{lead.rentalPrice}}</text><text class="lead__unit"> / {{lead.priceUnit}}</text>
-            </view>
-            <text class="lead__link">查看造型 →</text>
+      </view>
+      <view class="look__body">
+        <view class="look__meta">
+          <text class="look__no">{{item.displayNo}}</text>
+          <view class="look__rule"></view>
+          <text class="look__category">{{item.categoryName}}</text>
+          <text wx:if="{{item.isEditorPick}}" class="look__pick">编辑精选</text>
+        </view>
+        <text class="look__name serif">{{item.name}}</text>
+        <text class="look__excerpt">{{item.excerpt}}</text>
+        <view class="look__foot">
+          <view class="look__price-line">
+            <text class="look__price-symbol">¥</text><text class="look__price">{{item.rentalPrice}}</text><text class="look__unit"> / {{item.priceUnit}}</text>
+          </view>
+          <view class="look__link">
+            <text>查看造型</text>
+            <text class="look__link-arrow">→</text>
           </view>
         </view>
       </view>
     </view>
 
-    <view wx:if="{{leftColumn.length || rightColumn.length}}" class="results__grid">
-      <view class="results__column">
-        <product-tile
-          wx:for="{{leftColumn}}"
-          wx:key="id"
-          product="{{item}}"
-          variant="{{item.variant}}"
-          index-label="{{item.displayNo}}"
-          offset-top="{{item.offsetTop}}"
-          bind:select="onProductSelect"
-        />
-      </view>
-      <view class="results__column">
-        <product-tile
-          wx:for="{{rightColumn}}"
-          wx:key="id"
-          product="{{item}}"
-          variant="{{item.variant}}"
-          index-label="{{item.displayNo}}"
-          offset-top="{{item.offsetTop}}"
-          bind:select="onProductSelect"
-        />
-      </view>
-    </view>
-
-    <view class="results__end">
-      <view class="results__end-line"></view>
+    <view class="looks__end">
+      <view class="looks__end-line"></view>
       <text>THE END OF THIS EDIT</text>
-      <view class="results__end-line"></view>
+      <view class="looks__end-line"></view>
     </view>
   </view>
 
   <empty-state
     wx:else
-    eyebrow="NO LOOK FOUND"
-    title="没有找到这件衣服"
-    description="换个关键词，或把分类放宽一点试试。衣橱里也许还有别的惊喜。"
-    action-label="清空搜索与筛选"
+    eyebrow="AN EMPTY PAGE"
+    title="这一辑暂时是空的"
+    description="换一个分类看看，衣橱里还有别的造型在等你。"
+    action-label="查看全部衣橱"
     bind:action="onEmptyAction"
   />
 
   <view wx:if="{{sortVisible}}" class="sort-layer">
     <view class="sort-layer__mask" bindtap="closeSort" catchtouchmove="noop"></view>
     <view class="sort-layer__panel" catchtouchmove="noop" aria-role="dialog" aria-label="排序方式">
-      <view class="sort-layer__handle"></view>
-      <view class="sort-layer__heading">
-        <view class="sort-layer__heading-copy">
-          <text class="eyebrow">SORT BY / 排序方式</text>
-          <text class="sort-layer__title serif">换一种看法</text>
-        </view>
-        <button class="sort-layer__close" bindtap="closeSort" aria-label="关闭排序面板">×</button>
+      <view class="sort-layer__top">
+        <text class="eyebrow">SORT BY / 排序</text>
+        <button class="sort-layer__close" bindtap="closeSort" aria-label="关闭排序面板">
+          <image class="sort-layer__close-icon" src="/assets/icons/close.png" mode="aspectFit" aria-hidden="{{true}}" />
+        </button>
       </view>
+      <text class="sort-layer__title serif">换一种看法</text>
       <view class="sort-layer__options">
         <button
           wx:for="{{sortOptions}}"
@@ -171,11 +122,18 @@
           hover-class="sort-option--pressed"
           aria-label="按{{item.label}}排序，{{item.description}}"
         >
+          <text class="sort-option__no">0{{index + 1}}</text>
           <view class="sort-option__copy">
             <text class="sort-option__label">{{item.label}}</text>
             <text class="sort-option__desc">{{item.description}}</text>
           </view>
-          <text class="sort-option__check">{{sort == item.value ? '✓' : ''}}</text>
+          <image
+            wx:if="{{sort == item.value}}"
+            class="sort-option__check"
+            src="/assets/icons/check.png"
+            mode="aspectFit"
+            aria-hidden="{{true}}"
+          />
         </button>
       </view>
     </view>

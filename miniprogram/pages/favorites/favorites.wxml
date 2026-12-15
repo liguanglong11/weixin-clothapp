@@ -5,7 +5,7 @@
       <text class="favorites-title serif">收藏</text>
       <text wx:if="{{loaded}}" class="favorites-count">{{count}} 件</text>
     </view>
-    <text class="favorites-desc">喜欢的先放在这里，稍后再决定今天穿哪件。</text>
+    <text class="favorites-desc">喜欢的留在这里，等一个想出门的下午。</text>
   </view>
 
   <block wx:if="{{loaded}}">
@@ -36,11 +36,13 @@
               <text class="image-fallback__mark">ISOLA</text>
               <text>影像暂缺</text>
             </view>
-            <text class="saved__no">{{item.displayNo}}</text>
           </view>
 
           <view class="saved__info">
-            <text class="saved__category">{{item.categoryName}}</text>
+            <view class="saved__meta">
+              <text class="saved__no">{{item.displayNo}}</text>
+              <text class="saved__category">{{item.categoryName}}</text>
+            </view>
             <text class="saved__name serif">{{item.name}}</text>
             <view class="saved__price-line">
               <text class="saved__price-symbol">¥</text><text class="saved__price">{{item.rentalPrice}}</text><text class="saved__unit"> / {{item.priceUnit}}</text>

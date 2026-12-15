@@ -7,10 +7,10 @@ const { syncTabBar, setTabBarHidden } = require('../../utils/tabbar.js');
 Page({
   data: {
     brand: content.brand,
+    editorial: content.editorial,
     favoriteCount: 0,
     productCount: content.products.length,
-    contactVisible: false,
-    version: '0.1.0'
+    contactVisible: false
   },
 
   onShow() {

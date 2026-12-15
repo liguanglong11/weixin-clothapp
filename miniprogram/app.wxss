@@ -64,7 +64,40 @@ button::after {
 }
 
 .eyebrow--light {
-  color: rgba(250, 247, 240, 0.68);
+  color: var(--color-on-dark-muted);
+}
+
+.section-marker {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  width: 100%;
+  color: var(--color-muted);
+}
+
+.section-marker__no {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-family: var(--font-latin);
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.section-marker__line {
+  flex: 1;
+  min-width: 24rpx;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.section-marker__label {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 19rpx;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
 }
 
 .page-body {
@@ -96,9 +129,7 @@ button::after {
   justify-content: center;
   flex-direction: column;
   color: var(--color-muted);
-  background:
-    linear-gradient(135deg, rgba(23, 60, 56, 0.05) 0%, rgba(23, 60, 56, 0) 46%),
-    var(--color-paper-deep);
+  background: var(--color-paper-deep);
   font-size: 22rpx;
   letter-spacing: 0.08em;
 }

@@ -19,15 +19,15 @@
 .favorites-title {
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 66rpx;
+  font-size: 68rpx;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: 0.02em;
 }
 
 .favorites-count {
   flex: 0 0 auto;
-  color: var(--color-muted);
+  color: var(--color-accent);
   font-family: var(--font-latin);
   font-size: 23rpx;
   line-height: 1.4;
@@ -36,21 +36,22 @@
 
 .favorites-desc {
   display: block;
-  margin-top: 16rpx;
-  color: var(--color-muted);
+  max-width: 560rpx;
+  margin-top: 14rpx;
+  color: var(--color-ink-2);
   font-size: 26rpx;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .saved-list {
-  margin-top: 14rpx;
+  margin-top: 22rpx;
 }
 
 .saved {
   display: flex;
   align-items: stretch;
-  margin-right: 32rpx;
-  margin-left: 32rpx;
+  margin-right: 36rpx;
+  margin-left: 36rpx;
   padding: 30rpx 0;
   border-top: 1px solid var(--color-line);
   color: var(--color-ink);
@@ -70,7 +71,6 @@
   width: 224rpx;
   height: 280rpx;
   overflow: hidden;
-  border-radius: var(--radius-s);
   background: var(--color-paper-deep);
 }
 
@@ -89,27 +89,28 @@
   font-size: 21rpx;
 }
 
-.saved__no {
-  position: absolute;
-  bottom: 14rpx;
-  left: 14rpx;
-  padding: 4rpx 12rpx;
-  border-radius: var(--radius-pill);
-  background: rgba(14, 33, 30, 0.6);
-  color: #FAF7F0;
-  font-family: var(--font-latin);
-  font-size: 19rpx;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-}
-
 .saved__info {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding: 4rpx 0 2rpx 26rpx;
+  padding: 2rpx 0 2rpx 26rpx;
+}
+
+.saved__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.saved__no {
+  flex: 0 0 auto;
+  color: var(--color-accent);
+  font-family: var(--font-latin);
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
 }
 
 .saved__category {
@@ -125,7 +126,7 @@
   margin-top: 8rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 35rpx;
+  font-size: 36rpx;
   font-weight: 600;
   line-height: 1.35;
 }
@@ -164,8 +165,9 @@
 }
 
 .saved__view {
-  color: var(--color-ink-2);
+  color: var(--color-accent);
   font-size: 22rpx;
+  font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -176,7 +178,7 @@
   justify-content: center;
   flex: 0 0 auto;
   min-height: 88rpx;
-  padding: 0 6rpx 0 18rpx;
+  padding: 0 2rpx 0 14rpx;
   color: var(--color-muted);
   font-size: 22rpx;
   line-height: 1.2;
@@ -185,13 +187,13 @@
 }
 
 .saved__remove--pressed {
-  color: var(--color-coral);
+  color: var(--color-accent);
   opacity: 0.75;
 }
 
 .favorites__foot {
-  padding-top: 30rpx;
-  padding-bottom: 30rpx;
+  padding-top: 26rpx;
+  padding-bottom: 28rpx;
   color: var(--color-muted);
   font-size: 22rpx;
   line-height: 1.7;

@@ -1,74 +1,93 @@
 <view class="profile page-with-tabbar">
-  <view class="profile-hero">
-    <view class="profile-hero__orbit"></view>
-    <view class="profile-hero__top page-body">
-      <text class="eyebrow eyebrow--light">A QUIET CORNER / 我的</text>
-      <view class="profile-hero__row">
-        <view class="profile-hero__copy">
-          <text class="profile-hero__title serif">你好，</text>
-          <text class="profile-hero__title serif">新朋友。</text>
-          <text class="profile-hero__sub">访客体验 · 无需登录</text>
-        </view>
-        <view class="profile-seal">
-          <text class="profile-seal__top">ISOLA</text>
-          <text class="profile-seal__main serif">屿</text>
-          <text class="profile-seal__bottom">EST. 2026</text>
-        </view>
+  <view class="colophon page-body">
+    <view class="colophon__meta">
+      <text class="eyebrow">ISOLA EDITORIAL / 读者存根</text>
+      <text class="colophon__edition">{{editorial.issue.label}} · {{editorial.issue.year}}</text>
+    </view>
+    <text class="colophon__title serif">屿光编辑部</text>
+    <text class="colophon__deck">一本关于借衣、穿衣与出门的夏日小书。</text>
+    <view class="colophon__reader">
+      <view class="colophon__reader-copy">
+        <text class="colophon__reader-label">本册读者</text>
+        <text class="colophon__reader-name serif">新朋友</text>
+      </view>
+      <view class="colophon__reader-meta">
+        <text>访客体验</text>
+        <text>无需登录</text>
       </view>
     </view>
-    <view class="profile-stats page-body">
+  </view>
+
+  <view class="obi">
+    <view class="obi__inner page-body">
+      <text class="obi__overline">BOOK JACKET / 腰封</text>
+      <text class="obi__title serif">{{brand.tagline}}</text>
+      <text class="obi__meta">{{brand.name}} {{brand.nameEn}} · {{editorial.issue.season}}</text>
+    </view>
+  </view>
+
+  <view class="profile-body page-body">
+    <view class="reader-stats">
       <button
         class="stat"
         bindtap="goFavorites"
         hover-class="stat--pressed"
         aria-label="查看收藏，共 {{favoriteCount}} 件"
       >
-        <text class="stat__no">{{favoriteCount}}</text>
-        <text class="stat__label">件收藏</text>
+        <text class="stat__label">我的收藏</text>
+        <text class="stat__value">{{favoriteCount}}</text>
+        <text class="stat__sub">回到心动清单</text>
       </button>
-      <view class="stat-divider"></view>
       <button
         class="stat"
         bindtap="goExplore"
         hover-class="stat--pressed"
         aria-label="进入探索衣橱，共 {{productCount}} 件"
       >
-        <text class="stat__no">{{productCount}}</text>
-        <text class="stat__label">件演示衣橱</text>
+        <text class="stat__label">可租衣橱</text>
+        <text class="stat__value">{{productCount}}</text>
+        <text class="stat__sub">查看本期造型</text>
       </button>
     </view>
-  </view>
 
-  <view class="profile-body page-body">
     <view class="profile-note">
-      <text>这是一个本地交互原型。无需登录，你的收藏只保存在当前设备。</text>
+      <text class="profile-note__mark">READER'S NOTE / 读者须知</text>
+      <text class="profile-note__text">这是一本本地交互样书。无需登录，收藏只保存在当前设备。</text>
     </view>
 
-    <view class="profile-menu">
-      <button
-        class="menu-row"
-        bindtap="goFavorites"
-        hover-class="menu-row--pressed"
-        aria-label="打开我的收藏"
-      >
-        <view class="menu-row__copy">
-          <text class="menu-row__title">我的收藏</text>
-          <text class="menu-row__sub">回到心动清单</text>
-        </view>
-        <text class="menu-row__arrow">→</text>
-      </button>
-      <button
-        class="menu-row"
-        bindtap="openContact"
-        hover-class="menu-row--pressed"
-        aria-label="联系屿光，查看手机号与微信号"
-      >
-        <view class="menu-row__copy">
-          <text class="menu-row__title">联系屿光</text>
-          <text class="menu-row__sub">手机号与微信号</text>
-        </view>
-        <text class="menu-row__arrow">→</text>
-      </button>
+    <view class="contents">
+      <view class="contents__head">
+        <text class="eyebrow">CONTENTS / 目录</text>
+        <text class="contents__no">01 — 02</text>
+      </view>
+      <view class="contents__list">
+        <button
+          class="menu-row"
+          bindtap="goFavorites"
+          hover-class="menu-row--pressed"
+          aria-label="打开我的收藏"
+        >
+          <text class="menu-row__no">01</text>
+          <view class="menu-row__copy">
+            <text class="menu-row__title serif">我的收藏</text>
+            <text class="menu-row__sub">回到心动清单</text>
+          </view>
+          <text class="menu-row__arrow">→</text>
+        </button>
+        <button
+          class="menu-row"
+          bindtap="openContact"
+          hover-class="menu-row--pressed"
+          aria-label="联系屿光，查看手机号与微信号"
+        >
+          <text class="menu-row__no">02</text>
+          <view class="menu-row__copy">
+            <text class="menu-row__title serif">联系屿光</text>
+            <text class="menu-row__sub">手机号与微信号</text>
+          </view>
+          <text class="menu-row__arrow">→</text>
+        </button>
+      </view>
     </view>
 
     <view class="guide">
@@ -85,19 +104,25 @@
     </view>
 
     <view class="about">
-      <text class="eyebrow">ABOUT ISOLA / 关于屿光</text>
+      <text class="eyebrow">FROM THE EDITORS / 封底手记</text>
       <text class="about__title serif">{{brand.tagline}}</text>
       <text class="about__text">{{brand.intro}}</text>
       <text class="about__policy">{{brand.rentalPolicy}}</text>
+      <view class="about__credit">
+        <text class="about__credit-label">编辑</text>
+        <text class="about__credit-name">屿光编辑部</text>
+        <text class="about__credit-issue">{{editorial.issue.label}} · {{editorial.issue.year}} 夏</text>
+      </view>
     </view>
 
     <view class="profile-footer">
       <text>{{brand.name}} {{brand.nameEn}}</text>
-      <text>LOCAL PROTOTYPE · v{{version}}</text>
+      <text>DEMO EDITION · P0.1</text>
     </view>
   </view>
 
   <contact-sheet
+    id="contactSheet"
     visible="{{contactVisible}}"
     brand="{{brand}}"
     bind:close="closeContact"

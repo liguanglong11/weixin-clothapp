@@ -1,22 +1,25 @@
 <view wx:if="{{visible}}" class="contact">
   <view class="contact__mask" bindtap="handleMaskTap" catchtouchmove="noop"></view>
   <view class="contact__panel" catchtouchmove="noop" aria-role="dialog" aria-label="联系商家面板">
-    <view class="contact__handle"></view>
-
     <view class="contact__heading">
       <view class="contact__heading-copy">
-        <text class="eyebrow">LET'S TALK / 联系商家</text>
+        <text class="eyebrow">CONTACT / 联系商家</text>
         <text class="contact__title serif">和屿光聊聊这件衣服</text>
       </view>
-      <button class="contact__close" bindtap="handleClose" aria-label="关闭联系商家面板">×</button>
+      <button class="contact__close" bindtap="handleClose" aria-label="关闭联系商家面板">
+        <image class="contact__close-icon" src="/assets/icons/close.png" mode="aspectFit" aria-hidden="{{true}}" />
+      </button>
     </view>
 
-    <text class="contact__lead">把款式、日期和尺码告诉商家，确认档期后再继续。当前为本地原型，不支持在线支付。</text>
+    <text class="contact__lead">复制手机号或微信号，和商家确认款式、档期与尺码。当前为本地演示，不支持在线支付。</text>
 
     <view class="contact__rows">
       <view class="contact__row">
         <view class="contact__meta">
-          <text class="contact__label">商家手机号</text>
+          <view class="contact__label-row">
+            <image class="contact__icon" src="/assets/icons/phone.png" mode="aspectFit" aria-hidden="{{true}}" />
+            <text class="contact__label">商家手机号</text>
+          </view>
           <text class="contact__value">{{brand.contact.phoneDisplay}}</text>
         </view>
         <button
@@ -26,11 +29,22 @@
           data-value="{{brand.contact.phone}}"
           hover-class="contact__copy-btn--pressed"
           aria-label="复制商家手机号"
-        >{{copiedField == 'phone' ? '已复制' : '复制'}}</button>
+        >
+          <image
+            class="contact__copy-icon"
+            src="{{copiedField == 'phone' ? '/assets/icons/check.png' : '/assets/icons/copy.png'}}"
+            mode="aspectFit"
+            aria-hidden="{{true}}"
+          />
+          <text class="contact__copy-text">{{copiedField == 'phone' ? '已复制' : '复制'}}</text>
+        </button>
       </view>
       <view class="contact__row">
         <view class="contact__meta">
-          <text class="contact__label">商家微信号</text>
+          <view class="contact__label-row">
+            <image class="contact__icon" src="/assets/icons/wechat.png" mode="aspectFit" aria-hidden="{{true}}" />
+            <text class="contact__label">商家微信号</text>
+          </view>
           <text class="contact__value contact__value--wechat">{{brand.contact.wechat}}</text>
         </view>
         <button
@@ -40,7 +54,15 @@
           data-value="{{brand.contact.wechat}}"
           hover-class="contact__copy-btn--pressed"
           aria-label="复制商家微信号"
-        >{{copiedField == 'wechat' ? '已复制' : '复制'}}</button>
+        >
+          <image
+            class="contact__copy-icon"
+            src="{{copiedField == 'wechat' ? '/assets/icons/check.png' : '/assets/icons/copy.png'}}"
+            mode="aspectFit"
+            aria-hidden="{{true}}"
+          />
+          <text class="contact__copy-text">{{copiedField == 'wechat' ? '已复制' : '复制'}}</text>
+        </button>
       </view>
     </view>
 

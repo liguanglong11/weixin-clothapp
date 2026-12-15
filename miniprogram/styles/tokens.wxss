@@ -1,19 +1,18 @@
 page {
   /* 颜色 */
-  --color-paper: #F4EFE5;
-  --color-paper-soft: #FAF7F0;
-  --color-paper-deep: #E8DFD0;
-  --color-ink: #173C38;
-  --color-ink-2: #2E554E;
-  --color-muted: #72766B;
-  --color-line: rgba(23, 60, 56, 0.16);
-  --color-line-strong: rgba(23, 60, 56, 0.34);
-  --color-coral: #C96649;
-  --color-coral-soft: #EAC7B9;
-  --color-sun: #E2B55B;
-  --color-on-dark: #FAF7F0;
-  --color-on-dark-muted: rgba(250, 247, 240, 0.68);
-  --color-error: #A33F2A;
+  --color-paper: #F6F8F4;
+  --color-paper-soft: #FFFFFF;
+  --color-paper-deep: #E8EFE9;
+  --color-ink: #132C24;
+  --color-ink-2: #3D554A;
+  --color-muted: #76837B;
+  --color-line: rgba(19, 44, 36, 0.14);
+  --color-line-strong: rgba(19, 44, 36, 0.32);
+  --color-accent: #2D6B53;
+  --color-accent-soft: #DDE9E1;
+  --color-on-dark: #F7FBF6;
+  --color-on-dark-muted: rgba(247, 251, 246, 0.7);
+  --color-error: #9A4536;
 
   /* 字体 */
   --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
@@ -29,12 +28,10 @@ page {
   --space-6: 48rpx;
   --space-8: 64rpx;
   --space-10: 80rpx;
-  --page-gutter: 32rpx;
+  --page-gutter: 36rpx;
   --tabbar-height: 112rpx;
 
   /* 形状 */
-  --radius-s: 6rpx;
-  --radius-m: 20rpx;
-  --radius-pill: 999rpx;
+  --radius-s: 4rpx;
   --motion-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }

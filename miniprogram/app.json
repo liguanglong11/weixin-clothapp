@@ -7,19 +7,19 @@
     "pages/detail/detail"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F4EFE5",
+    "navigationBarBackgroundColor": "#F6F8F4",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "屿光 ISOLA",
-    "backgroundColor": "#F4EFE5",
-    "backgroundColorTop": "#F4EFE5",
-    "backgroundColorBottom": "#F4EFE5",
+    "backgroundColor": "#F6F8F4",
+    "backgroundColorTop": "#F6F8F4",
+    "backgroundColorBottom": "#F6F8F4",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#7C8176",
-    "selectedColor": "#173C38",
-    "backgroundColor": "#FAF7F0",
+    "color": "#76837B",
+    "selectedColor": "#132C24",
+    "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
       {
@@ -39,11 +39,6 @@
         "text": "我的"
       }
     ]
-  },
-  "usingComponents": {
-    "product-tile": "/components/product-tile/product-tile",
-    "empty-state": "/components/empty-state/empty-state",
-    "contact-sheet": "/components/contact-sheet/contact-sheet"
   },
   "sitemapLocation": "sitemap.json",
   "lazyCodeLoading": "requiredComponents"

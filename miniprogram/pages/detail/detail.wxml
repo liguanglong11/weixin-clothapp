@@ -1,141 +1,168 @@
 <view wx:if="{{product}}" class="detail">
-  <view class="gallery">
-    <swiper
-      class="gallery__swiper"
-      current="{{currentImage}}"
-      circular="{{product.gallery.length > 1}}"
-      duration="420"
-      bindchange="onGalleryChange"
-    >
-      <swiper-item wx:for="{{product.gallery}}" wx:key="src">
-        <view class="gallery__slide">
-          <image
-            wx:if="{{!galleryFailed[index]}}"
-            class="gallery__image"
-            src="{{item.src}}"
-            mode="aspectFill"
-            data-index="{{index}}"
-            bindtap="onPreview"
-            binderror="onGalleryError"
-          />
-          <view wx:else class="gallery__missing image-fallback">
-            <text class="image-fallback__mark">ISOLA</text>
-            <text>影像暂缺</text>
-          </view>
-          <view class="gallery__shade"></view>
-          <view class="gallery__caption">
-            <text class="gallery__caption-no">{{item.displayNo}}</text>
-            <text class="gallery__caption-text">{{item.caption}}</text>
-          </view>
-        </view>
-      </swiper-item>
-    </swiper>
-    <view class="gallery__counter">
-      <text class="gallery__counter-current">{{currentImage + 1}}</text>
-      <text class="gallery__counter-total"> / {{product.gallery.length}}</text>
+  <view class="detail-hero">
+    <image
+      wx:if="{{!galleryFailed[0]}}"
+      class="detail-hero__image"
+      src="{{product.gallery[0].src}}"
+      mode="aspectFill"
+      data-index="0"
+      bindtap="onPreview"
+      binderror="onGalleryError"
+    />
+    <view wx:else class="detail-hero__fallback image-fallback">
+      <text class="image-fallback__mark">ISOLA</text>
+      <text>影像暂缺</text>
+    </view>
+    <view class="detail-hero__label">
+      <text>LOOK</text>
+      <text>01 / {{product.galleryCountLabel}}</text>
     </view>
   </view>
 
-  <view class="detail__sheet">
-    <view class="detail__head page-body">
-      <view class="detail__meta-row">
-        <text class="eyebrow">{{product.categoryName}} / {{product.nameEn}}</text>
-        <text wx:if="{{product.isEditorPick}}" class="detail__pick">编辑精选</text>
-      </view>
-      <text class="detail__name serif">{{product.name}}</text>
-      <view class="price-row">
-        <view class="price-row__main">
-          <text class="price-row__symbol">¥</text>
-          <text class="price-row__price">{{product.rentalPrice}}</text>
-          <text class="price-row__unit"> / {{product.priceUnit}}</text>
-        </view>
-        <text class="price-row__retail">参考吊牌价 ¥{{product.retailPrice}}</text>
-      </view>
-      <text class="detail__intro">{{product.intro}}</text>
+  <view class="detail-head page-body">
+    <view class="detail-head__caption">
+      <text class="detail-head__no">LOOK 01 / {{product.galleryCountLabel}}</text>
+      <text>{{product.gallery[0].caption}}</text>
     </view>
 
-    <view class="detail__rule page-body">
-      <view class="hairline"></view>
+    <view class="detail__meta-row">
+      <text class="eyebrow">{{product.categoryName}} / {{product.nameEn}}</text>
+      <text wx:if="{{product.isEditorPick}}" class="detail__pick">编辑精选</text>
     </view>
+    <text class="detail__name serif">{{product.name}}</text>
+    <view class="price-row">
+      <view class="price-row__main">
+        <text class="price-row__symbol">¥</text>
+        <text class="price-row__price">{{product.rentalPrice}}</text>
+        <text class="price-row__unit"> / {{product.priceUnit}}</text>
+      </view>
+      <text class="price-row__retail">参考吊牌价 ¥{{product.retailPrice}}</text>
+    </view>
+    <text class="price-row__demo">演示价格 · 非正式报价</text>
+    <text class="detail__intro">{{product.intro}}</text>
+  </view>
 
-    <view class="detail__section page-body">
-      <view class="section-title-row">
-        <text class="eyebrow">01 / THE DETAILS</text>
-        <text class="section-title__cn">衣服档案</text>
+  <block wx:for="{{product.gallery}}" wx:key="src">
+    <view wx:if="{{index > 0}}" class="detail-photo detail-photo--{{index % 2 ? 'right' : 'left'}} page-body">
+      <view class="detail-photo__media">
+        <image
+          wx:if="{{!galleryFailed[index]}}"
+          class="detail-photo__image"
+          src="{{item.src}}"
+          mode="aspectFill"
+          data-index="{{index}}"
+          bindtap="onPreview"
+          binderror="onGalleryError"
+        />
+        <view wx:else class="detail-photo__fallback image-fallback">
+          <text class="image-fallback__mark">ISOLA</text>
+          <text>影像暂缺</text>
+        </view>
       </view>
-      <view class="facts">
-        <view class="fact">
-          <text class="fact__label">颜色</text>
-          <text class="fact__value">{{product.color}}</text>
-        </view>
-        <view class="fact">
-          <text class="fact__label">版型</text>
-          <text class="fact__value">{{product.fit}}</text>
-        </view>
-        <view class="fact">
-          <text class="fact__label">材质</text>
-          <text class="fact__value">{{product.material}}</text>
-        </view>
-        <view class="fact">
-          <text class="fact__label">场景</text>
-          <text class="fact__value">{{product.scene}}</text>
-        </view>
+      <view class="detail-photo__caption">
+        <text class="detail-photo__no">LOOK {{item.displayNo}}</text>
+        <text>{{item.caption}}</text>
       </view>
     </view>
+  </block>
 
-    <view class="detail__section page-body">
-      <view class="section-title-row">
-        <text class="eyebrow">02 / SIZE GUIDE</text>
-        <text class="section-title__cn">尺码参考</text>
-      </view>
-      <view class="size-table">
-        <view class="size-table__row size-table__row--head">
-          <text
-            wx:for="{{product.sizeGuide.columns}}"
-            wx:for-item="column"
-            wx:key="*this"
-            class="size-table__cell"
-          >{{column}}</text>
-        </view>
-        <view
-          wx:for="{{sizeRows}}"
-          wx:for-item="row"
-          wx:key="id"
-          class="size-table__row"
-        >
-          <text
-            wx:for="{{row.cells}}"
-            wx:for-item="cell"
-            wx:key="*this"
-            class="size-table__cell"
-          >{{cell}}</text>
-        </view>
-      </view>
-      <text class="size-note">{{product.sizeGuide.note}}</text>
-    </view>
+  <view class="detail__rule page-body">
+    <view class="hairline"></view>
+  </view>
 
-    <view class="detail__section page-body">
-      <view class="section-title-row">
-        <text class="eyebrow">03 / RENTAL NOTES</text>
-        <text class="section-title__cn">租赁须知</text>
+  <view class="detail__section page-body">
+    <view class="section-marker">
+      <text class="section-marker__no">01</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">THE DETAILS / 衣服档案</text>
+    </view>
+    <view class="section-title-row">
+      <text class="section-title__cn serif">衣服档案</text>
+      <text class="section-title__demo">演示资料</text>
+    </view>
+    <view class="facts">
+      <view class="fact">
+        <text class="fact__label">颜色</text>
+        <text class="fact__value">{{product.color}}</text>
       </view>
-      <view class="notices">
-        <view
-          wx:for="{{notices}}"
-          wx:key="id"
-          class="notice"
-        >
-          <text class="notice__no">{{item.no}}</text>
-          <text class="notice__text">{{item.text}}</text>
-        </view>
+      <view class="fact">
+        <text class="fact__label">版型</text>
+        <text class="fact__value">{{product.fit}}</text>
+      </view>
+      <view class="fact">
+        <text class="fact__label">材质</text>
+        <text class="fact__value">{{product.material}}</text>
+      </view>
+      <view class="fact">
+        <text class="fact__label">场景</text>
+        <text class="fact__value">{{product.scene}}</text>
       </view>
     </view>
+  </view>
 
-    <view class="detail__foot page-body">
-      <text wx:if="{{product.assetNote}}" class="detail__asset-note">{{product.assetNote}}</text>
-      <text class="detail__asset-note">{{brand.assetNote}}</text>
-      <text class="detail__updated">上架于 {{product.publishedLabel}}</text>
+  <view class="detail__section page-body">
+    <view class="section-marker">
+      <text class="section-marker__no">02</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">SIZE GUIDE / 尺码参考</text>
     </view>
+    <view class="section-title-row">
+      <text class="section-title__cn serif">尺码参考</text>
+      <text class="section-title__demo">模拟数据</text>
+    </view>
+    <view class="size-table">
+      <view class="size-table__row size-table__row--head">
+        <text
+          wx:for="{{product.sizeGuide.columns}}"
+          wx:for-item="column"
+          wx:key="*this"
+          class="size-table__cell"
+        >{{column}}</text>
+      </view>
+      <view
+        wx:for="{{sizeRows}}"
+        wx:for-item="row"
+        wx:key="id"
+        class="size-table__row"
+      >
+        <text
+          wx:for="{{row.cells}}"
+          wx:for-item="cell"
+          wx:key="*this"
+          class="size-table__cell"
+        >{{cell}}</text>
+      </view>
+    </view>
+    <text class="size-note">{{product.sizeGuide.note}}</text>
+  </view>
+
+  <view class="detail__section page-body">
+    <view class="section-marker">
+      <text class="section-marker__no">03</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">RENTAL NOTES / 租赁须知</text>
+    </view>
+    <view class="section-title-row">
+      <text class="section-title__cn serif">租赁须知</text>
+      <text class="section-title__demo">演示须知</text>
+    </view>
+    <view class="notices">
+      <view
+        wx:for="{{notices}}"
+        wx:key="id"
+        class="notice"
+      >
+        <text class="notice__no">{{item.no}}</text>
+        <text class="notice__text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="detail__foot page-body">
+    <text class="detail__demo-title">DEMO NOTE / 演示说明</text>
+    <text wx:if="{{product.assetNote}}" class="detail__asset-note">{{product.assetNote}}</text>
+    <text class="detail__asset-note">{{brand.assetNote}}</text>
+    <text class="detail__updated">上架于 {{product.publishedLabel}}</text>
   </view>
 
   <view class="detail-actions">
@@ -148,7 +175,7 @@
       >
         <image
           class="fav-button__icon"
-          src="{{isFavorite ? '/assets/icons/heart-fill-coral.png' : '/assets/icons/heart-outline-coral.png'}}"
+          src="{{isFavorite ? '/assets/icons/heart-fill-accent.png' : '/assets/icons/heart-outline-accent.png'}}"
           mode="aspectFit"
         />
         <text class="fav-button__label {{isFavorite ? 'fav-button__label--active' : ''}}">{{isFavorite ? '已收藏' : '收藏'}}</text>
@@ -169,6 +196,7 @@
   </view>
 
   <contact-sheet
+    id="contactSheet"
     visible="{{contactVisible}}"
     brand="{{brand}}"
     bind:close="closeContact"

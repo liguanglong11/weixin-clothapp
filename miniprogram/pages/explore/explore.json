@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "探索衣橱"
+  "navigationBarTitleText": "探索衣橱",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state"
+  }
 }

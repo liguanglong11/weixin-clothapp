@@ -5,7 +5,6 @@ const assert = require('node:assert/strict');
 const products = require('../data/products.json');
 const {
   filterProducts,
-  searchProducts,
   sortProducts,
   getSortOptions,
   getSortLabel
@@ -26,19 +25,6 @@ test('演示数据包含至少 8 件商品且字段完整', () => {
   });
 });
 
-test('搜索「亚麻」返回相关商品且不漏项', () => {
-  const result = searchProducts(products, '亚麻');
-  assert.deepEqual(result.map((product) => product.id).sort(), ['sea-linen-shirt', 'tide-linen-dress']);
-});
-
-test('搜索支持多关键词 AND、首尾空格和英文大小写', () => {
-  const narrowed = searchProducts(products, '  亚麻   抹胸  ');
-  assert.deepEqual(narrowed.map((product) => product.id), ['tide-linen-dress']);
-  const english = searchProducts(products, 'LINEN');
-  assert.ok(english.some((product) => product.id === 'sea-linen-shirt'));
-  assert.ok(searchProducts(products, '   ').length === products.length);
-});
-
 test('分类筛选只返回对应分类', () => {
   const island = filterProducts(products, { categoryId: 'island' });
   assert.equal(island.length, 3);
@@ -47,9 +33,13 @@ test('分类筛选只返回对应分类', () => {
   assert.deepEqual(outdoor.map((product) => product.id).sort(), ['forest-denim-jacket', 'sunset-windbreaker']);
 });
 
-test('分类 + 搜索无结果时返回空数组', () => {
-  assert.deepEqual(filterProducts(products, { categoryId: 'oriental', query: '亚麻' }), []);
-  assert.deepEqual(filterProducts(products, { query: '完全不存在的衣服' }), []);
+test('空分类、未知分类与空列表都会返回空结果，筛选不修改原数组', () => {
+  const originalIds = products.map((product) => product.id);
+  assert.deepEqual(filterProducts(products, { categoryId: 'not-a-category' }), []);
+  assert.deepEqual(filterProducts([], { categoryId: 'island' }), []);
+  assert.equal(filterProducts(products, {}).length, products.length);
+  filterProducts(products, { categoryId: 'city', sort: 'priceAsc' });
+  assert.deepEqual(products.map((product) => product.id), originalIds);
 });
 
 test('四种排序结果正确且不修改原数组', () => {
@@ -70,9 +60,19 @@ test('四种排序结果正确且不修改原数组', () => {
   assert.equal(getSortLabel('unknown'), '综合推荐');
 });
 
-test('组合筛选、搜索、排序同时生效', () => {
-  const result = filterProducts(products, { query: '衬衫', categoryId: 'city', sort: 'priceAsc' });
-  assert.deepEqual(result.map((product) => product.id), ['bridge-plaid-shirt']);
-  const allShirts = filterProducts(products, { query: '衬衫', sort: 'priceDesc' });
-  assert.deepEqual(allShirts.map((product) => product.id), ['bridge-plaid-shirt', 'sea-linen-shirt']);
+test('分类筛选与四种排序可以组合生效', () => {
+  const cityAsc = filterProducts(products, { categoryId: 'city', sort: 'priceAsc' });
+  assert.deepEqual(cityAsc.map((product) => product.id), ['dune-rib-knit', 'bridge-plaid-shirt', 'night-slip-dress']);
+  assert.deepEqual(cityAsc.map((product) => product.rentalPrice), [68, 118, 128]);
+  const allDesc = filterProducts(products, { sort: 'priceDesc' });
+  assert.equal(allDesc[0].id, 'mist-hanfu');
+  assert.equal(filterProducts(products, { categoryId: 'oriental', sort: 'newest' }).length, 2);
+});
+
+test('P0.1 已删除搜索工具，遗留 query 参数不会改变筛选结果', () => {
+  const productApi = require('../miniprogram/utils/product.js');
+  assert.equal(productApi.searchProducts, undefined);
+  assert.equal(productApi.matchesQuery, undefined);
+  assert.equal(productApi.normalizeQuery, undefined);
+  assert.equal(filterProducts(products, { query: '亚麻' }).length, products.length);
 });

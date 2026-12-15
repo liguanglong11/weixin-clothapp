@@ -13,7 +13,6 @@ Page({
     brand: content.brand,
     notFound: false,
     galleryFailed: [],
-    currentImage: 0,
     isFavorite: false,
     contactVisible: false,
     sizeRows: [],
@@ -41,6 +40,7 @@ Page({
         displayNo: padNumber(index + 1),
         caption: image.caption.replace(/^LOOK\s*\d+\s*·\s*/, '')
       })),
+      galleryCountLabel: padNumber(product.images.length),
       publishedLabel: product.publishedAt.replace(/-/g, '.')
     });
 
@@ -67,13 +67,10 @@ Page({
     }
   },
 
-  onGalleryChange(event) {
-    this.setData({ currentImage: event.detail.current });
-  },
-
   onGalleryError(event) {
     const index = Number(event.currentTarget.dataset.index);
-    if (!Number.isInteger(index)) return;
+    if (!Number.isInteger(index) || index < 0) return;
+    if (!this.data.product || index >= this.data.product.gallery.length) return;
     this.setData({ [`galleryFailed[${index}]`]: true });
   },
 

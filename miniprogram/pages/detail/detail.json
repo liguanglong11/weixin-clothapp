@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "造型档案"
+  "navigationBarTitleText": "造型档案",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state",
+    "contact-sheet": "/components/contact-sheet/contact-sheet"
+  }
 }

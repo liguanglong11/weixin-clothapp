@@ -10,7 +10,7 @@
   width: 48rpx;
   height: 2rpx;
   margin-bottom: 28rpx;
-  background: var(--color-coral);
+  background: var(--color-accent);
 }
 
 .empty__title {
@@ -37,8 +37,8 @@
   min-height: 88rpx;
   margin-top: 40rpx;
   padding: 0 38rpx;
-  border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  border-radius: var(--radius-s);
+  background: var(--color-accent);
   color: var(--color-on-dark);
   font-size: 26rpx;
   font-weight: 600;

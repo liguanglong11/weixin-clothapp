@@ -20,11 +20,13 @@
       <text class="tile__fallback-mark">ISOLA</text>
       <text>影像暂缺</text>
     </view>
-    <text wx:if="{{indexLabel}}" class="tile__no">{{indexLabel}}</text>
-    <text wx:if="{{product.isEditorPick}}" class="tile__tag">编辑精选</text>
   </view>
   <view class="tile__caption">
-    <text class="tile__category">{{product.categoryName}}</text>
+    <view class="tile__meta">
+      <text wx:if="{{indexLabel}}" class="tile__no">{{indexLabel}}</text>
+      <text class="tile__category">{{product.categoryName}}</text>
+      <text wx:if="{{product.isEditorPick}}" class="tile__pick">编辑精选</text>
+    </view>
     <text class="tile__name">{{product.name}}</text>
     <view class="tile__price-line">
       <text class="tile__price-symbol">¥</text><text class="tile__price">{{product.rentalPrice}}</text><text class="tile__unit"> / {{product.priceUnit}}</text>

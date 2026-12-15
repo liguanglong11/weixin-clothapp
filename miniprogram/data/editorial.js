@@ -11,9 +11,9 @@ module.exports = {
     "eyebrow": "COASTAL ISSUE · SUMMER 2026",
     "title": "潮汐之间",
     "titleEn": "BETWEEN TIDES",
-    "subtitle": "风来的时候，穿得轻一点。",
+    "subtitle": "挑一件喜欢的造型，按次租来穿。选好之后，联系商家确认档期。",
     "image": "/assets/images/editorial/hero-tides.jpg",
-    "cta": "翻开本期衣橱"
+    "cta": "浏览本期可租衣橱"
   },
   "note": {
     "eyebrow": "EDITOR'S NOTE",

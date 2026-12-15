@@ -17,10 +17,18 @@ const SORT_DESCRIPTIONS = {
 const SORT_OPTIONS = getSortOptions().map((option) => Object.assign({}, option, {
   description: SORT_DESCRIPTIONS[option.value]
 }));
-const REST_VARIANTS = ['tall', 'short', 'square', 'tall', 'tall', 'short', 'wide', 'tall', 'short'];
+const LOOK_LAYOUTS = ['right', 'wide', 'left'];
 
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
+}
+
+function getExcerpt(intro) {
+  const text = String(intro || '').trim();
+  if (!text) return '';
+  const match = text.match(/^[^。！？]+[。！？]?/);
+  const sentence = match ? match[0] : text;
+  return sentence.length > 52 ? `${sentence.slice(0, 50)}…` : sentence;
 }
 
 Page({
@@ -28,21 +36,14 @@ Page({
     categories: [],
     activeCategory: 'all',
     activeCategoryName: '全部',
-    query: '',
     sort: 'recommended',
     sortLabel: getSortLabel('recommended'),
     sortOptions: SORT_OPTIONS,
     sortVisible: false,
     totalCount: content.products.length,
     resultCount: content.products.length,
-    resultSummary: '',
-    activeFilterSummary: '',
-    hasActiveFilter: false,
     hasResults: true,
-    lead: null,
-    leadFailed: false,
-    leftColumn: [],
-    rightColumn: []
+    looks: []
   },
 
   onLoad() {
@@ -79,57 +80,25 @@ Page({
   refreshResults() {
     const categories = this.data.categories;
     const activeCategory = this.data.activeCategory;
-    const query = this.data.query;
-    const trimmedQuery = query.trim();
     const activeCategoryItem = categories.find((category) => category.id === activeCategory);
     const activeCategoryName = activeCategoryItem ? activeCategoryItem.name : '全部';
     const results = filterProducts(content.products, {
-      query,
       categoryId: activeCategory,
       sort: this.data.sort
     });
-    const lead = results.length > 0
-      ? Object.assign({}, results[0], { displayNo: '01' })
-      : null;
-    const rest = results.slice(1).map((product, index) => Object.assign({}, product, {
-      displayNo: padNumber(index + 2),
-      variant: REST_VARIANTS[index % REST_VARIANTS.length],
-      offsetTop: index === 1
+    const looks = results.map((product, index) => Object.assign({}, product, {
+      displayNo: padNumber(index + 1),
+      layout: index === 0 ? 'lead' : LOOK_LAYOUTS[(index - 1) % LOOK_LAYOUTS.length],
+      excerpt: getExcerpt(product.intro),
+      imageFailed: false
     }));
-    const leftColumn = rest.filter((item, index) => index % 2 === 0);
-    const rightColumn = rest.filter((item, index) => index % 2 === 1);
-    const filterParts = [];
-    if (trimmedQuery) filterParts.push(`搜索「${trimmedQuery}」`);
-    if (activeCategory !== 'all') filterParts.push(activeCategoryName);
 
     this.setData({
       activeCategoryName,
       sortLabel: getSortLabel(this.data.sort),
       resultCount: results.length,
-      resultSummary: `${activeCategory === 'all' ? '全部衣橱' : activeCategoryName} · ${results.length} 件`,
-      activeFilterSummary: filterParts.join(' · '),
-      hasActiveFilter: filterParts.length > 0,
       hasResults: results.length > 0,
-      lead,
-      leadFailed: false,
-      leftColumn,
-      rightColumn
-    });
-  },
-
-  onSearchInput(event) {
-    this.setData({ query: event.detail.value }, () => {
-      this.refreshResults();
-    });
-  },
-
-  onSearchConfirm() {
-    this.refreshResults();
-  },
-
-  onClearSearch() {
-    this.setData({ query: '' }, () => {
-      this.refreshResults();
+      looks
     });
   },
 
@@ -163,32 +132,21 @@ Page({
   noop() {
   },
 
-  onResetFilters() {
-    this.setData({
-      query: '',
-      activeCategory: 'all'
-    }, () => {
-      this.refreshResults();
-    });
-  },
-
-  onLeadTap(event) {
+  onLookTap(event) {
     const id = event.currentTarget.dataset.id;
     if (!id) return;
     wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}` });
   },
 
-  onProductSelect(event) {
-    const id = event.detail.id;
-    if (!id) return;
-    wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}` });
-  },
-
-  onLeadImageError() {
-    this.setData({ leadFailed: true });
+  onLookImageError(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    if (!Number.isInteger(index)) return;
+    this.setData({ [`looks[${index}].imageFailed`]: true });
   },
 
   onEmptyAction() {
-    this.onResetFilters();
+    this.setData({ activeCategory: 'all' }, () => {
+      this.refreshResults();
+    });
   }
 });
