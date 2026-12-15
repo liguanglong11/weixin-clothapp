@@ -1,0 +1,149 @@
+.tile {
+  position: relative;
+  width: 100%;
+  color: var(--color-ink);
+}
+
+.tile--offset {
+  padding-top: 72rpx;
+}
+
+.tile--pressed {
+  opacity: 0.78;
+}
+
+.tile__media {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--color-paper-deep);
+}
+
+.tile__media--tall {
+  padding-top: 125%;
+}
+
+.tile__media--short {
+  padding-top: 100%;
+}
+
+.tile__media--square {
+  padding-top: 110%;
+}
+
+.tile__media--wide {
+  padding-top: 78%;
+}
+
+.tile__image {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tile__fallback {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  background:
+    linear-gradient(135deg, rgba(23, 60, 56, 0.06), rgba(23, 60, 56, 0)),
+    var(--color-paper-deep);
+  font-size: 22rpx;
+  letter-spacing: 0.06em;
+}
+
+.tile__fallback-mark {
+  margin-bottom: 8rpx;
+  color: var(--color-ink-2);
+  font-family: var(--font-latin);
+  font-size: 22rpx;
+  letter-spacing: 0.2em;
+}
+
+.tile__no {
+  position: absolute;
+  bottom: 16rpx;
+  left: 16rpx;
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 33, 30, 0.6);
+  color: #FAF7F0;
+  font-family: var(--font-latin);
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.tile__tag {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  padding: 5rpx 14rpx;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 247, 240, 0.93);
+  color: var(--color-ink);
+  font-size: 19rpx;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+
+.tile__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18rpx 2rpx 38rpx;
+}
+
+.tile__category {
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 19rpx;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.tile__name {
+  margin-top: 6rpx;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.tile__price-line {
+  margin-top: 10rpx;
+  color: var(--color-ink);
+  font-family: var(--font-latin);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tile__price-symbol {
+  margin-right: 2rpx;
+  font-size: 20rpx;
+}
+
+.tile__price {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.tile__unit {
+  color: var(--color-muted);
+  font-size: 20rpx;
+}

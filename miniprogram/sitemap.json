@@ -1,0 +1,9 @@
+{
+  "desc": "屿光 ISOLA 本地交互原型的页面索引配置",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

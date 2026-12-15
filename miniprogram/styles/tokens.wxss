@@ -1,0 +1,40 @@
+page {
+  /* 颜色 */
+  --color-paper: #F4EFE5;
+  --color-paper-soft: #FAF7F0;
+  --color-paper-deep: #E8DFD0;
+  --color-ink: #173C38;
+  --color-ink-2: #2E554E;
+  --color-muted: #72766B;
+  --color-line: rgba(23, 60, 56, 0.16);
+  --color-line-strong: rgba(23, 60, 56, 0.34);
+  --color-coral: #C96649;
+  --color-coral-soft: #EAC7B9;
+  --color-sun: #E2B55B;
+  --color-on-dark: #FAF7F0;
+  --color-on-dark-muted: rgba(250, 247, 240, 0.68);
+  --color-error: #A33F2A;
+
+  /* 字体 */
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-latin: "Optima", "Avenir Next", "Helvetica Neue", "Times New Roman", serif;
+
+  /* 间距与尺寸：8rpx 为基本步进 */
+  --space-1: 8rpx;
+  --space-2: 16rpx;
+  --space-3: 24rpx;
+  --space-4: 32rpx;
+  --space-5: 40rpx;
+  --space-6: 48rpx;
+  --space-8: 64rpx;
+  --space-10: 80rpx;
+  --page-gutter: 32rpx;
+  --tabbar-height: 112rpx;
+
+  /* 形状 */
+  --radius-s: 6rpx;
+  --radius-m: 20rpx;
+  --radius-pill: 999rpx;
+  --motion-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

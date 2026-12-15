@@ -1,0 +1,16 @@
+{
+  "name": "yuguang-island-wardrobe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "屿光 ISOLA — 微信原生服装租赁交互原型（P0，本地模拟数据）",
+  "scripts": {
+    "build:data": "node scripts/build-data.js",
+    "validate": "node scripts/validate-data.js",
+    "pretest": "npm run build:data",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run validate && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

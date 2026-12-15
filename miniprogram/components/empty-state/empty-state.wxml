@@ -1,0 +1,16 @@
+<view class="empty">
+  <view class="empty__rule"></view>
+  <text class="eyebrow">{{eyebrow}}</text>
+  <text class="empty__title serif">{{title}}</text>
+  <text wx:if="{{description}}" class="empty__description">{{description}}</text>
+  <button
+    wx:if="{{actionLabel}}"
+    class="empty__button"
+    bindtap="handleAction"
+    hover-class="empty__button--pressed"
+    aria-label="{{actionLabel}}"
+  >
+    <text>{{actionLabel}}</text>
+    <text class="empty__arrow">→</text>
+  </button>
+</view>

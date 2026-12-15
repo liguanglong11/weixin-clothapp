@@ -1,0 +1,33 @@
+<view
+  wx:if="{{product}}"
+  class="tile {{offsetTop ? 'tile--offset' : ''}}"
+  bindtap="handleTap"
+  hover-class="tile--pressed"
+  hover-stay-time="80"
+  aria-role="button"
+  aria-label="查看 {{product.name}} 详情"
+>
+  <view class="tile__media tile__media--{{variant}}">
+    <image
+      wx:if="{{!imageFailed}}"
+      class="tile__image"
+      src="{{product.cover}}"
+      mode="aspectFill"
+      lazy-load="{{true}}"
+      binderror="onImageError"
+    />
+    <view wx:else class="tile__fallback">
+      <text class="tile__fallback-mark">ISOLA</text>
+      <text>影像暂缺</text>
+    </view>
+    <text wx:if="{{indexLabel}}" class="tile__no">{{indexLabel}}</text>
+    <text wx:if="{{product.isEditorPick}}" class="tile__tag">编辑精选</text>
+  </view>
+  <view class="tile__caption">
+    <text class="tile__category">{{product.categoryName}}</text>
+    <text class="tile__name">{{product.name}}</text>
+    <view class="tile__price-line">
+      <text class="tile__price-symbol">¥</text><text class="tile__price">{{product.rentalPrice}}</text><text class="tile__unit"> / {{product.priceUnit}}</text>
+    </view>
+  </view>
+</view>

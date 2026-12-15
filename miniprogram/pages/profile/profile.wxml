@@ -1,0 +1,105 @@
+<view class="profile page-with-tabbar">
+  <view class="profile-hero">
+    <view class="profile-hero__orbit"></view>
+    <view class="profile-hero__top page-body">
+      <text class="eyebrow eyebrow--light">A QUIET CORNER / 我的</text>
+      <view class="profile-hero__row">
+        <view class="profile-hero__copy">
+          <text class="profile-hero__title serif">你好，</text>
+          <text class="profile-hero__title serif">新朋友。</text>
+          <text class="profile-hero__sub">访客体验 · 无需登录</text>
+        </view>
+        <view class="profile-seal">
+          <text class="profile-seal__top">ISOLA</text>
+          <text class="profile-seal__main serif">屿</text>
+          <text class="profile-seal__bottom">EST. 2026</text>
+        </view>
+      </view>
+    </view>
+    <view class="profile-stats page-body">
+      <button
+        class="stat"
+        bindtap="goFavorites"
+        hover-class="stat--pressed"
+        aria-label="查看收藏，共 {{favoriteCount}} 件"
+      >
+        <text class="stat__no">{{favoriteCount}}</text>
+        <text class="stat__label">件收藏</text>
+      </button>
+      <view class="stat-divider"></view>
+      <button
+        class="stat"
+        bindtap="goExplore"
+        hover-class="stat--pressed"
+        aria-label="进入探索衣橱，共 {{productCount}} 件"
+      >
+        <text class="stat__no">{{productCount}}</text>
+        <text class="stat__label">件演示衣橱</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="profile-body page-body">
+    <view class="profile-note">
+      <text>这是一个本地交互原型。无需登录，你的收藏只保存在当前设备。</text>
+    </view>
+
+    <view class="profile-menu">
+      <button
+        class="menu-row"
+        bindtap="goFavorites"
+        hover-class="menu-row--pressed"
+        aria-label="打开我的收藏"
+      >
+        <view class="menu-row__copy">
+          <text class="menu-row__title">我的收藏</text>
+          <text class="menu-row__sub">回到心动清单</text>
+        </view>
+        <text class="menu-row__arrow">→</text>
+      </button>
+      <button
+        class="menu-row"
+        bindtap="openContact"
+        hover-class="menu-row--pressed"
+        aria-label="联系屿光，查看手机号与微信号"
+      >
+        <view class="menu-row__copy">
+          <text class="menu-row__title">联系屿光</text>
+          <text class="menu-row__sub">手机号与微信号</text>
+        </view>
+        <text class="menu-row__arrow">→</text>
+      </button>
+    </view>
+
+    <view class="guide">
+      <text class="eyebrow">HOW IT WORKS / 租赁方式</text>
+      <view class="guide__steps">
+        <view class="guide__step" wx:for="{{brand.servicePoints}}" wx:key="title">
+          <text class="guide__no">0{{index + 1}}</text>
+          <view class="guide__copy">
+            <text class="guide__title serif">{{item.title}}</text>
+            <text class="guide__desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="about">
+      <text class="eyebrow">ABOUT ISOLA / 关于屿光</text>
+      <text class="about__title serif">{{brand.tagline}}</text>
+      <text class="about__text">{{brand.intro}}</text>
+      <text class="about__policy">{{brand.rentalPolicy}}</text>
+    </view>
+
+    <view class="profile-footer">
+      <text>{{brand.name}} {{brand.nameEn}}</text>
+      <text>LOCAL PROTOTYPE · v{{version}}</text>
+    </view>
+  </view>
+
+  <contact-sheet
+    visible="{{contactVisible}}"
+    brand="{{brand}}"
+    bind:close="closeContact"
+  />
+</view>

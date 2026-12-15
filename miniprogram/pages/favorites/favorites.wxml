@@ -1,0 +1,75 @@
+<view class="favorites page-with-tabbar">
+  <view class="favorites-head page-body">
+    <text class="eyebrow">SAVED LOOKS / 心动清单</text>
+    <view class="favorites-head__row">
+      <text class="favorites-title serif">收藏</text>
+      <text wx:if="{{loaded}}" class="favorites-count">{{count}} 件</text>
+    </view>
+    <text class="favorites-desc">喜欢的先放在这里，稍后再决定今天穿哪件。</text>
+  </view>
+
+  <block wx:if="{{loaded}}">
+    <block wx:if="{{count}}">
+      <view class="saved-list">
+        <view
+          wx:for="{{items}}"
+          wx:key="id"
+          class="saved"
+          data-id="{{item.id}}"
+          bindtap="onSelect"
+          hover-class="saved--pressed"
+          hover-stay-time="80"
+          aria-role="button"
+          aria-label="查看 {{item.name}} 详情"
+        >
+          <view class="saved__media">
+            <image
+              wx:if="{{!item.imageFailed}}"
+              class="saved__image"
+              src="{{item.cover}}"
+              mode="aspectFill"
+              lazy-load="{{true}}"
+              data-index="{{index}}"
+              binderror="onItemImageError"
+            />
+            <view wx:else class="saved__fallback image-fallback">
+              <text class="image-fallback__mark">ISOLA</text>
+              <text>影像暂缺</text>
+            </view>
+            <text class="saved__no">{{item.displayNo}}</text>
+          </view>
+
+          <view class="saved__info">
+            <text class="saved__category">{{item.categoryName}}</text>
+            <text class="saved__name serif">{{item.name}}</text>
+            <view class="saved__price-line">
+              <text class="saved__price-symbol">¥</text><text class="saved__price">{{item.rentalPrice}}</text><text class="saved__unit"> / {{item.priceUnit}}</text>
+            </view>
+            <view class="saved__foot">
+              <text class="saved__view">查看造型 →</text>
+              <button
+                class="saved__remove"
+                data-id="{{item.id}}"
+                catchtap="onRemove"
+                hover-class="saved__remove--pressed"
+                aria-label="取消收藏 {{item.name}}"
+              >取消收藏</button>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="favorites__foot page-body">
+        <text>收藏会保存在这台设备的小程序本地存储中。</text>
+      </view>
+    </block>
+
+    <empty-state
+      wx:else
+      eyebrow="YOUR QUIET LIST"
+      title="还没有心动的衣服"
+      description="在衣橱里看到喜欢的，就点亮收藏。它们会安静地等在这里。"
+      action-label="去探索衣橱"
+      bind:action="onEmptyAction"
+    />
+  </block>
+</view>

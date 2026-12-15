@@ -1,0 +1,177 @@
+<view class="home page-with-tabbar">
+  <view class="hero">
+    <image
+      wx:if="{{!heroFailed}}"
+      class="hero__image"
+      src="{{editorial.hero.image}}"
+      mode="aspectFill"
+      binderror="onHeroError"
+    />
+    <view wx:else class="hero__fallback image-fallback">
+      <text class="image-fallback__mark">ISOLA</text>
+      <text>封面影像暂缺</text>
+    </view>
+    <view class="hero__wash"></view>
+
+    <view class="home-nav" style="padding-top: {{statusBarHeight}}px;">
+      <view class="home-nav__row">
+        <view class="brand-lockup" aria-label="屿光 ISOLA">
+          <text class="brand-lockup__cn">屿光</text>
+          <text class="brand-lockup__en">ISOLA</text>
+        </view>
+        <button class="home-nav__link" bindtap="goExplore" hover-class="pressed" aria-label="进入探索衣橱">
+          <text>探索衣橱</text>
+          <text class="home-nav__arrow">↗</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="hero__copy">
+      <text class="hero__eyebrow">{{editorial.hero.eyebrow}}</text>
+      <text class="hero__title serif">{{editorial.hero.title}}</text>
+      <text class="hero__title-en">{{editorial.hero.titleEn}}</text>
+      <text class="hero__subtitle">{{editorial.hero.subtitle}}</text>
+      <button
+        class="hero__cta"
+        bindtap="goExplore"
+        hover-class="hero__cta--pressed"
+        aria-label="翻开本期衣橱，进入探索页"
+      >
+        <text>{{editorial.hero.cta}}</text>
+        <text class="hero__cta-arrow">→</text>
+      </button>
+    </view>
+
+  </view>
+
+  <view class="paper-rise">
+    <view class="issue-strip">
+      <text>{{editorial.issue.label}} / {{editorial.issue.season}}</text>
+      <text class="issue-strip__tagline">{{brand.tagline}}</text>
+    </view>
+
+    <view class="home-section note page-body">
+      <text class="eyebrow">01 / {{editorial.note.eyebrow}}</text>
+      <text class="note__title serif">{{editorial.note.title}}</text>
+      <text class="note__body">{{editorial.note.body}}</text>
+      <text class="note__signature">{{editorial.note.signature}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{feature}}" class="home-section feature page-body">
+    <text class="eyebrow">02 / {{editorial.feature.eyebrow}}</text>
+    <view
+      class="feature__card"
+      bindtap="goFeature"
+      hover-class="feature__card--pressed"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="查看编辑精选 {{feature.name}}"
+    >
+      <view class="feature__media">
+        <image
+          wx:if="{{!featureFailed}}"
+          class="feature__image"
+          src="{{feature.cover}}"
+          mode="aspectFill"
+          binderror="onFeatureError"
+        />
+        <view wx:else class="feature__fallback image-fallback">
+          <text class="image-fallback__mark">ISOLA</text>
+          <text>影像暂缺</text>
+        </view>
+        <view class="feature__veil"></view>
+        <text class="feature__tag">EDITOR'S PICK</text>
+        <view class="feature__price">
+          <text class="feature__price-main">¥{{feature.rentalPrice}}</text>
+          <text class="feature__price-unit"> / {{feature.priceUnit}}</text>
+        </view>
+      </view>
+      <text class="feature__title serif">{{editorial.feature.title}}</text>
+      <text class="feature__copy">{{editorial.feature.body}}</text>
+      <view class="feature__foot">
+        <text class="feature__name">{{feature.name}}</text>
+        <view class="link-arrow">
+          <text>查看造型</text>
+          <view class="link-arrow__line"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mood">
+    <image
+      wx:if="{{!moodFailed}}"
+      class="mood__image"
+      src="{{editorial.mood.image}}"
+      mode="aspectFill"
+      binderror="onMoodError"
+    />
+    <view wx:else class="mood__fallback image-fallback">
+      <text class="image-fallback__mark">COLOR STUDY</text>
+      <text>影像暂缺</text>
+    </view>
+    <view class="mood__veil"></view>
+    <view class="mood__copy page-body">
+      <text class="eyebrow eyebrow--light">{{editorial.mood.eyebrow}}</text>
+      <text class="mood__title serif">{{editorial.mood.title}}</text>
+      <text class="mood__body">{{editorial.mood.body}}</text>
+      <text class="mood__note">{{editorial.mood.note}}</text>
+    </view>
+  </view>
+
+  <view class="home-section curated page-body">
+    <text class="eyebrow">03 / EDITOR'S WARDROBE</text>
+    <text class="section-title serif">这一期，想借给你的</text>
+    <text class="section-copy">{{editorial.curatedIntro}}</text>
+    <view class="curated__grid">
+      <view class="curated__column">
+        <product-tile
+          wx:for="{{curatedLeft}}"
+          wx:key="id"
+          product="{{item}}"
+          variant="{{item.variant}}"
+          index-label="{{item.indexLabel}}"
+          offset-top="{{item.offsetTop}}"
+          bind:select="goDetail"
+        />
+      </view>
+      <view class="curated__column">
+        <product-tile
+          wx:for="{{curatedRight}}"
+          wx:key="id"
+          product="{{item}}"
+          variant="{{item.variant}}"
+          index-label="{{item.indexLabel}}"
+          offset-top="{{item.offsetTop}}"
+          bind:select="goDetail"
+        />
+      </view>
+    </view>
+    <button class="all-link" bindtap="goExplore" hover-class="all-link--pressed" aria-label="查看全部衣橱">
+      <text>查看全部 {{productCount}} 件衣橱</text>
+      <text class="all-link__arrow">→</text>
+    </button>
+  </view>
+
+  <view class="service-band page-body">
+    <text class="eyebrow">HOW IT WORKS / 租赁方式</text>
+    <view class="service-grid">
+      <view class="service-point" wx:for="{{brand.servicePoints}}" wx:key="title">
+        <text class="service-point__no">0{{index + 1}}</text>
+        <text class="service-point__title serif">{{item.title}}</text>
+        <text class="service-point__desc">{{item.desc}}</text>
+      </view>
+    </view>
+    <text class="service-band__note">{{brand.rentalPolicy}}</text>
+  </view>
+
+  <view class="home-footer page-body">
+    <view class="home-footer__brand">
+      <text class="home-footer__cn serif">{{brand.name}}</text>
+      <text class="home-footer__en">{{brand.nameEn}}</text>
+    </view>
+    <text class="home-footer__tagline">{{brand.tagline}}</text>
+    <text class="home-footer__small">LOCAL PROTOTYPE · P0 · 2026</text>
+  </view>
+</view>
