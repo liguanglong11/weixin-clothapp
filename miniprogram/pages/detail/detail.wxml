@@ -2,7 +2,7 @@
   <view class="detail-hero">
     <image
       wx:if="{{!galleryFailed[0]}}"
-      class="detail-hero__image"
+      class="detail-hero__image motion-photo"
       src="{{product.gallery[0].src}}"
       mode="aspectFill"
       data-index="0"
@@ -13,24 +13,24 @@
       <text class="image-fallback__mark">ISOLA</text>
       <text>影像暂缺</text>
     </view>
-    <view class="detail-hero__label">
+    <view class="detail-hero__label motion-fade motion-d3">
       <text>LOOK</text>
       <text>01 / {{product.galleryCountLabel}}</text>
     </view>
   </view>
 
   <view class="detail-head page-body">
-    <view class="detail-head__caption">
+    <view class="detail-head__caption motion-fade motion-d2">
       <text class="detail-head__no">LOOK 01 / {{product.galleryCountLabel}}</text>
       <text>{{product.gallery[0].caption}}</text>
     </view>
 
-    <view class="detail__meta-row">
+    <view class="detail__meta-row motion-rise motion-d2">
       <text class="eyebrow">{{product.categoryName}} / {{product.nameEn}}</text>
       <text wx:if="{{product.isEditorPick}}" class="detail__pick">编辑精选</text>
     </view>
-    <text class="detail__name serif">{{product.name}}</text>
-    <view class="price-row">
+    <text class="detail__name serif motion-rise motion-d3">{{product.name}}</text>
+    <view class="price-row motion-rise motion-d4">
       <view class="price-row__main">
         <text class="price-row__symbol">¥</text>
         <text class="price-row__price">{{product.rentalPrice}}</text>
@@ -38,12 +38,12 @@
       </view>
       <text class="price-row__retail">参考吊牌价 ¥{{product.retailPrice}}</text>
     </view>
-    <text class="price-row__demo">演示价格 · 非正式报价</text>
-    <text class="detail__intro">{{product.intro}}</text>
+    <text class="price-row__demo motion-fade motion-d4">演示价格 · 非正式报价</text>
+    <text class="detail__intro motion-soft motion-d4">{{product.intro}}</text>
   </view>
 
   <block wx:for="{{product.gallery}}" wx:key="src">
-    <view wx:if="{{index > 0}}" class="detail-photo detail-photo--{{index % 2 ? 'right' : 'left'}} page-body">
+    <view wx:if="{{index > 0}}" class="detail-photo detail-photo--{{index % 2 ? 'right' : 'left'}} page-body motion-rise">
       <view class="detail-photo__media">
         <image
           wx:if="{{!galleryFailed[index]}}"
@@ -70,7 +70,7 @@
     <view class="hairline"></view>
   </view>
 
-  <view class="detail__section page-body">
+  <view class="detail__section page-body motion-rise motion-d4">
     <view class="section-marker">
       <text class="section-marker__no">01</text>
       <view class="section-marker__line"></view>
@@ -100,7 +100,7 @@
     </view>
   </view>
 
-  <view class="detail__section page-body">
+  <view class="detail__section page-body motion-rise motion-d5">
     <view class="section-marker">
       <text class="section-marker__no">02</text>
       <view class="section-marker__line"></view>
@@ -136,7 +136,7 @@
     <text class="size-note">{{product.sizeGuide.note}}</text>
   </view>
 
-  <view class="detail__section page-body">
+  <view class="detail__section page-body motion-rise motion-d6">
     <view class="section-marker">
       <text class="section-marker__no">03</text>
       <view class="section-marker__line"></view>
@@ -158,17 +158,17 @@
     </view>
   </view>
 
-  <view class="detail__foot page-body">
+  <view class="detail__foot page-body motion-fade motion-d6">
     <text class="detail__demo-title">DEMO NOTE / 演示说明</text>
     <text wx:if="{{product.assetNote}}" class="detail__asset-note">{{product.assetNote}}</text>
     <text class="detail__asset-note">{{brand.assetNote}}</text>
     <text class="detail__updated">上架于 {{product.publishedLabel}}</text>
   </view>
 
-  <view class="detail-actions">
+  <view class="detail-actions motion-rise motion-d3">
     <view class="detail-actions__inner">
       <button
-        class="fav-button"
+        class="fav-button {{isFavorite ? 'fav-button--active' : ''}}"
         bindtap="toggleFavorite"
         hover-class="fav-button--pressed"
         aria-label="{{isFavorite ? '取消收藏' : '收藏'}}"
@@ -190,7 +190,7 @@
           <text class="contact-button__title">联系商家</text>
           <text class="contact-button__sub">复制手机号 / 微信号</text>
         </view>
-        <text class="contact-button__arrow">↗</text>
+        <image class="contact-button__arrow arrow-icon" src="/assets/icons/arrow-right-light.png" mode="aspectFit" aria-hidden="{{true}}" />
       </button>
     </view>
   </view>

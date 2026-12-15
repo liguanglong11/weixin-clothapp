@@ -40,10 +40,16 @@ button {
   line-height: inherit;
   text-align: inherit;
   overflow: visible;
+  transition: transform var(--motion-fast), opacity var(--motion-fast);
 }
 
 button::after {
   border: 0;
+}
+
+button:active {
+  transform: translateY(2rpx) scale(0.985);
+  opacity: 0.84;
 }
 
 .serif {
@@ -120,6 +126,7 @@ button::after {
 }
 
 .pressed {
+  transform: translateY(2rpx) scale(0.985);
   opacity: 0.72;
 }
 
@@ -159,4 +166,156 @@ button::after {
   margin-left: 4rpx;
   background: currentColor;
   vertical-align: middle;
+}
+
+.arrow-icon {
+  flex: 0 0 auto;
+  width: 24rpx;
+  height: 24rpx;
+}
+
+/* P0.2：克制的杂志式入场动效。基础状态始终可见，不依赖动画才能阅读。 */
+@keyframes p02-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22rpx, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes p02-rise-soft {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12rpx, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes p02-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes p02-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(-18rpx, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes p02-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes p02-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.motion-rise {
+  animation: p02-rise var(--motion-enter) both;
+}
+
+.motion-soft {
+  animation: p02-rise-soft 460ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.motion-fade {
+  animation: p02-fade 440ms ease both;
+}
+
+.motion-photo {
+  transform-origin: 50% 62%;
+  animation: p02-photo var(--motion-photo) both;
+}
+
+.motion-slide {
+  animation: p02-slide var(--motion-enter) both;
+}
+
+.motion-pop {
+  animation: p02-pop 360ms cubic-bezier(0.2, 0.82, 0.3, 1) both;
+}
+
+.motion-d1 {
+  animation-delay: 60ms;
+}
+
+.motion-d2 {
+  animation-delay: 110ms;
+}
+
+.motion-d3 {
+  animation-delay: 160ms;
+}
+
+.motion-d4 {
+  animation-delay: 210ms;
+}
+
+.motion-d5 {
+  animation-delay: 270ms;
+}
+
+.motion-d6 {
+  animation-delay: 330ms;
+}
+
+.motion-d7 {
+  animation-delay: 390ms;
+}
+
+.motion-d8 {
+  animation-delay: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise,
+  .motion-soft,
+  .motion-fade,
+  .motion-photo,
+  .motion-slide,
+  .motion-pop {
+    animation: none !important;
+  }
+
+  page,
+  view,
+  text,
+  image,
+  button,
+  scroll-view {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

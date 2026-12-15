@@ -10,7 +10,10 @@ Page({
     editorial: content.editorial,
     favoriteCount: 0,
     productCount: content.products.length,
-    contactVisible: false
+    contactVisible: false,
+    guideOpen: false,
+    guideHeight: '0px',
+    coverFailed: false
   },
 
   onShow() {
@@ -35,6 +38,28 @@ Page({
     wx.switchTab({ url: '/pages/explore/explore' });
   },
 
+  toggleGuide() {
+    if (this.data.guideOpen) {
+      this.setData({ guideOpen: false });
+      return;
+    }
+
+    this.setData({ guideOpen: true }, () => {
+      this.createSelectorQuery()
+        .select('.guide-collapse__inner')
+        .boundingClientRect((rect) => {
+          if (rect && rect.height) {
+            this.setData({ guideHeight: `${Math.ceil(rect.height)}px` });
+          }
+        })
+        .exec();
+    });
+  },
+
+  onCoverError() {
+    this.setData({ coverFailed: true });
+  },
+
   openContact() {
     this.setData({ contactVisible: true });
     setTabBarHidden(this, true);
@@ -42,6 +67,9 @@ Page({
 
   closeContact() {
     this.setData({ contactVisible: false });
+  },
+
+  onContactClosed() {
     setTabBarHidden(this, false);
   }
 });

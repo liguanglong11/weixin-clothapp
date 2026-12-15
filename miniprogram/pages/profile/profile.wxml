@@ -1,12 +1,30 @@
 <view class="profile page-with-tabbar">
   <view class="colophon page-body">
-    <view class="colophon__meta">
+    <view class="colophon__meta motion-fade motion-d1">
       <text class="eyebrow">ISOLA EDITORIAL / 读者存根</text>
       <text class="colophon__edition">{{editorial.issue.label}} · {{editorial.issue.year}}</text>
     </view>
-    <text class="colophon__title serif">屿光编辑部</text>
-    <text class="colophon__deck">一本关于借衣、穿衣与出门的夏日小书。</text>
-    <view class="colophon__reader">
+    <view class="colophon__main">
+      <view class="colophon__main-copy">
+        <text class="colophon__title serif motion-rise motion-d1">屿光编辑部</text>
+        <text class="colophon__deck motion-rise motion-d2">一本关于借衣、穿衣与出门的夏日小书。</text>
+      </view>
+      <view class="colophon__plate motion-photo motion-d3">
+        <image
+          wx:if="{{!coverFailed}}"
+          class="colophon__plate-image"
+          src="{{editorial.hero.image}}"
+          mode="aspectFill"
+          binderror="onCoverError"
+        />
+        <view wx:else class="colophon__plate-fallback image-fallback">
+          <text class="image-fallback__mark">ISOLA</text>
+          <text>本期封面</text>
+        </view>
+        <text class="colophon__plate-caption">COVER / {{editorial.hero.title}}</text>
+      </view>
+    </view>
+    <view class="colophon__reader motion-rise motion-d3">
       <view class="colophon__reader-copy">
         <text class="colophon__reader-label">本册读者</text>
         <text class="colophon__reader-name serif">新朋友</text>
@@ -18,7 +36,7 @@
     </view>
   </view>
 
-  <view class="obi">
+  <view class="obi motion-slide motion-d2">
     <view class="obi__inner page-body">
       <text class="obi__overline">BOOK JACKET / 腰封</text>
       <text class="obi__title serif">{{brand.tagline}}</text>
@@ -27,7 +45,7 @@
   </view>
 
   <view class="profile-body page-body">
-    <view class="reader-stats">
+    <view class="reader-stats motion-rise motion-d3">
       <button
         class="stat"
         bindtap="goFavorites"
@@ -50,15 +68,15 @@
       </button>
     </view>
 
-    <view class="profile-note">
+    <view class="profile-note motion-rise motion-d4">
       <text class="profile-note__mark">READER'S NOTE / 读者须知</text>
       <text class="profile-note__text">这是一本本地交互样书。无需登录，收藏只保存在当前设备。</text>
     </view>
 
-    <view class="contents">
+    <view class="contents motion-rise motion-d5">
       <view class="contents__head">
         <text class="eyebrow">CONTENTS / 目录</text>
-        <text class="contents__no">01 — 02</text>
+        <text class="contents__no">01 — 03</text>
       </view>
       <view class="contents__list">
         <button
@@ -72,38 +90,58 @@
             <text class="menu-row__title serif">我的收藏</text>
             <text class="menu-row__sub">回到心动清单</text>
           </view>
-          <text class="menu-row__arrow">→</text>
+          <image class="menu-row__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
         </button>
+
+        <button
+          class="menu-row menu-row--toggle {{guideOpen ? 'menu-row--open' : ''}}"
+          bindtap="toggleGuide"
+          hover-class="menu-row--pressed"
+          aria-label="租赁方式，{{guideOpen ? '已展开，点击收起' : '点击查看详细说明'}}"
+          aria-expanded="{{guideOpen}}"
+        >
+          <text class="menu-row__no">02</text>
+          <view class="menu-row__copy">
+            <text class="menu-row__title serif">租赁方式</text>
+            <text class="menu-row__sub">按次租赁、清洁养护与联系确认</text>
+          </view>
+          <image class="menu-row__toggle" src="/assets/icons/chevron-down.png" mode="aspectFit" aria-hidden="{{true}}" />
+        </button>
+
+        <view
+          class="guide-collapse {{guideOpen ? 'guide-collapse--open' : ''}}"
+          style="height: {{guideOpen ? guideHeight : '0px'}};"
+        >
+          <view class="guide-collapse__inner">
+            <view class="guide__steps">
+              <view class="guide__step" wx:for="{{brand.servicePoints}}" wx:key="title">
+                <text class="guide__no">0{{index + 1}}</text>
+                <view class="guide__copy">
+                  <text class="guide__title serif">{{item.title}}</text>
+                  <text class="guide__desc">{{item.desc}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
         <button
           class="menu-row"
           bindtap="openContact"
           hover-class="menu-row--pressed"
           aria-label="联系屿光，查看手机号与微信号"
         >
-          <text class="menu-row__no">02</text>
+          <text class="menu-row__no">03</text>
           <view class="menu-row__copy">
             <text class="menu-row__title serif">联系屿光</text>
             <text class="menu-row__sub">手机号与微信号</text>
           </view>
-          <text class="menu-row__arrow">→</text>
+          <image class="menu-row__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
         </button>
       </view>
     </view>
 
-    <view class="guide">
-      <text class="eyebrow">HOW IT WORKS / 租赁方式</text>
-      <view class="guide__steps">
-        <view class="guide__step" wx:for="{{brand.servicePoints}}" wx:key="title">
-          <text class="guide__no">0{{index + 1}}</text>
-          <view class="guide__copy">
-            <text class="guide__title serif">{{item.title}}</text>
-            <text class="guide__desc">{{item.desc}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="about">
+    <view class="about motion-rise motion-d6">
       <text class="eyebrow">FROM THE EDITORS / 封底手记</text>
       <text class="about__title serif">{{brand.tagline}}</text>
       <text class="about__text">{{brand.intro}}</text>
@@ -115,9 +153,9 @@
       </view>
     </view>
 
-    <view class="profile-footer">
+    <view class="profile-footer motion-fade motion-d7">
       <text>{{brand.name}} {{brand.nameEn}}</text>
-      <text>DEMO EDITION · P0.1</text>
+      <text>DEMO EDITION · P0.2</text>
     </view>
   </view>
 
@@ -126,5 +164,6 @@
     visible="{{contactVisible}}"
     brand="{{brand}}"
     bind:close="closeContact"
+    bind:closed="onContactClosed"
   />
 </view>

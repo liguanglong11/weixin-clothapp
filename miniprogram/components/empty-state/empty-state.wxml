@@ -11,6 +11,6 @@
     aria-label="{{actionLabel}}"
   >
     <text>{{actionLabel}}</text>
-    <text class="empty__arrow">→</text>
+    <image class="empty__arrow arrow-icon" src="/assets/icons/arrow-right-light.png" mode="aspectFit" aria-hidden="{{true}}" />
   </button>
 </view>

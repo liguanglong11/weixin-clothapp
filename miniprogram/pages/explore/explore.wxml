@@ -1,11 +1,13 @@
 <view class="explore page-with-tabbar">
   <view class="explore-head page-body">
-    <text class="eyebrow">THE WARDROBE / 当季衣橱</text>
-    <text class="explore-title serif">本期衣橱</text>
-    <text class="explore-desc">{{totalCount}} 件可租造型，按次租赁。挑一件喜欢的，慢慢看下去。</text>
+    <text class="eyebrow motion-soft motion-d1">THE WARDROBE / 当季衣橱</text>
+    <view class="explore-head__row motion-rise motion-d1">
+      <text class="explore-title serif">本期衣橱</text>
+      <text class="explore-desc">{{totalCount}} 件可租造型 / 按次租赁</text>
+    </view>
   </view>
 
-  <view class="filter">
+  <view class="filter motion-soft motion-d2">
     <scroll-view class="filter__scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
       <view class="filter__list">
         <button
@@ -24,83 +26,74 @@
     </scroll-view>
   </view>
 
-  <view class="result-bar page-body">
+  <view class="result-bar page-body motion-soft motion-d3">
     <text class="result-bar__count">{{activeCategoryName}} · {{resultCount}} 件</text>
     <button
-      class="sort-button"
+      class="sort-button {{sortVisible ? 'sort-button--active' : ''}}"
       bindtap="onSortTap"
       hover-class="sort-button--pressed"
       aria-label="当前排序：{{sortLabel}}，点击更改"
     >
       <text class="sort-button__label">排序</text>
       <text class="sort-button__value">{{sortLabel}}</text>
-      <text class="sort-button__mark">⌄</text>
+      <image class="sort-button__mark arrow-icon" src="/assets/icons/chevron-down.png" mode="aspectFit" aria-hidden="{{true}}" />
     </button>
   </view>
 
   <view wx:if="{{hasResults}}" class="looks page-body">
-    <view
-      wx:for="{{looks}}"
-      wx:key="id"
-      class="look look--{{item.layout}}"
-      data-id="{{item.id}}"
-      bindtap="onLookTap"
-      hover-class="look--pressed"
-      hover-stay-time="80"
-      aria-role="button"
-      aria-label="查看 {{item.name}} 详情"
-    >
-      <view class="look__media">
-        <image
-          wx:if="{{!item.imageFailed}}"
-          class="look__image"
-          src="{{item.cover}}"
-          mode="aspectFill"
-          lazy-load="{{true}}"
-          data-index="{{index}}"
-          binderror="onLookImageError"
-        />
-        <view wx:else class="look__fallback image-fallback">
-          <text class="image-fallback__mark">ISOLA</text>
-          <text>影像暂缺</text>
+    <view class="looks__grid">
+      <view class="looks__column">
+        <view
+          wx:for="{{leftColumn}}"
+          wx:key="id"
+          class="looks__item motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="onProductSelect"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.displayNo}}"
+            offset-top="{{item.offsetTop}}"
+          />
         </view>
       </view>
-      <view class="look__body">
-        <view class="look__meta">
-          <text class="look__no">{{item.displayNo}}</text>
-          <view class="look__rule"></view>
-          <text class="look__category">{{item.categoryName}}</text>
-          <text wx:if="{{item.isEditorPick}}" class="look__pick">编辑精选</text>
-        </view>
-        <text class="look__name serif">{{item.name}}</text>
-        <text class="look__excerpt">{{item.excerpt}}</text>
-        <view class="look__foot">
-          <view class="look__price-line">
-            <text class="look__price-symbol">¥</text><text class="look__price">{{item.rentalPrice}}</text><text class="look__unit"> / {{item.priceUnit}}</text>
-          </view>
-          <view class="look__link">
-            <text>查看造型</text>
-            <text class="look__link-arrow">→</text>
-          </view>
+      <view class="looks__column">
+        <view
+          wx:for="{{rightColumn}}"
+          wx:key="id"
+          class="looks__item motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="onProductSelect"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.displayNo}}"
+            offset-top="{{item.offsetTop}}"
+          />
         </view>
       </view>
     </view>
 
-    <view class="looks__end">
+    <view class="looks__end motion-fade motion-d6">
       <view class="looks__end-line"></view>
       <text>THE END OF THIS EDIT</text>
       <view class="looks__end-line"></view>
     </view>
   </view>
 
-  <empty-state
-    wx:else
-    eyebrow="AN EMPTY PAGE"
-    title="这一辑暂时是空的"
-    description="换一个分类看看，衣橱里还有别的造型在等你。"
-    action-label="查看全部衣橱"
-    bind:action="onEmptyAction"
-  />
+  <view wx:else class="empty-wrap motion-fade motion-d2">
+    <empty-state
+      eyebrow="AN EMPTY PAGE"
+      title="这一辑暂时是空的"
+      description="换一个分类看看，衣橱里还有别的造型在等你。"
+      action-label="查看全部衣橱"
+      bind:action="onEmptyAction"
+    />
+  </view>
 
   <view wx:if="{{sortVisible}}" class="sort-layer">
     <view class="sort-layer__mask" bindtap="closeSort" catchtouchmove="noop"></view>

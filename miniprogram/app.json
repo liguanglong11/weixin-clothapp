@@ -7,18 +7,18 @@
     "pages/detail/detail"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F6F8F4",
+    "navigationBarBackgroundColor": "#FFFFFF",
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "屿光 ISOLA",
-    "backgroundColor": "#F6F8F4",
-    "backgroundColorTop": "#F6F8F4",
-    "backgroundColorBottom": "#F6F8F4",
+    "backgroundColor": "#FFFFFF",
+    "backgroundColorTop": "#FFFFFF",
+    "backgroundColorBottom": "#FFFFFF",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
     "custom": true,
-    "color": "#76837B",
-    "selectedColor": "#132C24",
+    "color": "#78877F",
+    "selectedColor": "#173B2D",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [

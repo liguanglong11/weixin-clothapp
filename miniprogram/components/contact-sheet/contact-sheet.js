@@ -1,5 +1,7 @@
 'use strict';
 
+const PANEL_EXIT_MS = 300;
+
 Component({
   options: {
     styleIsolation: 'apply-shared'
@@ -15,17 +17,62 @@ Component({
     }
   },
   data: {
+    rendered: false,
+    shown: false,
     copiedField: '',
     copyError: ''
   },
   observers: {
     visible(visible) {
-      if (!visible) {
-        this.setData({ copiedField: '', copyError: '' });
+      if (visible) {
+        this.revealSheet();
+      } else {
+        this.hideSheet();
       }
     }
   },
+  lifetimes: {
+    detached() {
+      this.clearMotionTimers();
+    }
+  },
   methods: {
+    clearMotionTimers() {
+      if (this._openTimer) {
+        clearTimeout(this._openTimer);
+        this._openTimer = null;
+      }
+      if (this._closeTimer) {
+        clearTimeout(this._closeTimer);
+        this._closeTimer = null;
+      }
+    },
+    revealSheet() {
+      this.clearMotionTimers();
+      if (!this.data.rendered) {
+        this.setData({ rendered: true, shown: false, copiedField: '', copyError: '' });
+        this._openTimer = setTimeout(() => {
+          this._openTimer = null;
+          this.setData({ shown: true });
+        }, 20);
+      } else {
+        this.setData({ shown: true });
+      }
+    },
+    hideSheet() {
+      if (this._openTimer) {
+        clearTimeout(this._openTimer);
+        this._openTimer = null;
+      }
+      if (!this.data.rendered) return;
+      this.setData({ shown: false });
+      this.clearMotionTimers();
+      this._closeTimer = setTimeout(() => {
+        this._closeTimer = null;
+        this.setData({ rendered: false, copiedField: '', copyError: '' });
+        this.triggerEvent('closed');
+      }, PANEL_EXIT_MS);
+    },
     noop() {},
     handleMaskTap() {
       this.triggerEvent('close');

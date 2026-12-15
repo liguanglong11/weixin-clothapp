@@ -1,16 +1,16 @@
 <view class="home page-with-tabbar">
   <view class="home-masthead page-body" style="padding-top: {{statusBarHeight}}px;">
-    <view class="home-masthead__row">
+    <view class="home-masthead__row motion-fade motion-d1">
       <view class="brand-lockup" aria-label="屿光 ISOLA">
         <text class="brand-lockup__cn">屿光</text>
         <text class="brand-lockup__en">ISOLA</text>
       </view>
       <button class="home-masthead__link" bindtap="goExplore" hover-class="pressed" aria-label="浏览全部可租衣橱">
         <text>可租衣橱</text>
-        <text class="home-masthead__arrow">↗</text>
+        <image class="home-masthead__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
       </button>
     </view>
-    <view class="home-masthead__note">
+    <view class="home-masthead__note motion-fade motion-d2">
       <text>{{editorial.issue.label}} / {{editorial.issue.season}}</text>
       <text>服装租赁 · 按次把喜欢的穿出门</text>
     </view>
@@ -19,7 +19,7 @@
   <view class="hero">
     <image
       wx:if="{{!heroFailed}}"
-      class="hero__image"
+      class="hero__image motion-photo motion-d2"
       src="{{editorial.hero.image}}"
       mode="aspectFill"
       binderror="onHeroError"
@@ -30,30 +30,30 @@
     </view>
   </view>
 
-  <view class="hero-copy page-body">
-    <text class="eyebrow">{{editorial.hero.eyebrow}}</text>
-    <view class="hero-copy__heading">
+  <view class="hero-copy">
+    <text class="eyebrow motion-soft motion-d1">{{editorial.hero.eyebrow}}</text>
+    <view class="hero-copy__heading motion-rise motion-d1">
       <text class="hero-copy__title serif">{{editorial.hero.title}}</text>
       <text class="hero-copy__title-en">{{editorial.hero.titleEn}}</text>
     </view>
-    <view class="hero-copy__rental">
+    <view class="hero-copy__rental motion-rise motion-d3">
       <text class="hero-copy__rental-label">服装租赁</text>
       <text class="hero-copy__rental-meta">{{productCount}} 件可租造型 · 按次租赁</text>
     </view>
-    <text class="hero-copy__subtitle">{{editorial.hero.subtitle}}</text>
+    <text class="hero-copy__subtitle motion-soft motion-d3">{{editorial.hero.subtitle}}</text>
     <button
-      class="hero-copy__cta"
+      class="hero-copy__cta motion-rise motion-d4"
       bindtap="goExplore"
       hover-class="hero-copy__cta--pressed"
       aria-label="浏览本期可租衣橱"
     >
       <text>{{editorial.hero.cta}}</text>
-      <text class="hero-copy__cta-arrow">→</text>
+      <image class="hero-copy__cta-arrow arrow-icon" src="/assets/icons/arrow-right-light.png" mode="aspectFit" aria-hidden="{{true}}" />
     </button>
-    <text class="hero-copy__hint">挑好喜欢的造型，联系商家确认档期。</text>
+    <text class="hero-copy__hint motion-fade motion-d4">挑好喜欢的造型，联系商家确认档期。</text>
   </view>
 
-  <view class="home-section note page-body">
+  <view class="home-section note page-body motion-rise motion-d2">
     <view class="section-marker">
       <text class="section-marker__no">01</text>
       <view class="section-marker__line"></view>
@@ -64,7 +64,7 @@
     <text class="note__signature">{{editorial.note.signature}}</text>
   </view>
 
-  <view wx:if="{{feature}}" class="home-section feature page-body">
+  <view wx:if="{{feature}}" class="home-section feature page-body motion-rise motion-d3">
     <view class="section-marker">
       <text class="section-marker__no">02</text>
       <view class="section-marker__line"></view>
@@ -111,7 +111,7 @@
     </view>
   </view>
 
-  <view class="home-section mood">
+  <view class="home-section mood motion-rise motion-d4">
     <view class="section-marker page-body">
       <text class="section-marker__no">03</text>
       <view class="section-marker__line"></view>
@@ -130,14 +130,14 @@
         <text>影像暂缺</text>
       </view>
     </view>
-    <view class="mood__copy page-body">
+    <view class="mood__copy">
       <text class="mood__title serif">{{editorial.mood.title}}</text>
       <text class="mood__body">{{editorial.mood.body}}</text>
       <text class="mood__note">{{editorial.mood.note}}</text>
     </view>
   </view>
 
-  <view class="home-section curated page-body">
+  <view class="home-section curated page-body motion-rise motion-d5">
     <view class="section-marker">
       <text class="section-marker__no">04</text>
       <view class="section-marker__line"></view>
@@ -147,37 +147,47 @@
     <text class="section-copy">{{editorial.curatedIntro}}</text>
     <view class="curated__grid">
       <view class="curated__column">
-        <product-tile
+        <view
           wx:for="{{curatedLeft}}"
           wx:key="id"
-          product="{{item}}"
-          variant="{{item.variant}}"
-          index-label="{{item.indexLabel}}"
-          offset-top="{{item.offsetTop}}"
-          bind:select="goDetail"
-        />
+          class="curated__item motion-rise"
+          style="animation-delay: {{260 + index * 70}}ms;"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.indexLabel}}"
+            offset-top="{{item.offsetTop}}"
+            bind:select="goDetail"
+          />
+        </view>
       </view>
       <view class="curated__column">
-        <product-tile
+        <view
           wx:for="{{curatedRight}}"
           wx:key="id"
-          product="{{item}}"
-          variant="{{item.variant}}"
-          index-label="{{item.indexLabel}}"
-          offset-top="{{item.offsetTop}}"
-          bind:select="goDetail"
-        />
+          class="curated__item motion-rise"
+          style="animation-delay: {{300 + index * 70}}ms;"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.indexLabel}}"
+            offset-top="{{item.offsetTop}}"
+            bind:select="goDetail"
+          />
+        </view>
       </view>
     </view>
     <button class="all-link" bindtap="goExplore" hover-class="all-link--pressed" aria-label="查看全部可租衣橱">
       <text>查看全部 {{productCount}} 件可租衣橱</text>
-      <text class="all-link__arrow">→</text>
+      <image class="all-link__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
     </button>
   </view>
 
-  <view class="service-band">
+  <view class="service-band motion-rise motion-d6">
     <view class="page-body">
-      <view class="section-marker section-marker--light">
+      <view class="section-marker">
         <text class="section-marker__no">05</text>
         <view class="section-marker__line"></view>
         <text class="section-marker__label">HOW IT WORKS / 租赁方式</text>
@@ -199,6 +209,6 @@
       <text class="home-footer__en">{{brand.nameEn}}</text>
     </view>
     <text class="home-footer__tagline">{{brand.tagline}}</text>
-    <text class="home-footer__small">LOCAL PROTOTYPE · P0.1 · 2026</text>
+    <text class="home-footer__small">LOCAL PROTOTYPE · P0.2 · 2026</text>
   </view>
 </view>

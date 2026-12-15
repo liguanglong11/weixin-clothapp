@@ -1,6 +1,7 @@
 {
   "navigationBarTitleText": "探索衣橱",
   "usingComponents": {
+    "product-tile": "/components/product-tile/product-tile",
     "empty-state": "/components/empty-state/empty-state"
   }
 }

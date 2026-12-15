@@ -4,6 +4,7 @@
   align-items: center;
   padding: 104rpx 24rpx 120rpx;
   text-align: center;
+  animation: p02-fade 440ms ease both;
 }
 
 .empty__rule {
@@ -37,20 +38,24 @@
   min-height: 88rpx;
   margin-top: 40rpx;
   padding: 0 38rpx;
-  border-radius: var(--radius-s);
+  border-radius: 18rpx;
   background: var(--color-accent);
   color: var(--color-on-dark);
   font-size: 26rpx;
   font-weight: 600;
   letter-spacing: 0.04em;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), opacity var(--motion-fast);
 }
 
 .empty__button--pressed {
+  transform: translateY(2rpx) scale(0.98);
   opacity: 0.76;
+  box-shadow: none;
 }
 
 .empty__arrow {
   margin-left: 12rpx;
-  font-family: var(--font-latin);
-  font-size: 28rpx;
+  width: 24rpx;
+  height: 24rpx;
 }

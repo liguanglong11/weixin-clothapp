@@ -4,8 +4,8 @@
 }
 
 .colophon {
-  padding-top: 54rpx;
-  padding-bottom: 38rpx;
+  padding-top: 44rpx;
+  padding-bottom: 28rpx;
 }
 
 .colophon__meta {
@@ -13,7 +13,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 20rpx;
-  padding-bottom: 16rpx;
+  padding-bottom: 14rpx;
   border-bottom: 1px solid var(--color-line);
 }
 
@@ -31,23 +31,72 @@
   letter-spacing: 0.1em;
 }
 
+.colophon__main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22rpx;
+  margin-top: 24rpx;
+}
+
+.colophon__main-copy {
+  flex: 1;
+  min-width: 0;
+}
+
 .colophon__title {
   display: block;
-  margin-top: 34rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 76rpx;
+  font-size: 64rpx;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.04em;
+  line-height: 1.18;
+  letter-spacing: 0.035em;
 }
 
 .colophon__deck {
   display: block;
-  margin-top: 15rpx;
+  margin-top: 14rpx;
   color: var(--color-ink-2);
-  font-size: 27rpx;
-  line-height: 1.8;
+  font-size: 25rpx;
+  line-height: 1.78;
+}
+
+.colophon__plate {
+  flex: 0 0 190rpx;
+  width: 190rpx;
+  margin-top: 4rpx;
+  padding: 6rpx 6rpx 0;
+  border: 1px solid var(--color-line);
+  border-radius: 10rpx;
+  background: var(--color-paper-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.colophon__plate-image,
+.colophon__plate-fallback {
+  width: 100%;
+  height: 234rpx;
+  border-radius: 4rpx;
+  background: var(--color-paper-deep);
+}
+
+.colophon__plate-fallback {
+  font-size: 20rpx;
+}
+
+.colophon__plate-caption {
+  display: block;
+  padding: 6rpx 0 8rpx;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 15rpx;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .colophon__reader {
@@ -55,8 +104,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 20rpx;
-  margin-top: 44rpx;
-  padding-top: 20rpx;
+  margin-top: 26rpx;
+  padding-top: 18rpx;
   border-top: 1px solid var(--color-line);
 }
 
@@ -70,10 +119,10 @@
 
 .colophon__reader-name {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 4rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 40rpx;
+  font-size: 36rpx;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -83,16 +132,21 @@
   flex-direction: column;
   align-items: flex-end;
   color: var(--color-muted);
-  font-size: 22rpx;
+  font-size: 21rpx;
   line-height: 1.65;
 }
 
 .obi {
-  padding: 26rpx 0;
-  border-top: 6rpx solid var(--color-ink);
-  border-bottom: 6rpx solid var(--color-ink);
-  background: var(--color-accent);
-  color: var(--color-on-dark);
+  position: relative;
+  z-index: 2;
+  margin: -4rpx 18rpx 0;
+  padding: 22rpx 0;
+  border-top: 3rpx solid var(--color-accent-bright);
+  border-bottom: 3rpx solid var(--color-accent-bright);
+  border-radius: 18rpx;
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-soft);
 }
 
 .obi__inner {
@@ -103,42 +157,46 @@
 }
 
 .obi__overline {
-  color: var(--color-on-dark-muted);
+  color: var(--color-accent);
   font-family: var(--font-latin);
-  font-size: 18rpx;
+  font-size: 17rpx;
   line-height: 1.4;
   letter-spacing: 0.14em;
 }
 
 .obi__title {
   display: block;
-  margin-top: 8rpx;
-  color: var(--color-on-dark);
+  margin-top: 6rpx;
+  color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 44rpx;
+  font-size: 40rpx;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.04em;
 }
 
 .obi__meta {
-  margin-top: 8rpx;
-  color: var(--color-on-dark-muted);
+  margin-top: 4rpx;
+  color: var(--color-muted);
   font-family: var(--font-latin);
-  font-size: 19rpx;
+  font-size: 18rpx;
   line-height: 1.5;
   letter-spacing: 0.08em;
 }
 
 .profile-body {
-  padding-top: 0;
+  padding-top: 30rpx;
   padding-bottom: 30rpx;
 }
 
 .reader-stats {
   display: flex;
   align-items: stretch;
-  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-soft);
+  box-shadow: var(--shadow-soft);
 }
 
 .stat {
@@ -147,9 +205,10 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding: 30rpx 0;
+  padding: 24rpx 20rpx 22rpx;
   color: var(--color-ink);
   text-align: left;
+  transition: transform var(--motion-fast), background-color var(--motion-fast);
 }
 
 .stat + .stat {
@@ -158,7 +217,8 @@
 }
 
 .stat--pressed {
-  opacity: 0.65;
+  transform: translateY(2rpx) scale(0.995);
+  background: var(--color-mint);
 }
 
 .stat__label {
@@ -170,16 +230,16 @@
 
 .stat__value {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 4rpx;
   font-family: var(--font-latin);
-  font-size: 64rpx;
+  font-size: 60rpx;
   font-weight: 600;
   line-height: 1.1;
 }
 
 .stat__sub {
   display: block;
-  margin-top: 5rpx;
+  margin-top: 4rpx;
   color: var(--color-muted);
   font-size: 21rpx;
   line-height: 1.5;
@@ -188,16 +248,16 @@
 .profile-note {
   display: flex;
   align-items: flex-start;
-  gap: 14rpx;
-  margin-top: 28rpx;
-  padding: 20rpx 0;
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
+  gap: 12rpx;
+  margin-top: 22rpx;
+  padding: 17rpx 20rpx;
+  border-radius: 18rpx;
+  background: var(--color-mint);
 }
 
 .profile-note__mark {
   flex: 0 0 auto;
-  margin-top: 3rpx;
+  margin-top: 2rpx;
   color: var(--color-accent);
   font-family: var(--font-latin);
   font-size: 17rpx;
@@ -207,13 +267,13 @@
 
 .profile-note__text {
   flex: 1;
-  color: var(--color-muted);
-  font-size: 22rpx;
+  color: var(--color-ink-2);
+  font-size: 21rpx;
   line-height: 1.75;
 }
 
 .contents {
-  margin-top: 48rpx;
+  margin-top: 44rpx;
 }
 
 .contents__head {
@@ -239,20 +299,26 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 124rpx;
-  padding: 22rpx 0;
+  min-height: 114rpx;
+  padding: 20rpx 0;
   border-bottom: 1px solid var(--color-line);
   color: var(--color-ink);
   text-align: left;
+  transition: transform var(--motion-fast), background-color var(--motion-fast);
 }
 
 .menu-row--pressed {
-  opacity: 0.62;
+  transform: translateY(1rpx);
+  background: var(--color-mint);
+}
+
+.menu-row--open {
+  background: var(--color-mint);
 }
 
 .menu-row__no {
   flex: 0 0 auto;
-  width: 58rpx;
+  width: 54rpx;
   color: var(--color-accent);
   font-family: var(--font-latin);
   font-size: 21rpx;
@@ -269,51 +335,76 @@
   display: block;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 32rpx;
+  font-size: 31rpx;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .menu-row__sub {
   display: block;
-  margin-top: 4rpx;
+  margin-top: 3rpx;
   color: var(--color-muted);
-  font-size: 22rpx;
+  font-size: 21rpx;
   line-height: 1.5;
 }
 
 .menu-row__arrow {
   flex: 0 0 auto;
-  margin-left: 20rpx;
-  color: var(--color-accent);
-  font-family: var(--font-latin);
-  font-size: 34rpx;
-  line-height: 1;
+  margin-left: 18rpx;
+  width: 26rpx;
+  height: 26rpx;
 }
 
-.guide {
-  margin-top: 54rpx;
+.menu-row__toggle {
+  flex: 0 0 auto;
+  width: 26rpx;
+  height: 26rpx;
+  margin-left: 18rpx;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu-row--open .menu-row__toggle {
+  transform: rotate(180deg);
+}
+
+.guide-collapse {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: height 340ms cubic-bezier(0.22, 0.8, 0.28, 1), opacity 240ms ease;
+}
+
+.guide-collapse--open {
+  opacity: 1;
+}
+
+.guide-collapse__inner {
+  padding: 8rpx 0 22rpx;
+  border-bottom: 1px solid var(--color-line);
 }
 
 .guide__steps {
-  margin-top: 20rpx;
-  border-bottom: 1px solid var(--color-line);
+  margin-top: 0;
 }
 
 .guide__step {
   display: flex;
   align-items: flex-start;
-  padding: 20rpx 0;
+  padding: 17rpx 0;
   border-top: 1px solid var(--color-line);
+}
+
+.guide__step:first-child {
+  border-top: 0;
 }
 
 .guide__no {
   flex: 0 0 auto;
-  width: 52rpx;
+  width: 50rpx;
   color: var(--color-accent);
   font-family: var(--font-latin);
-  font-size: 21rpx;
-  line-height: 1.9;
+  font-size: 20rpx;
+  line-height: 1.85;
   letter-spacing: 0.04em;
 }
 
@@ -326,49 +417,49 @@
   display: block;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .guide__desc {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 4rpx;
   color: var(--color-muted);
-  font-size: 23rpx;
+  font-size: 22rpx;
   line-height: 1.7;
 }
 
 .about {
-  margin-top: 54rpx;
-  padding-top: 34rpx;
-  padding-bottom: 36rpx;
+  margin-top: 48rpx;
+  padding-top: 30rpx;
+  padding-bottom: 30rpx;
   border-top: 1px solid var(--color-line-strong);
   border-bottom: 1px solid var(--color-line);
 }
 
 .about__title {
   display: block;
-  margin-top: 18rpx;
+  margin-top: 16rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 46rpx;
+  font-size: 44rpx;
   font-weight: 600;
   line-height: 1.4;
 }
 
 .about__text {
   display: block;
-  margin-top: 20rpx;
+  margin-top: 18rpx;
   color: var(--color-ink-2);
-  font-size: 26rpx;
+  font-size: 25rpx;
   line-height: 1.9;
   text-align: justify;
 }
 
 .about__policy {
   display: block;
-  margin-top: 20rpx;
+  margin-top: 18rpx;
   color: var(--color-muted);
   font-size: 22rpx;
   line-height: 1.7;
@@ -379,8 +470,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 10rpx 14rpx;
-  margin-top: 26rpx;
-  padding-top: 18rpx;
+  margin-top: 24rpx;
+  padding-top: 16rpx;
   border-top: 1px solid var(--color-line);
 }
 
@@ -414,8 +505,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10rpx 24rpx;
-  margin-top: 42rpx;
-  padding-top: 22rpx;
+  margin-top: 36rpx;
+  padding-top: 20rpx;
   border-top: 1px solid var(--color-line);
   color: var(--color-muted);
   font-family: var(--font-latin);
@@ -426,23 +517,29 @@
 
 @media (max-width: 350px) {
   .colophon__title {
-    font-size: 64rpx;
+    font-size: 56rpx;
+  }
+
+  .colophon__plate {
+    flex-basis: 168rpx;
+    width: 168rpx;
+  }
+
+  .colophon__plate-image,
+  .colophon__plate-fallback {
+    height: 208rpx;
   }
 
   .obi__title {
-    font-size: 38rpx;
+    font-size: 36rpx;
   }
 
   .stat__value {
-    font-size: 54rpx;
+    font-size: 52rpx;
   }
 
   .menu-row__no {
     width: 46rpx;
-  }
-
-  .profile-note {
-    gap: 10rpx;
   }
 
   .profile-note__mark {

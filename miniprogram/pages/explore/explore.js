@@ -17,18 +17,10 @@ const SORT_DESCRIPTIONS = {
 const SORT_OPTIONS = getSortOptions().map((option) => Object.assign({}, option, {
   description: SORT_DESCRIPTIONS[option.value]
 }));
-const LOOK_LAYOUTS = ['right', 'wide', 'left'];
+const GRID_VARIANTS = ['tall', 'square', 'short', 'wide', 'tall', 'short', 'square', 'tall', 'short', 'wide'];
 
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
-}
-
-function getExcerpt(intro) {
-  const text = String(intro || '').trim();
-  if (!text) return '';
-  const match = text.match(/^[^。！？]+[。！？]?/);
-  const sentence = match ? match[0] : text;
-  return sentence.length > 52 ? `${sentence.slice(0, 50)}…` : sentence;
 }
 
 Page({
@@ -43,7 +35,8 @@ Page({
     totalCount: content.products.length,
     resultCount: content.products.length,
     hasResults: true,
-    looks: []
+    leftColumn: [],
+    rightColumn: []
   },
 
   onLoad() {
@@ -86,19 +79,22 @@ Page({
       categoryId: activeCategory,
       sort: this.data.sort
     });
-    const looks = results.map((product, index) => Object.assign({}, product, {
+    const items = results.map((product, index) => Object.assign({}, product, {
       displayNo: padNumber(index + 1),
-      layout: index === 0 ? 'lead' : LOOK_LAYOUTS[(index - 1) % LOOK_LAYOUTS.length],
-      excerpt: getExcerpt(product.intro),
-      imageFailed: false
+      variant: GRID_VARIANTS[index % GRID_VARIANTS.length],
+      offsetTop: index === 1,
+      enterDelay: 40 + index * 40
     }));
+    const leftColumn = items.filter((item, index) => index % 2 === 0);
+    const rightColumn = items.filter((item, index) => index % 2 === 1);
 
     this.setData({
       activeCategoryName,
       sortLabel: getSortLabel(this.data.sort),
       resultCount: results.length,
       hasResults: results.length > 0,
-      looks
+      leftColumn,
+      rightColumn
     });
   },
 
@@ -132,16 +128,11 @@ Page({
   noop() {
   },
 
-  onLookTap(event) {
-    const id = event.currentTarget.dataset.id;
+  onProductSelect(event) {
+    const dataset = event.currentTarget && event.currentTarget.dataset;
+    const id = (dataset && dataset.id) || (event.detail && event.detail.id);
     if (!id) return;
     wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}` });
-  },
-
-  onLookImageError(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    if (!Number.isInteger(index)) return;
-    this.setData({ [`looks[${index}].imageFailed`]: true });
   },
 
   onEmptyAction() {
