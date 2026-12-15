@@ -136,6 +136,7 @@ function validateAll(options) {
       if (product.images[0].src !== product.cover) {
         fail(`${label}.images[0].src 应与 cover 一致`);
       }
+      const seenSources = new Set();
       product.images.forEach((image, imageIndex) => {
         imageCount += 1;
         if (!isNonEmptyString(image.src) || /^https?:\/\//i.test(image.src)) {
@@ -146,6 +147,10 @@ function validateAll(options) {
           productImageBytes += assetBytes(image.src);
         }
         if (!isNonEmptyString(image.caption)) fail(`${label}.images[${imageIndex}].caption 不能为空`);
+        if (seenSources.has(image.src)) {
+          fail(`${label}.images[${imageIndex}].src 与本商品已有图片重复`);
+        }
+        seenSources.add(image.src);
       });
     }
     const guide = product.sizeGuide || {};

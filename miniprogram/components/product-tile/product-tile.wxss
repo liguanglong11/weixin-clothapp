@@ -3,10 +3,9 @@
   width: 100%;
   color: var(--color-ink);
   overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--color-paper-soft);
-  box-shadow: var(--shadow-card);
-  transition: transform var(--motion-fast), box-shadow var(--motion-fast), opacity var(--motion-fast);
+  border-radius: 0;
+  background: transparent;
+  transition: transform var(--motion-fast), opacity var(--motion-fast);
 }
 
 .tile--offset {
@@ -15,8 +14,7 @@
 
 .tile--pressed {
   transform: translateY(3rpx) scale(0.985);
-  opacity: 0.92;
-  box-shadow: var(--shadow-soft);
+  opacity: 0.86;
 }
 
 .tile__media {
@@ -41,6 +39,17 @@
 
 .tile__media--wide {
   padding-top: 78%;
+}
+
+.tile__media::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  width: 22%;
+  height: 8rpx;
+  background: var(--color-accent-vivid);
+  content: '';
 }
 
 .tile__image {
@@ -87,17 +96,19 @@
 
 .tile__no {
   color: var(--color-accent);
-  font-family: var(--font-latin);
-  font-size: 20rpx;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 42rpx;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 
 .tile__pick {
   margin-left: auto;
-  color: var(--color-accent);
-  font-size: 19rpx;
-  line-height: 1.4;
+  padding: 5rpx 10rpx;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  font-size: 18rpx;
+  line-height: 1.3;
   letter-spacing: 0.04em;
 }
 
@@ -105,7 +116,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 16rpx 18rpx 22rpx;
+  padding: 14rpx 0 24rpx;
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color var(--motion-fast), padding-left var(--motion-fast), padding-right var(--motion-fast);
 }
 
 .tile__category {
@@ -120,7 +133,7 @@
   margin-top: 8rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 29rpx;
+  font-size: 30rpx;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.01em;

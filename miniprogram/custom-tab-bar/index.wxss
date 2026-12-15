@@ -4,10 +4,9 @@
   bottom: 0;
   left: 0;
   z-index: 1000;
-  border-top: 1px solid var(--color-line);
+  border-top: 2rpx solid var(--color-ink);
   /* 自定义 tabBar 独立渲染，固定白底确保滚动内容不会透出。 */
   background: #FFFFFF;
-  box-shadow: 0 -8rpx 26rpx rgba(23, 70, 50, 0.05);
   padding-bottom: 0;
   padding-bottom: env(safe-area-inset-bottom);
   padding-bottom: constant(safe-area-inset-bottom);
@@ -54,11 +53,11 @@
   position: absolute;
   bottom: -9rpx;
   left: 50%;
-  width: 7rpx;
-  height: 7rpx;
-  margin-left: -3.5rpx;
-  border-radius: 50%;
-  background: var(--color-accent);
+  width: 28rpx;
+  height: 4rpx;
+  margin-left: -14rpx;
+  border-radius: 0;
+  background: var(--color-accent-vivid);
 }
 
 .tab-bar__label {

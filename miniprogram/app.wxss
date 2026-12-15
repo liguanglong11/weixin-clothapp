@@ -1,6 +1,8 @@
 @import "./styles/tokens.wxss";
 
 page {
+  width: 100%;
+  overflow-x: hidden;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -174,136 +176,133 @@ button:active {
   height: 24rpx;
 }
 
-/* P0.2：克制的杂志式入场动效。基础状态始终可见，不依赖动画才能阅读。 */
-@keyframes p02-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22rpx, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+/* P0.3：页面动效只在根节点带 motion-on 时触发，页面 onHide 清空、onShow 重放。 */
+@keyframes p03-rise {
+  from { opacity: 0; transform: translate3d(0, 24rpx, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes p02-rise-soft {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12rpx, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes p03-rise-soft {
+  from { opacity: 0; transform: translate3d(0, 14rpx, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes p02-photo {
-  from {
-    opacity: 0;
-    transform: scale(1.035);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes p03-photo {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes p02-slide {
-  from {
-    opacity: 0;
-    transform: translate3d(-18rpx, 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes p03-slide {
+  from { opacity: 0; transform: translate3d(-22rpx, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-@keyframes p02-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+@keyframes p03-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@keyframes p02-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+@keyframes p03-pop {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.motion-rise {
-  animation: p02-rise var(--motion-enter) both;
+/* 装饰大字：从视口左侧或右侧之外直接落到最终排版位置。 */
+@keyframes p03-line-left {
+  from { opacity: 0.25; transform: translate3d(-112vw, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.motion-soft {
-  animation: p02-rise-soft 460ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+@keyframes p03-line-right {
+  from { opacity: 0.25; transform: translate3d(112vw, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.motion-fade {
-  animation: p02-fade 440ms ease both;
+.motion-on .motion-rise {
+  animation: p03-rise var(--motion-enter) both;
 }
 
-.motion-photo {
+.motion-on .motion-soft {
+  animation: p03-rise-soft 480ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+}
+
+.motion-on .motion-fade {
+  animation: p03-fade 460ms ease both;
+}
+
+.motion-on .motion-photo {
   transform-origin: 50% 62%;
-  animation: p02-photo var(--motion-photo) both;
+  animation: p03-photo var(--motion-photo) both;
 }
 
-.motion-slide {
-  animation: p02-slide var(--motion-enter) both;
+.motion-on .motion-slide {
+  animation: p03-slide var(--motion-enter) both;
 }
 
-.motion-pop {
-  animation: p02-pop 360ms cubic-bezier(0.2, 0.82, 0.3, 1) both;
+.motion-on .motion-pop {
+  animation: p03-pop 360ms cubic-bezier(0.2, 0.82, 0.3, 1) both;
 }
 
-.motion-d1 {
-  animation-delay: 60ms;
+.line-window {
+  display: block;
+  overflow: hidden;
 }
 
-.motion-d2 {
-  animation-delay: 110ms;
+.line-slide {
+  display: block;
+  white-space: nowrap;
 }
 
-.motion-d3 {
-  animation-delay: 160ms;
+.motion-on .line-slide--left {
+  animation: p03-line-left var(--motion-line) both;
 }
 
-.motion-d4 {
-  animation-delay: 210ms;
+.motion-on .line-slide--right {
+  animation: p03-line-right var(--motion-line) both;
 }
 
-.motion-d5 {
-  animation-delay: 270ms;
-}
+.line-delay-1 { animation-delay: 70ms; }
+.line-delay-2 { animation-delay: 210ms; }
+.line-delay-3 { animation-delay: 350ms; }
+.line-delay-4 { animation-delay: 490ms; }
 
-.motion-d6 {
-  animation-delay: 330ms;
-}
+.motion-d1 { animation-delay: 60ms; }
+.motion-d2 { animation-delay: 110ms; }
+.motion-d3 { animation-delay: 160ms; }
+.motion-d4 { animation-delay: 210ms; }
+.motion-d5 { animation-delay: 270ms; }
+.motion-d6 { animation-delay: 330ms; }
+.motion-d7 { animation-delay: 390ms; }
+.motion-d8 { animation-delay: 450ms; }
 
-.motion-d7 {
-  animation-delay: 390ms;
-}
-
-.motion-d8 {
-  animation-delay: 450ms;
+.display-word {
+  display: block;
+  color: var(--color-accent-vivid);
+  font-family: var(--font-display);
+  font-size: 92rpx;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-rise,
-  .motion-soft,
-  .motion-fade,
-  .motion-photo,
-  .motion-slide,
-  .motion-pop {
+  .motion-on .motion-rise,
+  .motion-on .motion-soft,
+  .motion-on .motion-fade,
+  .motion-on .motion-photo,
+  .motion-on .motion-slide,
+  .motion-on .motion-pop,
+  .motion-on .line-slide--left,
+  .motion-on .line-slide--right {
     animation: none !important;
+  }
+
+  .gallery-reveal,
+  .gallery-reveal .detail-shot__image {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   page,

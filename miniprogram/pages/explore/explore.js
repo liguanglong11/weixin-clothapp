@@ -33,10 +33,12 @@ Page({
     sortOptions: SORT_OPTIONS,
     sortVisible: false,
     totalCount: content.products.length,
+    issue: content.editorial.issue,
     resultCount: content.products.length,
     hasResults: true,
     leftColumn: [],
-    rightColumn: []
+    rightColumn: [],
+    motionOn: false
   },
 
   onLoad() {
@@ -61,9 +63,11 @@ Page({
 
   onShow() {
     syncTabBar(this, 1);
+    this.setData({ motionOn: true });
   },
 
   onHide() {
+    this.setData({ motionOn: false });
     if (this.data.sortVisible) {
       this.setData({ sortVisible: false });
     }

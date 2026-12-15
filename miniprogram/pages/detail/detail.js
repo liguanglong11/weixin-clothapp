@@ -2,6 +2,7 @@
 
 const content = require('../../data/index.js');
 const favorites = require('../../services/favorites.js');
+const { getGalleryLayout } = require('../../utils/editorial-gallery.js');
 
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
@@ -16,7 +17,8 @@ Page({
     isFavorite: false,
     contactVisible: false,
     sizeRows: [],
-    notices: []
+    notices: [],
+    motionOn: false
   },
 
   onLoad(options) {
@@ -35,11 +37,16 @@ Page({
       return;
     }
 
+    const roles = getGalleryLayout(product.images.length);
+    const gallery = product.images.map((image, index) => Object.assign({}, image, {
+      displayNo: padNumber(index + 1),
+      caption: image.caption.replace(/^LOOK\s*\d+\s*·\s*/, ''),
+      layout: roles[index].layout,
+      roleLabel: roles[index].roleLabel,
+      revealed: index === 0
+    }));
     const productView = Object.assign({}, product, {
-      gallery: product.images.map((image, index) => Object.assign({}, image, {
-        displayNo: padNumber(index + 1),
-        caption: image.caption.replace(/^LOOK\s*\d+\s*·\s*/, '')
-      })),
+      gallery,
       galleryCountLabel: padNumber(product.images.length),
       publishedLabel: product.publishedAt.replace(/-/g, '.')
     });
@@ -60,11 +67,73 @@ Page({
     wx.setNavigationBarTitle({ title: product.name });
   },
 
+  onReady() {
+    this.ensureGalleryObserver();
+  },
+
   onShow() {
     const product = this.data.product;
     if (product) {
-      this.setData({ isFavorite: favorites.isFavorite(product.id) });
+      this.setData({ motionOn: true, isFavorite: favorites.isFavorite(product.id) });
+      wx.nextTick(() => this.ensureGalleryObserver());
     }
+  },
+
+  onHide() {
+    this.setData({ motionOn: false });
+    this.stopGalleryObserver();
+  },
+
+  onUnload() {
+    this.stopGalleryObserver();
+  },
+
+  stopGalleryObserver() {
+    if (this._galleryObserver) {
+      this._galleryObserver.disconnect();
+      this._galleryObserver = null;
+    }
+  },
+
+  ensureGalleryObserver() {
+    const product = this.data.product;
+    if (!product || this._galleryObserver) return;
+    const pending = product.gallery.some((item, index) => index > 0 && !item.revealed);
+    if (!pending || typeof this.createIntersectionObserver !== 'function') {
+      if (pending) {
+        const allVisible = {};
+        product.gallery.forEach((item, index) => {
+          if (index > 0 && !item.revealed) allVisible[`product.gallery[${index}].revealed`] = true;
+        });
+        this.setData(allVisible);
+      }
+      return;
+    }
+
+    const observer = this.createIntersectionObserver({
+      observeAll: true,
+      thresholds: [0.08],
+      nativeMode: true
+    });
+    this._galleryObserver = observer;
+    observer
+      .relativeToViewport()
+      .observe('.gallery-reveal', (result) => this.revealGalleryItem(result));
+  },
+
+  revealGalleryItem(result) {
+    const index = Number(result && result.dataset ? result.dataset.index : -1);
+    const product = this.data.product;
+    if (!product || !Number.isInteger(index) || index <= 0 || index >= product.gallery.length) return;
+    if (product.gallery[index].revealed) return;
+    if (!result.intersectionRatio) return;
+
+    this.setData({ [`product.gallery[${index}].revealed`]: true }, () => {
+      const latest = this.data.product;
+      if (!latest) return;
+      const allRevealed = latest.gallery.every((item, itemIndex) => itemIndex === 0 || item.revealed);
+      if (allRevealed) this.stopGalleryObserver();
+    });
   },
 
   onGalleryError(event) {

@@ -4,14 +4,13 @@
   align-items: center;
   padding: 104rpx 24rpx 120rpx;
   text-align: center;
-  animation: p02-fade 440ms ease both;
 }
 
 .empty__rule {
   width: 48rpx;
   height: 2rpx;
   margin-bottom: 28rpx;
-  background: var(--color-accent);
+  background: var(--color-accent-vivid);
 }
 
 .empty__title {
@@ -38,7 +37,7 @@
   min-height: 88rpx;
   margin-top: 40rpx;
   padding: 0 38rpx;
-  border-radius: 18rpx;
+  border-radius: 0;
   background: var(--color-accent);
   color: var(--color-on-dark);
   font-size: 26rpx;

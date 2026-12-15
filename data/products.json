@@ -14,8 +14,29 @@
       {
         "src": "/assets/images/products/tide-linen-dress-look-02.jpg",
         "caption": "LOOK 02 · 腰线与垂坠"
+      },
+      {
+        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
+        "caption": "LOOK 03 · 海岸系列 · 风里的白",
+        "reference": true
+      },
+      {
+        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
+        "caption": "LOOK 04 · 海岸系列 · 挂脖肩线",
+        "reference": true
+      },
+      {
+        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
+        "caption": "LOOK 05 · 海岸系列 · 池畔留白",
+        "reference": true
+      },
+      {
+        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
+        "caption": "LOOK 06 · 海岸系列 · 落肩与领口",
+        "reference": true
       }
     ],
+    "galleryNote": "03—06 为海岸系列其他造型的编辑参考，不是本款商品的实拍；本款写真为 LOOK 01—02。",
     "intro": "燕麦色的抹胸长裙，用亚麻与粘纤织出细密垂感。腰部的斜向收褶贴合身体，也让海风经过时多一层轻盈。适合傍晚的沙滩晚餐，或一趟只需要慢慢走的短途。",
     "rentalPrice": 168,
     "retailPrice": 899,

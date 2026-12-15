@@ -26,7 +26,8 @@ Page({
     curatedRight: [],
     heroFailed: false,
     featureFailed: false,
-    moodFailed: false
+    moodFailed: false,
+    motionOn: false
   },
 
   onLoad() {
@@ -58,6 +59,11 @@ Page({
 
   onShow() {
     syncTabBar(this, 0);
+    this.setData({ motionOn: true });
+  },
+
+  onHide() {
+    this.setData({ motionOn: false });
   },
 
   goExplore() {

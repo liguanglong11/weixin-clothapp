@@ -1,6 +1,14 @@
-<view class="favorites page-with-tabbar">
+<view class="favorites page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
   <view class="favorites-head page-body">
     <text class="eyebrow motion-soft motion-d1">SAVED LOOKS / 心动清单</text>
+    <view class="favorites-display" aria-hidden="{{true}}">
+      <view class="line-window favorites-display__window">
+        <text class="display-word favorites-display__word line-slide line-slide--left line-delay-1">THE</text>
+      </view>
+      <view class="line-window favorites-display__window favorites-display__window--right">
+        <text class="display-word favorites-display__word line-slide line-slide--right line-delay-2">KEEP LIST</text>
+      </view>
+    </view>
     <view class="favorites-head__row motion-rise motion-d1">
       <text class="favorites-title serif">收藏</text>
       <text wx:if="{{loaded}}" class="favorites-count">{{count}} 件</text>

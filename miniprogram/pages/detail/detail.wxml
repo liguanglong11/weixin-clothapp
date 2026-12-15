@@ -1,4 +1,4 @@
-<view wx:if="{{product}}" class="detail">
+<view wx:if="{{product}}" class="detail {{motionOn ? 'motion-on' : ''}}">
   <view class="detail-hero">
     <image
       wx:if="{{!galleryFailed[0]}}"
@@ -14,9 +14,10 @@
       <text>影像暂缺</text>
     </view>
     <view class="detail-hero__label motion-fade motion-d3">
-      <text>LOOK</text>
+      <text>FRAME</text>
       <text>01 / {{product.galleryCountLabel}}</text>
     </view>
+    <text class="detail-hero__stamp line-slide line-slide--left line-delay-1" aria-hidden="{{true}}">THE PIECE</text>
   </view>
 
   <view class="detail-head page-body">
@@ -42,29 +43,61 @@
     <text class="detail__intro motion-soft motion-d4">{{product.intro}}</text>
   </view>
 
-  <block wx:for="{{product.gallery}}" wx:key="src">
-    <view wx:if="{{index > 0}}" class="detail-photo detail-photo--{{index % 2 ? 'right' : 'left'}} page-body motion-rise">
-      <view class="detail-photo__media">
-        <image
-          wx:if="{{!galleryFailed[index]}}"
-          class="detail-photo__image"
-          src="{{item.src}}"
-          mode="aspectFill"
-          data-index="{{index}}"
-          bindtap="onPreview"
-          binderror="onGalleryError"
-        />
-        <view wx:else class="detail-photo__fallback image-fallback">
-          <text class="image-fallback__mark">ISOLA</text>
-          <text>影像暂缺</text>
-        </view>
+  <view class="detail-gallery-lead page-body">
+    <view class="detail-gallery-lead__top motion-fade motion-d2">
+      <text class="eyebrow">EDITORIAL LOOKBOOK / 本期画报</text>
+      <text class="detail-gallery-lead__count">{{product.galleryCountLabel}} FRAMES</text>
+    </view>
+    <view class="detail-gallery-lead__display" aria-hidden="{{true}}">
+      <view class="line-window detail-gallery-lead__window">
+        <text class="display-word detail-gallery-lead__word line-slide line-slide--left line-delay-2">THE</text>
       </view>
-      <view class="detail-photo__caption">
-        <text class="detail-photo__no">LOOK {{item.displayNo}}</text>
-        <text>{{item.caption}}</text>
+      <view class="line-window detail-gallery-lead__window detail-gallery-lead__window--right">
+        <text class="display-word detail-gallery-lead__word line-slide line-slide--right line-delay-3">SELECTION</text>
       </view>
     </view>
-  </block>
+  </view>
+
+  <view class="detail-gallery">
+    <block wx:for="{{product.gallery}}" wx:key="src">
+      <view
+        wx:if="{{index > 0}}"
+        class="detail-shot detail-shot--{{item.layout}} gallery-reveal {{item.revealed ? 'is-revealed' : ''}}"
+        data-index="{{index}}"
+      >
+        <view class="detail-shot__frame">
+          <image
+            wx:if="{{!galleryFailed[index]}}"
+            class="detail-shot__image"
+            src="{{item.src}}"
+            mode="aspectFill"
+            lazy-load="{{true}}"
+            data-index="{{index}}"
+            bindtap="onPreview"
+            binderror="onGalleryError"
+          />
+          <view wx:else class="detail-shot__fallback image-fallback">
+            <text class="image-fallback__mark">ISOLA</text>
+            <text>影像暂缺</text>
+          </view>
+          <text class="detail-shot__big-no" aria-hidden="{{true}}">{{item.displayNo}}</text>
+        </view>
+        <view class="detail-shot__caption">
+          <view class="detail-shot__meta">
+            <text class="detail-shot__no">{{item.displayNo}}</text>
+            <text class="detail-shot__role">{{item.roleLabel}}</text>
+            <text wx:if="{{item.reference}}" class="detail-shot__ref">EDITORIAL REF</text>
+          </view>
+          <text class="detail-shot__text">{{item.caption}}</text>
+          <text wx:if="{{item.reference}}" class="detail-shot__reference">海岸系列搭配参考 · 非本款实拍</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{product.galleryNote}}" class="detail-gallery__note page-body motion-fade motion-d4">
+    <text>{{product.galleryNote}}</text>
+  </view>
 
   <view class="detail__rule page-body">
     <view class="hairline"></view>

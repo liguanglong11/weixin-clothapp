@@ -4,8 +4,32 @@
 }
 
 .favorites-head {
-  padding-top: 54rpx;
+  padding-top: 30rpx;
   padding-bottom: 16rpx;
+}
+
+.favorites-display {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.favorites-display__window {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.favorites-display__window--right {
+  text-align: right;
+}
+
+.favorites-display__word {
+  color: var(--color-accent-vivid);
+  font-size: 82rpx;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
 }
 
 .favorites-head__row {
@@ -19,7 +43,7 @@
 .favorites-title {
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 68rpx;
+  font-size: 44rpx;
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: 0.02em;
@@ -46,7 +70,7 @@
 .saved-list {
   display: flex;
   flex-direction: column;
-  gap: 18rpx;
+  gap: 0;
   margin-top: 22rpx;
 }
 
@@ -55,13 +79,12 @@
   align-items: stretch;
   margin-right: 36rpx;
   margin-left: 36rpx;
-  padding: 22rpx;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-card);
-  background: var(--color-paper-soft);
-  box-shadow: var(--shadow-soft);
+  padding: 26rpx 0;
+  border-top: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: transparent;
   color: var(--color-ink);
-  transition: transform var(--motion-fast), box-shadow var(--motion-fast), opacity var(--motion-fast);
+  transition: transform var(--motion-fast), opacity var(--motion-fast);
 }
 
 .saved:last-child {
@@ -69,9 +92,8 @@
 }
 
 .saved--pressed {
-  transform: translateY(2rpx) scale(0.994);
-  box-shadow: var(--shadow-card);
-  opacity: 0.93;
+  transform: translateY(2rpx);
+  opacity: 0.78;
 }
 
 .saved__media {
@@ -80,7 +102,7 @@
   width: 224rpx;
   height: 280rpx;
   overflow: hidden;
-  border-radius: 18rpx;
+  border-radius: 0;
   background: var(--color-paper-deep);
 }
 
@@ -117,10 +139,10 @@
 .saved__no {
   flex: 0 0 auto;
   color: var(--color-accent);
-  font-family: var(--font-latin);
-  font-size: 20rpx;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 38rpx;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
 }
 
 .saved__category {
@@ -219,8 +241,12 @@
 }
 
 @media (max-width: 350px) {
+  .favorites-display__word {
+    font-size: 68rpx;
+  }
+
   .favorites-title {
-    font-size: 58rpx;
+    font-size: 38rpx;
   }
 
   .saved__media {

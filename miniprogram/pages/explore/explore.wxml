@@ -1,7 +1,18 @@
-<view class="explore page-with-tabbar">
+<view class="explore page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
   <view class="explore-head page-body">
-    <text class="eyebrow motion-soft motion-d1">THE WARDROBE / 当季衣橱</text>
-    <view class="explore-head__row motion-rise motion-d1">
+    <view class="explore-head__top motion-soft motion-d1">
+      <text class="eyebrow">THE WARDROBE / 当季衣橱</text>
+      <text class="explore-issue">{{issue.label}} · {{issue.season}}</text>
+    </view>
+    <view class="explore-display" aria-hidden="{{true}}">
+      <view class="line-window explore-display__window">
+        <text class="display-word explore-display__word line-slide line-slide--left line-delay-1">THE</text>
+      </view>
+      <view class="line-window explore-display__window explore-display__window--right">
+        <text class="display-word explore-display__word line-slide line-slide--right line-delay-2">COLLECTION</text>
+      </view>
+    </view>
+    <view class="explore-head__row motion-soft motion-d2">
       <text class="explore-title serif">本期衣橱</text>
       <text class="explore-desc">{{totalCount}} 件可租造型 / 按次租赁</text>
     </view>

@@ -1,13 +1,25 @@
-<view class="profile page-with-tabbar">
+<view class="profile page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
   <view class="colophon page-body">
     <view class="colophon__meta motion-fade motion-d1">
       <text class="eyebrow">ISOLA EDITORIAL / 读者存根</text>
       <text class="colophon__edition">{{editorial.issue.label}} · {{editorial.issue.year}}</text>
     </view>
+
+    <view class="colophon__display" aria-hidden="{{true}}">
+      <view class="line-window colophon__display-left">
+        <text class="display-word colophon__display-word line-slide line-slide--left line-delay-1">ISOLA</text>
+      </view>
+      <view class="line-window colophon__display-right">
+        <text class="display-word colophon__display-issue line-slide line-slide--right line-delay-2">01</text>
+      </view>
+    </view>
+
     <view class="colophon__main">
       <view class="colophon__main-copy">
-        <text class="colophon__title serif motion-rise motion-d1">屿光编辑部</text>
-        <text class="colophon__deck motion-rise motion-d2">一本关于借衣、穿衣与出门的夏日小书。</text>
+        <view class="line-window">
+          <text class="colophon__title serif line-slide line-slide--right line-delay-3">屿光编辑部</text>
+        </view>
+        <text class="colophon__deck motion-rise motion-d3">一本关于借衣、穿衣与出门的夏日小书。</text>
       </view>
       <view class="colophon__plate motion-photo motion-d3">
         <image
@@ -24,7 +36,8 @@
         <text class="colophon__plate-caption">COVER / {{editorial.hero.title}}</text>
       </view>
     </view>
-    <view class="colophon__reader motion-rise motion-d3">
+
+    <view class="colophon__reader motion-rise motion-d4">
       <view class="colophon__reader-copy">
         <text class="colophon__reader-label">本册读者</text>
         <text class="colophon__reader-name serif">新朋友</text>
@@ -34,13 +47,27 @@
         <text>无需登录</text>
       </view>
     </view>
+
+    <view class="colophon__stockline motion-fade motion-d4">
+      <text>ISSUE 01 · SUMMER 2026</text>
+      <text>EDITORIAL / 非卖品样书</text>
+    </view>
   </view>
 
-  <view class="obi motion-slide motion-d2">
-    <view class="obi__inner page-body">
-      <text class="obi__overline">BOOK JACKET / 腰封</text>
-      <text class="obi__title serif">{{brand.tagline}}</text>
-      <text class="obi__meta">{{brand.name}} {{brand.nameEn}} · {{editorial.issue.season}}</text>
+  <view class="obi-wrap motion-slide motion-d2">
+    <view class="obi__back" aria-hidden="{{true}}"></view>
+    <view class="obi">
+      <view class="obi__inner page-body">
+        <view class="obi__topline">
+          <text class="obi__overline">BOOK JACKET / 腰封</text>
+          <text class="obi__serial">ISSUE NO. 01</text>
+        </view>
+        <text class="obi__title serif">{{brand.tagline}}</text>
+        <view class="obi__footline">
+          <text class="obi__meta">{{brand.name}} {{brand.nameEn}} · {{editorial.issue.season}}</text>
+          <text class="obi__note">借一件衣服，去过今天。</text>
+        </view>
+      </view>
     </view>
   </view>
 
@@ -155,7 +182,7 @@
 
     <view class="profile-footer motion-fade motion-d7">
       <text>{{brand.name}} {{brand.nameEn}}</text>
-      <text>DEMO EDITION · P0.2</text>
+      <text>DEMO EDITION · P0.3</text>
     </view>
   </view>
 

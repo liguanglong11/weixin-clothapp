@@ -138,16 +138,20 @@ test('探索页已完整移除搜索入口、状态与搜索工具', () => {
   assert.equal(fs.existsSync(path.join(MINI, 'assets/icons/search.png')), false);
 });
 
-test('P0.2 视觉 tokens 为纯白底、清新绿与悬浮阴影', () => {
+test('P0.3 视觉 tokens 为纯白、鲜亮绿与直角基底', () => {
   const tokens = fs.readFileSync(path.join(MINI, 'styles/tokens.wxss'), 'utf8');
   const appConfig = JSON.parse(fs.readFileSync(path.join(MINI, 'app.json'), 'utf8'));
   assert.ok(tokens.includes('--color-paper: #FFFFFF'));
-  assert.ok(tokens.includes('--color-accent: #337F62'));
-  assert.ok(tokens.includes('--color-mint: #F4FBF7'));
+  assert.ok(tokens.includes('--color-accent: #15803D'));
+  assert.ok(tokens.includes('--color-accent-vivid: #16A34A'));
+  assert.ok(tokens.includes('--color-accent-soft: #DCFCE7'));
+  assert.ok(tokens.includes('--color-ink: #10261A'));
+  assert.ok(tokens.includes('--radius-card: 0rpx'));
+  assert.ok(tokens.includes('--radius-panel: 0rpx'));
   assert.ok(tokens.includes('--shadow-card:'));
   assert.ok(tokens.includes('--shadow-float:'));
   assert.ok(tokens.includes('--motion-enter:'));
-  for (const oldColor of ['#F4EFE5', '#FAF7F0', '#F6F8F4', '#E8EFE9', '#DDE9E1', '#2D6B53', '#C96649', '#E2B55B', '--color-coral', '--color-sun']) {
+  for (const oldColor of ['#F4EFE5', '#FAF7F0', '#F6F8F4', '#E8EFE9', '#DDE9E1', '#2D6B53', '#337F62', '#66B89A', '#DDF2E6', '#F4FBF7', '#E7F5ED', '#173B2D', '#456055', '#78877F', '#ECF7F1', '#A44B3B', '#C96649', '#E2B55B', '--color-coral', '--color-sun']) {
     const runtimeHits = miniFiles
       .filter((file) => /\.(js|json|wxml|wxss)$/.test(file))
       .filter((file) => fs.readFileSync(file, 'utf8').includes(oldColor));
@@ -164,6 +168,11 @@ test('首页首屏以大幅写真承载明确的服装租赁业务表达', () =>
   const noteIndex = home.indexOf('class="home-section note');
   assert.ok(home.includes('class="hero__image motion-photo motion-d2"'));
   assert.ok(home.includes('hero-copy__heading motion-rise motion-d1'));
+  assert.ok(home.includes('hero-copy__display'));
+  assert.ok(home.includes('line-slide--left line-delay-1">NEW'));
+  assert.ok(home.includes('line-slide--right line-delay-2">SEASON'));
+  assert.ok(home.includes('line-slide--left line-delay-2">THE EDIT'));
+  assert.ok(home.includes('line-slide--right line-delay-2">STYLE NOTES'));
   assert.ok(home.includes('motion-rise'));
   assert.ok(firstBusiness > -1 && firstBusiness < noteIndex, '服装租赁表达未出现在首屏区域');
   assert.ok(home.includes('件可租造型'));
@@ -179,6 +188,9 @@ test('探索页恢复双列紧凑画册，图片、名称、价格与动效层�
   assert.ok(wxml.includes('bindtap="onProductSelect"'));
   assert.ok(wxml.includes('data-id="{{item.id}}"'));
   assert.ok(wxml.includes('motion-rise'));
+  assert.ok(wxml.includes('explore-display'));
+  assert.ok(wxml.includes('line-slide--left line-delay-1">THE'));
+  assert.ok(wxml.includes('line-slide--right line-delay-2">COLLECTION'));
   assert.ok(wxml.includes('/assets/icons/chevron-down.png'));
   assert.ok(!wxml.includes('look--{{item.layout}}'));
   assert.ok(!wxml.includes('<swiper'));
@@ -188,7 +200,7 @@ test('探索页恢复双列紧凑画册，图片、名称、价格与动效层�
   assert.ok(js.includes('enterDelay: 40 + index * 40'));
 });
 
-test('联系商家面板使用悬浮卡片、独立内外边距与进出场过渡', () => {
+test('联系商家面板以更大的卡片内边距重排，并保留进出场过渡', () => {
   const wxml = fs.readFileSync(path.join(MINI, 'components/contact-sheet/contact-sheet.wxml'), 'utf8');
   const js = fs.readFileSync(path.join(MINI, 'components/contact-sheet/contact-sheet.js'), 'utf8');
   const css = fs.readFileSync(path.join(MINI, 'components/contact-sheet/contact-sheet.wxss'), 'utf8');
@@ -207,12 +219,16 @@ test('联系商家面板使用悬浮卡片、独立内外边距与进出场过�
   assert.ok(css.includes('transition: transform 320ms'));
   assert.ok(css.includes('right: 28rpx;') && css.includes('left: 28rpx;'));
   assert.ok(css.includes('background: var(--color-mint);'));
+  assert.ok(css.includes('padding: 46rpx 48rpx 34rpx;'));
+  assert.ok(css.includes('padding: 24rpx 28rpx 26rpx;'));
+  assert.ok(!css.includes('border-radius: 24rpx'));
   assert.ok(!css.includes('backdrop-filter'));
 });
 
-test('我的页面增强编辑部封底排版，并默认收起租赁方式', () => {
+test('我的页面增强编辑部封底与腰封，并默认收起租赁方式', () => {
   const wxml = fs.readFileSync(path.join(MINI, 'pages/profile/profile.wxml'), 'utf8');
   const js = fs.readFileSync(path.join(MINI, 'pages/profile/profile.js'), 'utf8');
+  const css = fs.readFileSync(path.join(MINI, 'pages/profile/profile.wxss'), 'utf8');
   assert.ok(wxml.includes('屿光编辑部'));
   assert.ok(wxml.includes('腰封'));
   assert.ok(wxml.includes('封底手记'));
@@ -221,34 +237,74 @@ test('我的页面增强编辑部封底排版，并默认收起租赁方式', ()
   assert.ok(wxml.includes('guide-collapse'));
   assert.ok(wxml.includes('bindtap="toggleGuide"'));
   assert.ok(wxml.includes('colophon__plate motion-photo motion-d3'));
+  assert.ok(wxml.includes('colophon__display'));
+  assert.ok(wxml.includes('colophon__display-word line-slide line-slide--left'));
+  assert.ok(wxml.includes('colophon__display-issue line-slide line-slide--right'));
+  assert.ok(wxml.includes('obi__back'));
+  assert.ok(wxml.includes('obi__serial'));
+  assert.ok(wxml.includes("guide-collapse {{guideOpen ? 'guide-collapse--open' : ''}}"));
+  assert.ok(css.includes('background-color 320ms ease'));
+  assert.ok(css.includes('.guide-collapse--open'));
   assert.ok(js.includes('guideOpen: false'));
   assert.ok(js.includes('toggleGuide()'));
   assert.ok(!wxml.includes('出版社'));
 });
 
-test('P0.2 全站无 Emoji/箭头字形，且没有毛玻璃或 CSS 渐变', () => {
+test('P0.3 全站无 Emoji/箭头与毛玻璃，纸张纹理仅用于我的封面', () => {
   const runtimeFiles = miniFiles.filter((file) => /\.(js|json|wxml|wxss)$/.test(file));
+  const gradientFiles = [];
   runtimeFiles.forEach((file) => {
     const source = fs.readFileSync(file, 'utf8');
     assert.ok(!/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}]/u.test(source), `${path.relative(ROOT, file)} 存在 Emoji 或箭头字形`);
-    assert.ok(!/backdrop-filter|linear-gradient|radial-gradient/i.test(source), `${path.relative(ROOT, file)} 存在毛玻璃或渐变`);
+    assert.ok(!/backdrop-filter/i.test(source), `${path.relative(ROOT, file)} 存在毛玻璃`);
+    if (/(?:linear|radial)-gradient/i.test(source)) gradientFiles.push(path.relative(ROOT, file));
   });
+  assert.deepEqual(gradientFiles, ['miniprogram/pages/profile/profile.wxss']);
+  assert.ok(fs.readFileSync(path.join(MINI, 'pages/profile/profile.wxss'), 'utf8').includes('repeating-linear-gradient'));
 });
 
-test('P0.2 动效基础包含关键帧、悬浮阴影与减少动态效果降级', () => {
+test('P0.3 大字左右入场与页面重进重放均有实现，并保留减少动效降级', () => {
   const css = fs.readFileSync(path.join(MINI, 'app.wxss'), 'utf8');
-  assert.ok(css.includes('@keyframes p02-rise'));
-  assert.ok(css.includes('@keyframes p02-photo'));
-  assert.ok(css.includes('.motion-rise'));
-  assert.ok(css.includes('.motion-photo'));
+  assert.ok(css.includes('@keyframes p03-rise'));
+  assert.ok(css.includes('@keyframes p03-photo'));
+  assert.ok(css.includes('@keyframes p03-line-left'));
+  assert.ok(css.includes('@keyframes p03-line-right'));
+  assert.ok(css.includes('translate3d(-112vw, 0, 0)'));
+  assert.ok(css.includes('translate3d(112vw, 0, 0)'));
+  assert.ok(css.includes('.motion-on .motion-rise'));
+  assert.ok(css.includes('.motion-on .motion-photo'));
+  assert.ok(css.includes('.motion-on .line-slide--left'));
+  assert.ok(css.includes('.motion-on .line-slide--right'));
+  assert.ok(css.includes('.line-window'));
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
   assert.ok(css.includes('animation: none !important'));
   for (const page of ['home', 'explore', 'detail', 'favorites', 'profile']) {
     const wxml = fs.readFileSync(path.join(MINI, `pages/${page}/${page}.wxml`), 'utf8');
+    const js = fs.readFileSync(path.join(MINI, `pages/${page}/${page}.js`), 'utf8');
     assert.ok(wxml.includes('motion-'), `${page}.wxml 未使用入场动效类`);
+    assert.ok(wxml.includes('motion-on'), `${page}.wxml 的根节点未接收 motionOn 重放状态`);
+    assert.ok(wxml.includes('line-slide--left') && wxml.includes('line-slide--right'), `${page}.wxml 未安排左右交替大字`);
+    assert.ok(js.includes('motionOn: false'), `${page}.js 未初始化 motionOn`);
+    assert.ok(js.includes('onHide()'), `${page}.js 缺少 onHide 重置`);
   }
   const tokens = fs.readFileSync(path.join(MINI, 'styles/tokens.wxss'), 'utf8');
   assert.ok(tokens.includes('--shadow-soft:'));
   assert.ok(tokens.includes('--shadow-card:'));
   assert.ok(tokens.includes('--shadow-float:'));
+});
+
+test('P0.3 详情后续照片只在进入视口后显示，并有 observer 生命周期管理', () => {
+  const wxml = fs.readFileSync(path.join(MINI, 'pages/detail/detail.wxml'), 'utf8');
+  const js = fs.readFileSync(path.join(MINI, 'pages/detail/detail.js'), 'utf8');
+  assert.ok(wxml.includes('detail-shot detail-shot--{{item.layout}} gallery-reveal'));
+  assert.ok(wxml.includes('is-revealed'));
+  assert.ok(wxml.includes('data-index="{{index}}"'));
+  assert.ok(wxml.includes('detail-hero__stamp'));
+  assert.ok(js.includes('createIntersectionObserver'));
+  assert.ok(js.includes('nativeMode: true'));
+  assert.ok(js.includes("observe('.gallery-reveal'"));
+  assert.ok(js.includes('relativeToViewport'));
+  assert.ok(js.includes('stopGalleryObserver'));
+  assert.ok(js.includes('onUnload()'));
+  assert.ok(js.includes('onHide()'));
 });

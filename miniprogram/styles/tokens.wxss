@@ -1,26 +1,29 @@
 page {
-  /* 颜色 */
+  /* P0.3：纯白与鲜亮绿。accent 用于小字/按钮；vivid 用于大字和图形。 */
   --color-paper: #FFFFFF;
   --color-paper-soft: #FFFFFF;
-  --color-paper-deep: #ECF7F1;
-  --color-mint: #F4FBF7;
-  --color-mint-strong: #E7F5ED;
-  --color-ink: #173B2D;
-  --color-ink-2: #456055;
-  --color-muted: #78877F;
-  --color-line: rgba(23, 59, 45, 0.1);
-  --color-line-strong: rgba(23, 59, 45, 0.24);
-  --color-accent: #337F62;
-  --color-accent-bright: #66B89A;
-  --color-accent-soft: #DDF2E6;
+  --color-paper-deep: #F4FBF6;
+  --color-mint: #F2FCF6;
+  --color-mint-strong: #DCFCE7;
+  --color-ink: #10261A;
+  --color-ink-2: #3B5145;
+  --color-muted: #6C7C72;
+  --color-line: rgba(16, 38, 26, 0.12);
+  --color-line-strong: rgba(16, 38, 26, 0.28);
+  --color-accent: #15803D;
+  --color-accent-vivid: #16A34A;
+  --color-accent-bright: #22C55E;
+  --color-accent-soft: #DCFCE7;
+  --color-accent-deep: #14532D;
   --color-on-dark: #FFFFFF;
-  --color-on-dark-muted: rgba(255, 255, 255, 0.76);
-  --color-error: #A44B3B;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-error: #B42318;
 
   /* 字体 */
   --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-latin: "Optima", "Avenir Next", "Helvetica Neue", "Times New Roman", serif;
+  --font-latin: "Avenir Next", "Helvetica Neue", "Helvetica", "PingFang SC", sans-serif;
+  --font-display: "Didot", "Bodoni 72", "Baskerville", "Georgia", "Times New Roman", serif;
 
   /* 间距与尺寸：8rpx 为基本步进 */
   --space-1: 8rpx;
@@ -34,18 +37,20 @@ page {
   --page-gutter: 36rpx;
   --tabbar-height: 112rpx;
 
-  /* 形状 */
-  --radius-s: 4rpx;
-  --radius-card: 28rpx;
-  --radius-panel: 36rpx;
+  /* 形状：P0.3 以直角为主，只有极少数小控件保留细微转角。 */
+  --radius-s: 2rpx;
+  --radius-card: 0rpx;
+  --radius-panel: 0rpx;
 
   /* 悬浮层次 */
-  --shadow-soft: 0 16rpx 44rpx rgba(23, 70, 50, 0.07);
-  --shadow-card: 0 12rpx 30rpx rgba(23, 70, 50, 0.08);
-  --shadow-float: 0 28rpx 62rpx rgba(21, 67, 48, 0.13);
-  --shadow-button: 0 10rpx 22rpx rgba(51, 127, 98, 0.18);
+  --shadow-soft: 0 18rpx 46rpx rgba(21, 75, 44, 0.08);
+  --shadow-card: 0 12rpx 28rpx rgba(21, 75, 44, 0.08);
+  --shadow-float: 0 28rpx 62rpx rgba(21, 75, 44, 0.14);
+  --shadow-button: 0 10rpx 22rpx rgba(21, 128, 61, 0.2);
+  --shadow-print: 10rpx 12rpx 0 #DCFCE7;
 
   --motion-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --motion-enter: 520ms cubic-bezier(0.22, 0.8, 0.28, 1);
-  --motion-photo: 720ms cubic-bezier(0.2, 0.78, 0.24, 1);
+  --motion-enter: 540ms cubic-bezier(0.22, 0.8, 0.28, 1);
+  --motion-photo: 760ms cubic-bezier(0.2, 0.78, 0.24, 1);
+  --motion-line: 860ms cubic-bezier(0.16, 0.84, 0.28, 1);
 }

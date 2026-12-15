@@ -1,4 +1,4 @@
-<view class="home page-with-tabbar">
+<view class="home page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
   <view class="home-masthead page-body" style="padding-top: {{statusBarHeight}}px;">
     <view class="home-masthead__row motion-fade motion-d1">
       <view class="brand-lockup" aria-label="屿光 ISOLA">
@@ -32,6 +32,14 @@
 
   <view class="hero-copy">
     <text class="eyebrow motion-soft motion-d1">{{editorial.hero.eyebrow}}</text>
+    <view class="hero-copy__display" aria-hidden="{{true}}">
+      <view class="line-window hero-copy__display-left">
+        <text class="display-word hero-copy__display-word line-slide line-slide--left line-delay-1">NEW</text>
+      </view>
+      <view class="line-window hero-copy__display-right">
+        <text class="display-word hero-copy__display-word line-slide line-slide--right line-delay-2">SEASON</text>
+      </view>
+    </view>
     <view class="hero-copy__heading motion-rise motion-d1">
       <text class="hero-copy__title serif">{{editorial.hero.title}}</text>
       <text class="hero-copy__title-en">{{editorial.hero.titleEn}}</text>
@@ -59,6 +67,9 @@
       <view class="section-marker__line"></view>
       <text class="section-marker__label">{{editorial.note.eyebrow}}</text>
     </view>
+    <view class="line-window home-display" aria-hidden="{{true}}">
+      <text class="display-word home-display__word line-slide line-slide--left line-delay-2">THE EDIT</text>
+    </view>
     <text class="note__title serif">{{editorial.note.title}}</text>
     <text class="note__body">{{editorial.note.body}}</text>
     <text class="note__signature">{{editorial.note.signature}}</text>
@@ -69,6 +80,9 @@
       <text class="section-marker__no">02</text>
       <view class="section-marker__line"></view>
       <text class="section-marker__label">THIS WEEK'S EDIT</text>
+    </view>
+    <view class="line-window home-display home-display--right" aria-hidden="{{true}}">
+      <text class="display-word home-display__word home-display__word--long line-slide line-slide--right line-delay-2">WEEKEND ESCAPE</text>
     </view>
     <view
       class="feature__card"
@@ -117,6 +131,9 @@
       <view class="section-marker__line"></view>
       <text class="section-marker__label">{{editorial.mood.eyebrow}}</text>
     </view>
+    <view class="line-window home-display page-body" aria-hidden="{{true}}">
+      <text class="display-word home-display__word home-display__word--long line-slide line-slide--left line-delay-2">A DIFFERENT MOOD</text>
+    </view>
     <view class="mood__media">
       <image
         wx:if="{{!moodFailed}}"
@@ -142,6 +159,9 @@
       <text class="section-marker__no">04</text>
       <view class="section-marker__line"></view>
       <text class="section-marker__label">EDITOR'S WARDROBE</text>
+    </view>
+    <view class="line-window home-display home-display--right" aria-hidden="{{true}}">
+      <text class="display-word home-display__word line-slide line-slide--right line-delay-2">STYLE NOTES</text>
     </view>
     <text class="section-title serif">这一期，想借给你的</text>
     <text class="section-copy">{{editorial.curatedIntro}}</text>
@@ -209,6 +229,6 @@
       <text class="home-footer__en">{{brand.nameEn}}</text>
     </view>
     <text class="home-footer__tagline">{{brand.tagline}}</text>
-    <text class="home-footer__small">LOCAL PROTOTYPE · P0.2 · 2026</text>
+    <text class="home-footer__small">LOCAL PROTOTYPE · P0.3 · 2026</text>
   </view>
 </view>

@@ -13,12 +13,18 @@ Page({
     brand: content.brand,
     items: [],
     count: 0,
-    loaded: false
+    loaded: false,
+    motionOn: false
   },
 
   onShow() {
     syncTabBar(this, 2);
+    this.setData({ motionOn: true });
     this.loadFavorites();
+  },
+
+  onHide() {
+    this.setData({ motionOn: false });
   },
 
   loadFavorites() {

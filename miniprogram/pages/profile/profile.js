@@ -13,17 +13,20 @@ Page({
     contactVisible: false,
     guideOpen: false,
     guideHeight: '0px',
-    coverFailed: false
+    coverFailed: false,
+    motionOn: false
   },
 
   onShow() {
     syncTabBar(this, 3);
     this.setData({
-      favoriteCount: favorites.getFavoriteProducts(content.products).length
+      favoriteCount: favorites.getFavoriteProducts(content.products).length,
+      motionOn: true
     });
   },
 
   onHide() {
+    this.setData({ motionOn: false });
     if (this.data.contactVisible) {
       this.setData({ contactVisible: false });
     }
