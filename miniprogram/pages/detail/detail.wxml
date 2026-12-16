@@ -1,4 +1,4 @@
-<view wx:if="{{product}}" class="detail {{motionOn ? 'motion-on' : ''}}">
+<view wx:if="{{product}}" class="detail tone-{{product.businessId}} {{motionOn ? 'motion-on' : ''}}">
   <view class="detail-hero">
     <image
       wx:if="{{!galleryFailed[0]}}"
@@ -17,6 +17,7 @@
       <text>FRAME</text>
       <text>01 / {{product.galleryCountLabel}}</text>
     </view>
+    <text wx:if="{{product.gallery[0].reference}}" class="detail-hero__reference">参考素材 · 非工作室实拍</text>
     <text class="detail-hero__stamp line-slide line-slide--left line-delay-1" aria-hidden="{{true}}">{{product.heroStamp}}</text>
   </view>
 
@@ -91,6 +92,7 @@
           </view>
           <text class="detail-shot__text">{{item.caption}}</text>
           <text wx:if="{{item.reference}}" class="detail-shot__reference">{{item.referenceLabel}}</text>
+          <text wx:if="{{item.author}}" class="detail-shot__credit">参考素材 · {{item.author}} / {{item.license}}</text>
         </view>
       </view>
     </block>

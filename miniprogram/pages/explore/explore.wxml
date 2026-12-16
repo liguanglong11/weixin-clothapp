@@ -1,7 +1,7 @@
-<view class="explore page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
+<view class="explore page-with-tabbar tone-{{activeBusinessId}} {{motionOn ? 'motion-on' : ''}}">
   <view class="explore-head page-body">
     <view class="explore-head__top motion-soft motion-d1">
-      <text class="eyebrow">THE HOUSE / 屿光四事</text>
+      <text class="eyebrow">THE STUDIO / 探索四业务</text>
       <text class="explore-issue">{{issue.label}} · {{issue.season}}</text>
     </view>
     <view class="explore-display" aria-hidden="{{true}}">
@@ -9,91 +9,126 @@
         <text class="display-word explore-display__word line-slide line-slide--left line-delay-1">THE</text>
       </view>
       <view class="line-window explore-display__window explore-display__window--right">
-        <text class="display-word explore-display__word line-slide line-slide--right line-delay-2">COLLECTION</text>
+        <text class="display-word explore-display__word line-slide line-slide--right line-delay-2">STUDIO</text>
       </view>
     </view>
     <view class="explore-head__row motion-soft motion-d2">
-      <text class="explore-title serif">四件事，同一个屿光。</text>
-      <text class="explore-desc">{{brand.businessLine}} · 同一商家经营</text>
+      <text class="explore-title serif">四个章节，一间工作室。</text>
+      <text class="explore-desc">点击名称直接切换 · 四项业务由同一个商家经营</text>
     </view>
   </view>
 
-  <view wx:if="{{hasBusinesses}}" class="business-index page-body">
-    <view class="business-index__lead motion-soft motion-d2">
-      <text class="eyebrow">THE FOUR CHAPTERS / 选择一章</text>
-      <text class="business-index__lead-copy">从衣橱到指尖，四种生活方式都在这里。</text>
+  <view class="biz-tabs page-body" aria-label="四项业务切换">
+    <button
+      wx:for="{{businesses}}"
+      wx:key="id"
+      class="biz-tab tone-{{item.id}} {{activeBusinessId === item.id ? 'biz-tab--active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onBusinessTap"
+      hover-class="biz-tab--pressed"
+      hover-stay-time="80"
+      aria-label="切换到{{item.name}}，{{item.itemCount}} 个项目"
+    >
+      <view class="biz-tab__mark" aria-hidden="{{true}}"></view>
+      <text class="biz-tab__no">{{item.displayNo}}</text>
+      <text class="biz-tab__name">{{item.name}}</text>
+      <text class="biz-tab__en">{{item.englishName}}</text>
+    </button>
+  </view>
+
+  <view class="explore-active page-body tone-{{activeBusinessId}}">
+    <view class="explore-active__top">
+      <text class="eyebrow">{{activeBusiness.englishName}} / {{activeBusiness.name}}</text>
+      <text class="explore-active__count">{{itemCount}} ITEMS</text>
     </view>
+    <text class="explore-active__title serif">{{activeBusiness.name}}</text>
+    <text class="explore-active__desc">{{activeBusiness.description}}</text>
+    <text class="explore-active__note">{{activeBusinessId === 'clothing' ? '先选服装分辑，再看这一辑的造型。' : '选择即看项目 · 无需再经过分类。'}}</text>
+  </view>
 
-    <view class="business-list">
-      <view
-        wx:for="{{businesses}}"
-        wx:key="id"
-        class="business-entry business-entry--{{item.align}} motion-rise"
-        style="animation-delay: {{item.enterDelay}}ms;"
-      >
+  <view wx:if="{{activeBusinessId === 'clothing'}}" class="clothes-cats tone-clothing">
+    <scroll-view class="clothes-cats__scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+      <view class="clothes-cats__list">
         <button
-          class="business-entry__hit"
+          wx:for="{{categoryTabs}}"
+          wx:key="id"
+          class="clothes-tab {{activeCategoryId === item.id ? 'clothes-tab--active' : ''}}"
           data-id="{{item.id}}"
-          bindtap="onBusinessTap"
-          hover-class="business-entry--pressed"
-          hover-stay-time="80"
-          aria-label="进入{{item.name}}专区，{{item.categoryCount}} 个分类，{{item.itemCount}} 个项目"
+          bindtap="onCategoryTap"
+          hover-class="clothes-tab--pressed"
+          aria-label="筛选{{item.name}}，{{item.count}} 个项目"
         >
-          <view class="business-entry__media">
-            <image
-              wx:if="{{!item.imageFailed}}"
-              class="business-entry__image"
-              src="{{item.coverImage}}"
-              mode="aspectFill"
-              data-index="{{index}}"
-              binderror="onBusinessImageError"
-            />
-            <view wx:else class="business-entry__fallback image-fallback">
-              <text class="image-fallback__mark">ISOLA</text>
-              <text>影像暂缺</text>
-            </view>
-            <text class="business-entry__serial" aria-hidden="{{true}}">{{item.displayNo}}</text>
-            <text wx:if="{{item.coverReference}}" class="business-entry__ref">EDITORIAL REFERENCE / 参考视觉</text>
-          </view>
-
-          <view class="business-entry__copy">
-            <view class="business-entry__topline">
-              <text class="eyebrow">{{item.name}} / {{item.categoryCount}} 个分类 · {{item.itemCount}} 个项目</text>
-              <image class="business-entry__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
-            </view>
-            <view class="line-window business-entry__window" aria-hidden="{{true}}">
-              <text class="display-word business-entry__title line-slide line-slide--{{item.align}} line-delay-1">{{item.englishName}}</text>
-            </view>
-            <text class="business-entry__name serif">{{item.name}}</text>
-            <text class="business-entry__desc">{{item.description}}</text>
-            <view class="business-entry__foot">
-              <text>进入{{item.name}}专区</text>
-              <text class="business-entry__foot-en">VIEW CHAPTER</text>
-            </view>
-          </view>
+          <text class="clothes-tab__name">{{item.name}}</text>
+          <text class="clothes-tab__count">{{item.count}}</text>
         </button>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="result-bar page-body">
+    <text class="result-bar__label">{{activeBusiness.name}} / {{currentLabel}}</text>
+    <text class="result-bar__count">{{itemCount}} 项</text>
+  </view>
+
+  <view wx:if="{{hasItems}}" class="looks page-body">
+    <view class="looks__grid">
+      <view class="looks__column">
+        <view
+          wx:for="{{leftColumn}}"
+          wx:key="id"
+          class="looks__item motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="onItemSelect"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.displayNo}}"
+            offset-top="{{item.offsetTop}}"
+            show-description="{{true}}"
+          />
+        </view>
+      </view>
+      <view class="looks__column">
+        <view
+          wx:for="{{rightColumn}}"
+          wx:key="id"
+          class="looks__item motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="onItemSelect"
+        >
+          <product-tile
+            product="{{item}}"
+            variant="{{item.variant}}"
+            index-label="{{item.displayNo}}"
+            offset-top="{{item.offsetTop}}"
+            show-description="{{true}}"
+          />
+        </view>
       </view>
     </view>
 
-    <view class="business-index__note">
-      <text class="eyebrow">LOCAL MOCK STRUCTURE / 本地模拟结构</text>
-      <text class="business-index__note-copy">四业务的分类、项目和价格均为演示；名称、图片与经营信息需商家确认。</text>
-    </view>
-
-    <view class="explore-end motion-fade motion-d6">
-      <view class="explore-end__line"></view>
-      <text>ONE HOUSE · FOUR CHAPTERS</text>
-      <view class="explore-end__line"></view>
+    <view class="looks__end motion-fade motion-d6">
+      <view class="looks__end-line"></view>
+      <text>END OF {{activeBusiness.englishName}}</text>
+      <view class="looks__end-line"></view>
     </view>
   </view>
 
-  <view wx:else class="empty-wrap motion-fade motion-d2">
+  <view wx:else class="empty-wrap page-body motion-fade motion-d2">
     <empty-state
-      eyebrow="THE HOUSE IS QUIET"
-      title="四个章节暂时还没打开"
-      description="业务入口正在整理中，先回首页看看本期封面。"
-      action-label="回到首页"
+      eyebrow="AN EMPTY CHAPTER"
+      title="{{activeBusiness.name}}这一章暂时是空的"
+      description="换一个业务看看，四个章节由同一个工作室经营。"
+      action-label="查看全部服装造型"
       bind:action="onEmptyAction"
     />
+  </view>
+
+  <view class="explore-note page-body motion-fade motion-d4">
+    <text class="eyebrow">LOCAL MOCK STRUCTURE / 本地模拟结构</text>
+    <text>业务、分类、项目与价格均为演示数据；所有业务色仅用于识别，不代表正式经营信息。</text>
   </view>
 </view>

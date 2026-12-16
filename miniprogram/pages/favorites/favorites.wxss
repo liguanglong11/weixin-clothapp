@@ -138,7 +138,7 @@
 
 .saved__no {
   flex: 0 0 auto;
-  color: var(--color-accent);
+  color: var(--biz-color, var(--color-accent));
   font-family: var(--font-display);
   font-size: 38rpx;
   line-height: 0.85;
@@ -200,7 +200,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6rpx;
-  color: var(--color-accent);
+  color: var(--biz-color, var(--color-accent));
   font-size: 22rpx;
   font-weight: 600;
   line-height: 1.4;
@@ -269,4 +269,11 @@
   .saved__foot {
     justify-content: flex-end;
   }
+}
+
+.saved__reference {
+  flex: 0 0 auto;
+  color: var(--biz-color, var(--color-muted));
+  font-size: 16rpx;
+  line-height: 1.4;
 }

@@ -4,6 +4,13 @@ const content = require('../../data/index.js');
 const favorites = require('../../services/favorites.js');
 const { syncTabBar, setTabBarHidden } = require('../../utils/tabbar.js');
 
+const serviceFlows = content.listBusinesses().map((business) => ({
+  id: business.id,
+  name: business.name,
+  englishName: business.englishName,
+  serviceFlow: business.serviceFlow
+}));
+
 Page({
   data: {
     brand: content.brand,
@@ -11,6 +18,7 @@ Page({
     favoriteCount: 0,
     businessCount: content.listBusinesses().length,
     serviceItemCount: content.serviceItems.length,
+    serviceFlows,
     contactVisible: false,
     guideOpen: false,
     guideHeight: '0px',

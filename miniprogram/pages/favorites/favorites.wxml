@@ -22,7 +22,7 @@
         <view
           wx:for="{{items}}"
           wx:key="id"
-          class="saved motion-rise"
+          class="saved tone-{{item.businessId}} motion-rise"
           style="animation-delay: {{60 + index * 60}}ms;"
           data-id="{{item.id}}"
           bindtap="onSelect"
@@ -51,6 +51,7 @@
             <view class="saved__meta">
               <text class="saved__no">{{item.displayNo}}</text>
               <text class="saved__category">{{item.businessName}} · {{item.categoryName}}</text>
+              <text wx:if="{{item.businessId !== 'clothing'}}" class="saved__reference">参考素材</text>
             </view>
             <text class="saved__name serif">{{item.name}}</text>
             <view class="saved__price-line">

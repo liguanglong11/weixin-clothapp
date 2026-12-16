@@ -88,6 +88,11 @@ function validateAll(options) {
     if (typeof business.enabled !== 'boolean') fail(`${label}.enabled 应为布尔值`);
     if (typeof business.coverReference !== 'boolean') fail(`${label}.coverReference 应为布尔值`);
     if (!assetExists(business.coverImage)) fail(`${label}.coverImage 文件不存在：${business.coverImage}`);
+    if (business.id !== 'clothing' && (!business.coverImage.startsWith('/assets/images/references/') || business.coverReference !== true)) fail(`${label} 新业务封面必须使用 references 参考图并标记 coverReference:true`);
+    const flow = business.serviceFlow;
+    if (!flow || !isNonEmptyString(flow.title) || flow.demo !== true || !isNonEmptyString(flow.note)) fail(`${label}.serviceFlow 必须有 title/demo/note`);
+    else if (!Array.isArray(flow.steps) || flow.steps.length < 3) fail(`${label}.serviceFlow.steps 至少 3 步`);
+    else flow.steps.forEach((step, stepIndex) => { if (!step || !isNonEmptyString(step.title) || !isNonEmptyString(step.desc)) fail(`${label}.serviceFlow.steps[${stepIndex}] 不完整`); });
   });
   BUSINESS_IDS.forEach((id) => {
     if (!businessMap[id]) fail(`缺少业务：${id}`);
@@ -115,6 +120,7 @@ function validateAll(options) {
     if (typeof category.coverReference !== 'boolean') fail(`${label}.coverReference 应为布尔值`);
     if (!isNonEmptyString(category.englishName)) fail(`${label}.englishName 不能为空`);
     if (!assetExists(category.coverImage)) fail(`${label}.coverImage 文件不存在：${category.coverImage}`);
+    if (category.businessId !== 'clothing' && (!category.coverImage.startsWith('/assets/images/references/') || category.coverReference !== true)) fail(`${label} 新业务分类封面必须使用 references 参考图并标记 coverReference:true`);
     categoriesByBusiness[category.businessId] = categoriesByBusiness[category.businessId] || [];
     categoriesByBusiness[category.businessId].push(category);
   });
@@ -268,13 +274,20 @@ function validateAll(options) {
         if (!isNonEmptyString(image.caption)) fail(`${label}.images[${imageIndex}].caption 不能为空`);
         if (image.reference !== true) fail(`${label}.images[${imageIndex}] 必须标记为参考图 reference:true`);
         if (!isNonEmptyString(image.referenceLabel)) fail(`${label}.images[${imageIndex}].referenceLabel 不能为空`);
+        if (!image.src.startsWith(`/assets/images/references/${service.businessId}/`)) fail(`${label}.images[${imageIndex}].src 必须使用本业务 references 参考素材，不能借用服装图`);
+        if (!isNonEmptyString(image.sourceUrl) || !image.sourceUrl.startsWith('https://www.pexels.com/photo/')) fail(`${label}.images[${imageIndex}].sourceUrl 必须为 Pexels 原图页面 URL`);
+        if (!isNonEmptyString(image.sourceId) || !image.sourceUrl.includes(image.sourceId)) fail(`${label}.images[${imageIndex}].sourceUrl 应包含 sourceId`);
+        if (!isNonEmptyString(image.author)) fail(`${label}.images[${imageIndex}].author 不能为空`);
+        if (image.license !== 'Pexels License' || image.licenseUrl !== 'https://www.pexels.com/license/') fail(`${label}.images[${imageIndex}] 必须记录 Pexels License 及许可 URL`);
+        if (!isNonEmptyString(image.sourceNote)) fail(`${label}.images[${imageIndex}].sourceNote 不能为空`);
+        if (!isNonEmptyString(image.usage)) fail(`${label}.images[${imageIndex}].usage 不能为空`);
         if (serviceImageSources.has(image.src)) fail(`${label}.images[${imageIndex}] 被多个新增模拟项目重复使用`);
         serviceImageSources.add(image.src);
         distinctImages.add(image.src);
       });
     }
-    if (!isNonEmptyString(service.galleryNote) || !service.galleryNote.includes('参考')) {
-      fail(`${label}.galleryNote 必须说明参考图性质`);
+    if (!isNonEmptyString(service.galleryNote) || !service.galleryNote.includes('参考') || !service.galleryNote.includes('Pexels')) {
+      fail(`${label}.galleryNote 必须说明参考图性质与 Pexels 来源`);
     }
     countByCategory[service.categoryId] = (countByCategory[service.categoryId] || 0) + 1;
     countByBusiness[service.businessId] = (countByBusiness[service.businessId] || 0) + 1;

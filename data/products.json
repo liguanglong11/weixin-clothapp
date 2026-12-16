@@ -18,22 +18,26 @@
       {
         "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
         "caption": "LOOK 03 · 海岸系列 · 风里的白",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
         "caption": "LOOK 04 · 海岸系列 · 挂脖肩线",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
         "caption": "LOOK 05 · 海岸系列 · 池畔留白",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
         "caption": "LOOK 06 · 海岸系列 · 落肩与领口",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       }
     ],
     "galleryNote": "03—06 为海岸系列其他造型的编辑参考，不是本款商品的实拍；本款写真为 LOOK 01—02。",

@@ -1,6 +1,6 @@
 <view
   wx:if="{{product}}"
-  class="tile {{offsetTop ? 'tile--offset' : ''}}"
+  class="tile tone-{{product.businessId}} {{offsetTop ? 'tile--offset' : ''}}"
   bindtap="handleTap"
   hover-class="tile--pressed"
   hover-stay-time="80"
@@ -20,6 +20,7 @@
       <text class="tile__fallback-mark">ISOLA</text>
       <text>影像暂缺</text>
     </view>
+    <text wx:if="{{product.businessId !== 'clothing'}}" class="tile__reference">参考素材</text>
   </view>
   <view class="tile__caption">
     <view class="tile__meta">

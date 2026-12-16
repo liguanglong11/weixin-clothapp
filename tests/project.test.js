@@ -112,8 +112,12 @@ test('原型不依赖远程图片、网络请求或云服务', () => {
   runtimeFiles.forEach((file) => {
     const source = fs.readFileSync(file, 'utf8');
     assert.ok(!/wx\.(?:request|uploadFile|downloadFile|connectSocket|cloud)\b/.test(source), `${path.relative(ROOT, file)} 出现本阶段禁止的网络/云 API`);
-    assert.ok(!/https?:\/\//i.test(source), `${path.relative(ROOT, file)} 出现外部 URL`);
+    const metadataUrls = source.replace(/"(?:sourceUrl|licenseUrl)"\s*:\s*"[^"]+"/g, '');
+    assert.ok(!/https?:\/\//i.test(metadataUrls), `${path.relative(ROOT, file)} 出现未许可的外部 URL（仅 sourceUrl/licenseUrl 元数据可保留）`);
   });
+  const allJsonMetadata = miniFiles.filter((file) => file.endsWith('.js')).map((file) => fs.readFileSync(file, 'utf8')).join('\n');
+  assert.ok(allJsonMetadata.includes('https://www.pexels.com/license/'));
+  assert.ok(allJsonMetadata.includes('https://www.pexels.com/photo/'));
   const contactJs = fs.readFileSync(path.join(MINI, 'components/contact-sheet/contact-sheet.js'), 'utf8');
   assert.ok(contactJs.includes('wx.setClipboardData'));
 });
@@ -140,20 +144,30 @@ test('探索页已完整移除搜索入口、状态与搜索工具', () => {
   assert.equal(fs.existsSync(path.join(MINI, 'assets/icons/search.png')), false);
 });
 
-test('P0.3 视觉 tokens 为纯白、鲜亮绿与直角基底', () => {
+test('P0.5 视觉 tokens：工作室深绿 + 四个独立业务色，统一 tone 变量与直角基底', () => {
   const tokens = fs.readFileSync(path.join(MINI, 'styles/tokens.wxss'), 'utf8');
+  const tones = fs.readFileSync(path.join(MINI, 'styles/business-tones.wxss'), 'utf8');
+  const appCss = fs.readFileSync(path.join(MINI, 'app.wxss'), 'utf8');
   const appConfig = JSON.parse(fs.readFileSync(path.join(MINI, 'app.json'), 'utf8'));
+  assert.ok(appCss.includes('@import "./styles/business-tones.wxss";'));
+  for (const pair of [
+    '--color-studio: #173B2D', '--color-biz-clothing: #15803D', '--color-biz-clothing-soft: #E6F5EC',
+    '--color-biz-makeup: #D83D68', '--color-biz-makeup-soft: #FCE8EC',
+    '--color-biz-travel: #2875C7', '--color-biz-travel-soft: #E5F1FC',
+    '--color-biz-handcraft: #C87519', '--color-biz-handcraft-soft: #FFF0D9'
+  ]) assert.ok(tokens.includes(pair), `缺少 ${pair}`);
   assert.ok(tokens.includes('--color-paper: #FFFFFF'));
-  assert.ok(tokens.includes('--color-accent: #15803D'));
-  assert.ok(tokens.includes('--color-accent-vivid: #16A34A'));
-  assert.ok(tokens.includes('--color-accent-soft: #DCFCE7'));
-  assert.ok(tokens.includes('--color-ink: #10261A'));
+  assert.ok(tokens.includes('--color-ink: #173B2D'));
+  assert.ok(tokens.includes('--color-accent: #173B2D'));
+  assert.ok(tokens.includes('--color-accent-vivid: #173B2D'));
   assert.ok(tokens.includes('--radius-card: 0rpx'));
   assert.ok(tokens.includes('--radius-panel: 0rpx'));
-  assert.ok(tokens.includes('--shadow-card:'));
-  assert.ok(tokens.includes('--shadow-float:'));
-  assert.ok(tokens.includes('--motion-enter:'));
-  for (const oldColor of ['#F4EFE5', '#FAF7F0', '#F6F8F4', '#E8EFE9', '#DDE9E1', '#2D6B53', '#337F62', '#66B89A', '#DDF2E6', '#F4FBF7', '#E7F5ED', '#173B2D', '#456055', '#78877F', '#ECF7F1', '#A44B3B', '#C96649', '#E2B55B', '--color-coral', '--color-sun']) {
+  assert.ok(!tokens.includes('--color-accent: #15803D'));
+  assert.ok(!tokens.includes('#16A34A'));
+  for (const [id, token] of [['clothing', 'clothing'], ['makeup', 'makeup'], ['travel', 'travel'], ['handcraft', 'handcraft']]) {
+    assert.ok(tones.includes(`.tone-${id}`) && tones.includes(`--color-biz-${token}`));
+  }
+  for (const oldColor of ['#F4EFE5', '#FAF7F0', '#F6F8F4', '#E8EFE9', '#DDE9E1', '#2D6B53', '#337F62', '#66B89A', '#DDF2E6', '#F4FBF7', '#E7F5ED', '#456055', '#78877F', '#ECF7F1', '#A44B3B', '#C96649', '#E2B55B', '--color-coral', '--color-sun']) {
     const runtimeHits = miniFiles
       .filter((file) => /\.(js|json|wxml|wxss)$/.test(file))
       .filter((file) => fs.readFileSync(file, 'utf8').includes(oldColor));
@@ -164,46 +178,67 @@ test('P0.3 视觉 tokens 为纯白、鲜亮绿与直角基底', () => {
   assert.equal(appConfig.tabBar.backgroundColor, '#FFFFFF');
 });
 
-test('首页首屏以大幅写真承载明确的服装租赁业务表达', () => {
+test('P0.5 首页第一视觉是 ISOLA STUDIO 品牌封面，四业务等权 2×2，不再是服装主视觉', () => {
   const home = fs.readFileSync(path.join(MINI, 'pages/home/home.wxml'), 'utf8');
-  const firstBusiness = home.indexOf('服装租赁');
-  const noteIndex = home.indexOf('class="home-section note');
-  assert.ok(home.includes('class="hero__image motion-photo motion-d2"'));
-  assert.ok(home.includes('hero-copy__heading motion-rise motion-d1'));
-  assert.ok(home.includes('hero-copy__display'));
-  assert.ok(home.includes('line-slide--left line-delay-1">NEW'));
-  assert.ok(home.includes('line-slide--right line-delay-2">SEASON'));
-  assert.ok(home.includes('line-slide--left line-delay-2">THE EDIT'));
-  assert.ok(home.includes('line-slide--right line-delay-2">STYLE NOTES'));
-  assert.ok(home.includes('motion-rise'));
-  assert.ok(firstBusiness > -1 && firstBusiness < noteIndex, '服装租赁表达未出现在首屏区域');
-  assert.ok(home.includes('件可租造型'));
-  assert.ok(home.includes('联系商家确认档期'));
-  assert.ok(home.includes('editorial.hero.cta'));
+  const js = fs.readFileSync(path.join(MINI, 'pages/home/home.js'), 'utf8');
+  const css = fs.readFileSync(path.join(MINI, 'pages/home/home.wxss'), 'utf8');
+  assert.ok(home.includes('class="studio-cover page-body"'));
+  assert.ok(home.includes('class="studio-cover__display"'));
+  assert.ok(home.includes('line-slide--left line-delay-1">ISOLA'));
+  assert.ok(home.includes('line-slide--right line-delay-2">STUDIO'));
+  assert.ok(home.includes('四件事，同一间工作室。'));
+  assert.ok(home.includes('{{brand.businessIntro}}'));
+  assert.ok(home.includes('class="studio-cover__index motion-rise motion-d3"'));
+  assert.ok(home.includes('class="studio-cover__index-item tone-{{item.id}}"'));
+  assert.ok(home.includes('class="studio-grid"'));
+  assert.ok(home.includes('class="studio-card tone-{{item.id}} motion-rise"'));
+  assert.equal((home.match(/wx:for="\{\{businesses\}\}"/g) || []).length, 2);
+  assert.ok(home.includes('bindtap="goBusiness"'));
+  assert.ok(home.includes('{{brand.intro}}') && home.includes('{{brand.tagline}}'));
+  assert.ok(home.includes('home-footer__brandnote') && home.includes('非已确认商用品牌信息'));
+  assert.ok(!home.includes('hero__image'));
+  assert.ok(!home.includes('hero-copy__cta'));
+  assert.ok(!home.includes('feature__card'));
+  assert.ok(!home.includes('curated__grid'));
+  assert.ok(!home.includes('service-band'));
+  assert.ok(!home.includes('home-house'));
+  assert.ok(!home.includes('件可租造型'));
+  assert.ok(css.includes('.studio-grid {') && css.includes('flex-wrap: wrap'));
+  assert.ok(css.includes('width: calc(50% - 9rpx)'));
+  assert.ok(css.includes('.studio-cover__index {') && css.includes('display: flex'));
+  assert.ok(js.includes('content.listBusinesses()'));
+  assert.ok(js.includes('setExploreTarget({ businessId: id })'));
+  assert.ok(js.includes("wx.switchTab({ url: '/pages/explore/explore' })"));
+  assert.ok(!js.includes('goClothing()'));
 });
 
-test('P0.4 探索页为四大业务入口，不再直接展示服装商品列表', () => {
+test('P0.5 探索页是四项同级业务 Tab，服装保留二级分类，其他业务直接列项目', () => {
   const wxml = fs.readFileSync(path.join(MINI, 'pages/explore/explore.wxml'), 'utf8');
   const js = fs.readFileSync(path.join(MINI, 'pages/explore/explore.js'), 'utf8');
-  assert.ok(wxml.includes('wx:for="{{businesses}}"'));
-  assert.ok(wxml.includes('class="business-entry business-entry--{{item.align}} motion-rise"'));
+  assert.ok(wxml.includes(`class="biz-tab tone-{{item.id}} {{activeBusinessId === item.id ? 'biz-tab--active' : ''}}"`));
   assert.ok(wxml.includes('bindtap="onBusinessTap"'));
-  assert.ok(wxml.includes('data-id="{{item.id}}"'));
-  assert.ok(wxml.includes('business-entry__title line-slide line-slide--{{item.align}}'));
-  assert.ok(wxml.includes('{{item.coverImage}}'));
-  assert.ok(wxml.includes('{{item.description}}'));
-  assert.ok(wxml.includes('{{item.categoryCount}}') && wxml.includes('{{item.itemCount}}'));
-  assert.ok(wxml.includes('参考视觉'));
+  assert.ok(wxml.includes('wx:for="{{businesses}}"'));
+  assert.ok(wxml.includes("wx:if=\"{{activeBusinessId === 'clothing'}}\""));
+  assert.ok(wxml.includes('wx:for="{{categoryTabs}}"'));
+  assert.ok(wxml.includes('bindtap="onCategoryTap"'));
+  assert.ok(wxml.includes('variant="{{item.variant}}"'));
+  assert.ok(wxml.includes('show-description="{{true}}"'));
+  assert.ok(wxml.includes('<product-tile'));
   assert.ok(wxml.includes('empty-state'));
-  assert.ok(!wxml.includes('<product-tile'));
-  assert.ok(!wxml.includes('looks__grid'));
-  assert.ok(!wxml.includes('onProductSelect'));
-  assert.ok(js.includes('content.listBusinesses()'));
-  assert.ok(js.includes('listCategoriesByBusiness'));
-  assert.ok(js.includes('listServiceItemsByCategory'));
-  assert.ok(js.includes('`/pages/business/business?id=${encodeURIComponent(id)}`'));
-  assert.ok(js.includes('onBusinessImageError'));
+  assert.ok(wxml.includes("activeBusinessId === 'clothing' ? '先选服装分辑，再看这一辑的造型。' : '选择即看项目 · 无需再经过分类。'"));
+  assert.ok(wxml.includes('tone-{{activeBusinessId}}'));
+  assert.ok(js.includes('takeExploreTarget'));
+  assert.ok(js.includes('applyBusiness('));
+  assert.ok(js.includes("variant: 'compact'"));
+  assert.ok(js.includes("business.id === 'clothing'"));
+  assert.ok(js.includes(`content.listCategoriesByBusiness('clothing')`));
+  assert.ok(js.includes('content.listServiceItemsByCategory(activeCategoryId)'));
+  assert.ok(js.includes('content.listServiceItemsByBusiness(business.id)'));
+  assert.ok(!js.includes('/pages/business/business?id='));
+  assert.ok(!js.includes('/pages/category/category?id='));
   assert.ok(!/search|query|onSearch/i.test(js));
+  assert.ok(!wxml.includes('business-entry'));
+  assert.ok(wxml.includes('class="looks__grid"'));
 });
 
 test('联系商家面板以更大的卡片内边距重排，并保留进出场过渡', () => {

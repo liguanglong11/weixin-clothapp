@@ -124,13 +124,13 @@
           class="menu-row menu-row--toggle {{guideOpen ? 'menu-row--open' : ''}}"
           bindtap="toggleGuide"
           hover-class="menu-row--pressed"
-          aria-label="租赁方式，{{guideOpen ? '已展开，点击收起' : '点击查看详细说明'}}"
+          aria-label="服务流程，{{guideOpen ? '已展开，点击收起' : '点击查看四项业务各自步骤'}}"
           aria-expanded="{{guideOpen}}"
         >
           <text class="menu-row__no">02</text>
           <view class="menu-row__copy">
-            <text class="menu-row__title serif">租赁方式</text>
-            <text class="menu-row__sub">按次租赁、清洁养护与联系确认</text>
+            <text class="menu-row__title serif">服务流程</text>
+            <text class="menu-row__sub">四项业务各自的步骤与确认</text>
           </view>
           <image class="menu-row__toggle" src="/assets/icons/chevron-down.png" mode="aspectFit" aria-hidden="{{true}}" />
         </button>
@@ -140,13 +140,37 @@
           style="height: {{guideOpen ? guideHeight : '0px'}};"
         >
           <view class="guide-collapse__inner">
-            <view class="guide__steps">
-              <view class="guide__step" wx:for="{{brand.servicePoints}}" wx:key="title">
-                <text class="guide__no">0{{index + 1}}</text>
-                <view class="guide__copy">
-                  <text class="guide__title serif">{{item.title}}</text>
-                  <text class="guide__desc">{{item.desc}}</text>
+            <view class="service-flows">
+              <view
+                class="service-flow tone-{{item.id}}"
+                wx:for="{{serviceFlows}}"
+                wx:for-index="flowIndex"
+                wx:key="id"
+              >
+                <view class="service-flow__head">
+                  <text class="service-flow__no">0{{flowIndex + 1}}</text>
+                  <view class="service-flow__heading">
+                    <text class="service-flow__title serif">{{item.serviceFlow.title}}</text>
+                    <text class="service-flow__en">{{item.englishName}}</text>
+                  </view>
+                  <text class="service-flow__demo">演示流程</text>
                 </view>
+                <view class="service-flow__steps">
+                  <view
+                    class="service-flow__step"
+                    wx:for="{{item.serviceFlow.steps}}"
+                    wx:for-index="stepIndex"
+                    wx:for-item="step"
+                    wx:key="title"
+                  >
+                    <text class="service-flow__step-no">0{{stepIndex + 1}}</text>
+                    <view class="service-flow__step-copy">
+                      <text class="service-flow__step-title">{{step.title}}</text>
+                      <text class="service-flow__step-desc">{{step.desc}}</text>
+                    </view>
+                  </view>
+                </view>
+                <text class="service-flow__note">{{item.serviceFlow.note}}</text>
               </view>
             </view>
           </view>

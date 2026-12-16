@@ -1,6 +1,7 @@
 {
-  "navigationBarTitleText": "探索四事",
+  "navigationBarTitleText": "探索四业务",
   "usingComponents": {
+    "product-tile": "/components/product-tile/product-tile",
     "empty-state": "/components/empty-state/empty-state"
   }
 }

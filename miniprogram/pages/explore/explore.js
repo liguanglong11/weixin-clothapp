@@ -2,6 +2,7 @@
 
 const content = require('../../data/index.js');
 const { syncTabBar, setTabBarHidden } = require('../../utils/tabbar.js');
+const { takeExploreTarget } = require('../../utils/explore-target.js');
 
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
@@ -14,36 +15,40 @@ Page({
     businesses: [],
     businessCount: 0,
     totalServiceCount: 0,
-    hasBusinesses: true,
+    activeBusinessId: '',
+    activeBusiness: null,
+    categoryTabs: [],
+    activeCategoryId: 'all',
+    currentLabel: '全部',
+    itemCount: 0,
+    leftColumn: [],
+    rightColumn: [],
+    hasItems: true,
     motionOn: false
   },
 
   onLoad() {
-    const businesses = content.listBusinesses().map((business, index) => {
-      const categories = content.listCategoriesByBusiness(business.id);
-      const itemCount = categories.reduce((total, category) => {
-        return total + content.listServiceItemsByCategory(category.id).length;
-      }, 0);
-      return Object.assign({}, business, {
-        displayNo: padNumber(index + 1),
-        categoryCount: categories.length,
-        itemCount,
-        align: index % 2 === 0 ? 'left' : 'right',
-        imageFailed: false,
-        enterDelay: 70 + index * 70
-      });
-    });
+    const businesses = content.listBusinesses().map((business, index) => Object.assign({}, business, {
+      displayNo: padNumber(index + 1),
+      itemCount: content.listServiceItemsByBusiness(business.id).length
+    }));
     this.setData({
       businesses,
       businessCount: businesses.length,
-      totalServiceCount: businesses.reduce((total, business) => total + business.itemCount, 0),
-      hasBusinesses: businesses.length > 0
+      totalServiceCount: businesses.reduce((total, business) => total + business.itemCount, 0)
     });
+    this._clothingCategoryId = 'all';
+    this.applyBusiness('clothing', 'all');
   },
 
   onShow() {
     syncTabBar(this, 1);
     this.setData({ motionOn: true });
+    const pending = takeExploreTarget();
+    if (pending && pending.businessId) {
+      const requestedCategory = pending.categoryId || (pending.businessId === 'clothing' ? 'all' : '');
+      this.applyBusiness(pending.businessId, requestedCategory);
+    }
   },
 
   onHide() {
@@ -51,20 +56,86 @@ Page({
     setTabBarHidden(this, false);
   },
 
-  onBusinessTap(event) {
-    const id = event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.id : '';
-    if (!id) return;
-    wx.navigateTo({ url: `/pages/business/business?id=${encodeURIComponent(id)}` });
+  applyBusiness(businessId, categoryId) {
+    const business = content.getActiveBusinessById(businessId);
+    if (!business) return;
+
+    let categoryTabs = [];
+    let activeCategoryId = '';
+    if (business.id === 'clothing') {
+      const categories = content.listCategoriesByBusiness('clothing');
+      const total = categories.reduce((sum, category) => {
+        return sum + content.listServiceItemsByCategory(category.id).length;
+      }, 0);
+      categoryTabs = [{ id: 'all', name: '全部', count: total }].concat(categories.map((category) => ({
+        id: category.id,
+        name: category.name,
+        count: content.listServiceItemsByCategory(category.id).length
+      })));
+      const selected = categoryId && categoryTabs.some((tab) => tab.id === categoryId)
+        ? categoryId
+        : (this._clothingCategoryId && categoryTabs.some((tab) => tab.id === this._clothingCategoryId) ? this._clothingCategoryId : 'all');
+      activeCategoryId = selected;
+      this._clothingCategoryId = selected;
+    }
+
+    let sourceItems;
+    if (business.id === 'clothing' && activeCategoryId !== 'all') {
+      sourceItems = content.listServiceItemsByCategory(activeCategoryId);
+    } else {
+      sourceItems = content.listServiceItemsByBusiness(business.id);
+    }
+
+    const items = sourceItems.map((item, index) => Object.assign({}, item, {
+      displayNo: padNumber(index + 1),
+      variant: 'compact',
+      offsetTop: false,
+      enterDelay: 35 + index * 35,
+      rentalPrice: item.price,
+      categoryName: item.categoryName || business.name,
+      description: item.description,
+      cover: item.cover || (item.images && item.images[0] ? item.images[0].src : '')
+    }));
+    const selectedTab = categoryTabs.find((tab) => tab.id === activeCategoryId);
+    const currentLabel = business.id === 'clothing' && selectedTab && activeCategoryId !== 'all'
+      ? selectedTab.name
+      : (business.id === 'clothing' ? '全部造型' : '全部项目');
+
+    this.setData({
+      activeBusinessId: business.id,
+      activeBusiness: business,
+      categoryTabs,
+      activeCategoryId,
+      currentLabel,
+      itemCount: items.length,
+      hasItems: items.length > 0,
+      leftColumn: items.filter((item, index) => index % 2 === 0),
+      rightColumn: items.filter((item, index) => index % 2 === 1)
+    });
   },
 
-  onBusinessImageError(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    if (!Number.isInteger(index) || index < 0) return;
-    if (!this.data.businesses[index]) return;
-    this.setData({ [`businesses[${index}].imageFailed`]: true });
+  onBusinessTap(event) {
+    const id = event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.id : '';
+    if (!id || id === this.data.activeBusinessId) return;
+    this.applyBusiness(id, id === 'clothing' ? (this._clothingCategoryId || 'all') : '');
+  },
+
+  onCategoryTap(event) {
+    const id = event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.id : '';
+    if (!id || id === this.data.activeCategoryId || this.data.activeBusinessId !== 'clothing') return;
+    this._clothingCategoryId = id;
+    this.applyBusiness('clothing', id);
+  },
+
+  onItemSelect(event) {
+    const dataset = event.currentTarget && event.currentTarget.dataset;
+    const id = (dataset && dataset.id) || (event.detail && event.detail.id);
+    if (!id) return;
+    wx.navigateTo({ url: `/pages/detail/detail?id=${encodeURIComponent(id)}` });
   },
 
   onEmptyAction() {
-    wx.switchTab({ url: '/pages/home/home' });
+    this._clothingCategoryId = 'all';
+    this.applyBusiness('clothing', 'all');
   }
 });

@@ -1,6 +1,3 @@
 {
-  "navigationBarTitleText": "业务专区",
-  "usingComponents": {
-    "empty-state": "/components/empty-state/empty-state"
-  }
+  "navigationBarTitleText": "四业务探索"
 }

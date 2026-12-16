@@ -1,7 +1,4 @@
 {
   "navigationStyle": "custom",
-  "navigationBarTextStyle": "black",
-  "usingComponents": {
-    "product-tile": "/components/product-tile/product-tile"
-  }
+  "navigationBarTextStyle": "black"
 }

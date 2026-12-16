@@ -21,22 +21,26 @@ module.exports = [
       {
         "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
         "caption": "LOOK 03 · 海岸系列 · 风里的白",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
         "caption": "LOOK 04 · 海岸系列 · 挂脖肩线",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
         "caption": "LOOK 05 · 海岸系列 · 池畔留白",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
         "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
         "caption": "LOOK 06 · 海岸系列 · 落肩与领口",
-        "reference": true
+        "reference": true,
+        "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       }
     ],
     "galleryNote": "03—06 为海岸系列其他造型的编辑参考，不是本款商品的实拍；本款写真为 LOOK 01—02。",
@@ -1390,19 +1394,72 @@ module.exports = [
     "publishedAt": "2026-11-02",
     "images": [
       {
-        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
-        "caption": "LOOK 01 · 清透妆感参考",
+        "src": "/assets/images/references/makeup/makeup-daylight-natural.webp",
+        "caption": "LOOK 01 · 晨光下的清透整体妆容",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "18010736",
+        "sourceUrl": "https://www.pexels.com/photo/brunette-wearing-makeup-18010736/",
+        "author": "ren lavsad",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "整体妆容效果"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
-        "caption": "LOOK 02 · 眉眼与肩线参考",
+        "src": "/assets/images/references/makeup/makeup-daylight-eye.webp",
+        "caption": "DETAIL 02 · 眼影晕染与眼部特写",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "35341712",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-of-professional-makeup-application-35341712/",
+        "author": "khezez خزاز",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "眼妆局部特写 / 上妆过程"
+      },
+      {
+        "src": "/assets/images/references/makeup/makeup-daylight-lip.webp",
+        "caption": "DETAIL 03 · 唇妆上妆过程",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "13933220",
+        "sourceUrl": "https://www.pexels.com/photo/makeup-artist-and-model-13933220/",
+        "author": "Hadi Saerani",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "唇妆局部特写 / 上妆过程"
+      },
+      {
+        "src": "/assets/images/references/makeup/makeup-daylight-skin.webp",
+        "caption": "DETAIL 04 · 自然光下的肤质与底妆纹理",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "34302340",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-texture-of-human-skin-in-natural-light-34302340/",
+        "author": "Maria M.",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "肤质、底妆细节"
+      },
+      {
+        "src": "/assets/images/references/makeup/makeup-daylight-styling.webp",
+        "caption": "STYLING 05 · 妆造师与整体造型",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "39190651",
+        "sourceUrl": "https://www.pexels.com/photo/makeup-artist-applying-makeup-in-studio-setting-39190651/",
+        "author": "Vitaly Gariev",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "搭配服饰后的整体妆造 / 工作过程"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "galleryNote": "本页为本地模拟项目。妆容图片均为标注来源的 Pexels 许可参考素材（非屿光工作室作品或客片），仅用于说明妆造体验的角色、细节与氛围；不代表本项目实际效果。",
     "typeSpecificData": {
       "style": "清透日常 · 晨光感",
       "serviceContent": "妆前保湿沟通、轻薄底妆、眉形整理、眼妆、唇妆与定妆。",
@@ -1413,9 +1470,16 @@ module.exports = [
         "妆效、时长与是否提供上门服务，请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "整体妆容效果",
+      "眼妆局部特写 / 上妆过程",
+      "唇妆局部特写 / 上妆过程",
+      "肤质、底妆细节",
+      "搭配服饰后的整体妆造 / 工作过程"
+    ],
     "categoryName": "清透日常妆",
     "businessName": "化妆",
-    "cover": "/assets/images/products/cloud-halter-dress-cover.jpg"
+    "cover": "/assets/images/references/makeup/makeup-daylight-natural.webp"
   },
   {
     "id": "makeup-salt-glow",
@@ -1433,19 +1497,46 @@ module.exports = [
     "publishedAt": "2026-11-05",
     "images": [
       {
-        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
-        "caption": "LOOK 01 · 池畔微光参考",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-mood.webp",
+        "caption": "LOOK 01 · 暮色紫光里的细闪妆感",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "35976339",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-woman-in-purple-mood-lighting-portrait-35976339/",
+        "author": "Tatyana Doloman",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同氛围的妆造效果"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
-        "caption": "LOOK 02 · 自然眉睫参考",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-shine.webp",
+        "caption": "LOOK 02 · 高光、眼线与配饰造型",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "27521014",
+        "sourceUrl": "https://www.pexels.com/photo/woman-with-hand-on-forehead-27521014/",
+        "author": "Shahin Mren",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同角度 / 高光与眼线细节"
+      },
+      {
+        "src": "/assets/images/references/makeup/makeup-salt-glow-portrait.webp",
+        "caption": "LOOK 03 · 深发色与干净底妆参考",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "36288154",
+        "sourceUrl": "https://www.pexels.com/photo/portrait-of-a-woman-with-long-black-hair-36288154/",
+        "author": "El gringo photo",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "整体妆容 / 干净底妆"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "galleryNote": "本页为本地模拟项目。妆容图片均为标注来源的 Pexels 许可参考素材（非屿光工作室作品或客片），仅用于说明妆造体验的角色、细节与氛围；不代表本项目实际效果。",
     "typeSpecificData": {
       "style": "海风微光 · 松弛度假感",
       "serviceContent": "润泽妆前、轻透底妆、颧骨与眉骨提亮、自然睫毛与水光唇妆。",
@@ -1456,9 +1547,14 @@ module.exports = [
         "妆效与所需时间会因个人状态不同，请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "不同氛围的妆造效果",
+      "不同角度 / 高光与眼线细节",
+      "整体妆容 / 干净底妆"
+    ],
     "categoryName": "清透日常妆",
     "businessName": "化妆",
-    "cover": "/assets/images/products/sea-linen-shirt-cover.jpg"
+    "cover": "/assets/images/references/makeup/makeup-salt-glow-mood.webp"
   },
   {
     "id": "makeup-sunset",
@@ -1476,19 +1572,46 @@ module.exports = [
     "publishedAt": "2026-11-08",
     "images": [
       {
-        "src": "/assets/images/products/night-slip-dress-cover.jpg",
-        "caption": "LOOK 01 · 晚间氛围参考",
+        "src": "/assets/images/references/makeup/makeup-sunset-lip.webp",
+        "caption": "LOOK 01 · 浓郁红唇与眼妆特写",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "36524055",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-portrait-of-woman-with-dramatic-makeup-36524055/",
+        "author": "Inna Mykytas",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "整体妆容 / 唇妆特写 / 不同角度"
       },
       {
-        "src": "/assets/images/products/night-slip-dress-look-02.jpg",
-        "caption": "LOOK 02 · 暖调眼尾参考",
+        "src": "/assets/images/references/makeup/makeup-sunset-palette.webp",
+        "caption": "DETAIL 02 · 彩妆盘配色与唇色参考",
         "reference": true,
-        "referenceLabel": "造型参考图 · 非本服务实拍"
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "28112146",
+        "sourceUrl": "https://www.pexels.com/photo/brunette-woman-holding-lipstick-palette-28112146/",
+        "author": "pedro furtado",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "材料工具：彩妆盘与配色"
+      },
+      {
+        "src": "/assets/images/references/makeup/makeup-sunset-creative.webp",
+        "caption": "LOOK 03 · 创意色彩与夜间氛围参考",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非工作室作品",
+        "sourceId": "29783050",
+        "sourceUrl": "https://www.pexels.com/photo/dramatic-artistic-portrait-with-green-makeup-29783050/",
+        "author": "Errich Cross",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同氛围的妆造效果"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "galleryNote": "本页为本地模拟项目。妆容图片均为标注来源的 Pexels 许可参考素材（非屿光工作室作品或客片），仅用于说明妆造体验的角色、细节与氛围；不代表本项目实际效果。",
     "typeSpecificData": {
       "style": "落日暖调 · 氛围感",
       "serviceContent": "底妆、暖调眼影、眼线、修容、高光与唇妆。",
@@ -1499,9 +1622,14 @@ module.exports = [
         "是否包含额外贴饰、假睫毛等，请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "整体妆容 / 唇妆特写 / 不同角度",
+      "材料工具：彩妆盘与配色",
+      "不同氛围的妆造效果"
+    ],
     "categoryName": "主题氛围妆",
     "businessName": "化妆",
-    "cover": "/assets/images/products/night-slip-dress-cover.jpg"
+    "cover": "/assets/images/references/makeup/makeup-sunset-lip.webp"
   },
   {
     "id": "travel-tide",
@@ -1519,19 +1647,59 @@ module.exports = [
     "publishedAt": "2026-11-10",
     "images": [
       {
-        "src": "/assets/images/editorial/hero-tides.jpg",
-        "caption": "FRAME 01 · 海风与日落样片参考",
+        "src": "/assets/images/references/travel/travel-tide-silhouette.webp",
+        "caption": "FRAME 01 · 潮汐日落人物剪影",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "38915397",
+        "sourceUrl": "https://www.pexels.com/photo/silhouette-of-woman-at-sunset-on-beach-38915397/",
+        "author": "Alena Evseenko",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "人物旅拍成片 / 海岸日落环境"
       },
       {
-        "src": "/assets/images/products/tide-linen-dress-look-02.jpg",
-        "caption": "FRAME 02 · 海岸服装参考",
+        "src": "/assets/images/references/travel/travel-tide-shore.webp",
+        "caption": "FRAME 02 · 礁石岸线的坐姿构图",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "19046105",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-a-white-dress-posing-on-the-shore-19046105/",
+        "author": "Vika Glitter",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同人物姿态 / 海岸环境"
+      },
+      {
+        "src": "/assets/images/references/travel/travel-tide-camera.webp",
+        "caption": "BEHIND 03 · 户外取景与摄影过程",
+        "reference": true,
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "32047991",
+        "sourceUrl": "https://www.pexels.com/photo/photographer-holding-camera-on-rocky-terrain-outdoors-32047991/",
+        "author": "Abhisek Tripathy",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "拍摄过程 / 摄影师工作场景"
+      },
+      {
+        "src": "/assets/images/references/travel/travel-tide-dusk.webp",
+        "caption": "FRAME 04 · 暮色海滩远景",
+        "reference": true,
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "36201242",
+        "sourceUrl": "https://www.pexels.com/photo/romantic-couple-walking-on-sunset-beach-36201242/",
+        "author": "Mica Bassa",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同远近景 / 海岸暮色构图"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "galleryNote": "本页为本地模拟项目。旅拍图片均为标注来源的 Pexels 许可参考样片（非屿光工作室客片），仅用于说明主题、场景与画面层次；不代表实际拍摄交付。",
     "typeSpecificData": {
       "theme": "潮汐日落",
       "scene": "海岸步道 / 礁石 / 沙滩",
@@ -1543,9 +1711,15 @@ module.exports = [
         "天气、潮汐、拍摄路线与交付范围请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "人物旅拍成片 / 海岸日落环境",
+      "不同人物姿态 / 海岸环境",
+      "拍摄过程 / 摄影师工作场景",
+      "不同远近景 / 海岸暮色构图"
+    ],
     "categoryName": "海岸旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/editorial/hero-tides.jpg"
+    "cover": "/assets/images/references/travel/travel-tide-silhouette.webp"
   },
   {
     "id": "travel-cliff",
@@ -1563,19 +1737,46 @@ module.exports = [
     "publishedAt": "2026-11-12",
     "images": [
       {
-        "src": "/assets/images/products/tide-linen-dress-cover.jpg",
-        "caption": "FRAME 01 · 海岸留白样片参考",
+        "src": "/assets/images/references/travel/travel-cliff-seat.webp",
+        "caption": "FRAME 01 · 海边石台与侧影",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "34630267",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-red-dress-sitting-by-the-ocean-34630267/",
+        "author": "Zulfugar Karimov",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同人物姿态 / 海岸环境"
       },
       {
-        "src": "/assets/images/products/celadon-qipao-cover.jpg",
-        "caption": "FRAME 02 · 侧光人像参考",
+        "src": "/assets/images/references/travel/travel-cliff-horizon.webp",
+        "caption": "FRAME 02 · 海岸线上的日落人像",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "30972861",
+        "sourceUrl": "https://www.pexels.com/photo/silhouette-of-woman-gazing-at-sunset-on-polish-beach-30972861/",
+        "author": "Marek Piwnicki",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "海岸远景 / 不同构图"
+      },
+      {
+        "src": "/assets/images/references/travel/travel-cliff-tripod.webp",
+        "caption": "BEHIND 03 · 海岸机位与相机工作照",
+        "reference": true,
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "26654671",
+        "sourceUrl": "https://www.pexels.com/photo/hand-pushing-on-camera-button-by-the-sea-26654671/",
+        "author": "Tahir Osman",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "拍摄过程 / 摄影师工作场景"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "galleryNote": "本页为本地模拟项目。旅拍图片均为标注来源的 Pexels 许可参考样片（非屿光工作室客片），仅用于说明主题、场景与画面层次；不代表实际拍摄交付。",
     "typeSpecificData": {
       "theme": "白线漫游",
       "scene": "白崖观景台 / 海岸步道 / 礁石边",
@@ -1587,9 +1788,14 @@ module.exports = [
         "天气、潮汐、拍摄路线与交付范围请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "不同人物姿态 / 海岸环境",
+      "海岸远景 / 不同构图",
+      "拍摄过程 / 摄影师工作场景"
+    ],
     "categoryName": "海岸旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/products/tide-linen-dress-cover.jpg"
+    "cover": "/assets/images/references/travel/travel-cliff-seat.webp"
   },
   {
     "id": "travel-wildwind",
@@ -1607,19 +1813,46 @@ module.exports = [
     "publishedAt": "2026-11-15",
     "images": [
       {
-        "src": "/assets/images/products/sunset-windbreaker-cover.jpg",
-        "caption": "FRAME 01 · 山野风样片参考",
+        "src": "/assets/images/references/travel/travel-wild-hiker.webp",
+        "caption": "FRAME 01 · 山脊上的背包客远景",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "38240253",
+        "sourceUrl": "https://www.pexels.com/photo/hiker-admiring-vast-mountain-landscape-38240253/",
+        "author": "Plato Terentev",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "山野环境 / 远景构图"
       },
       {
-        "src": "/assets/images/products/sunset-windbreaker-look-02.jpg",
-        "caption": "FRAME 02 · 户外光线参考",
+        "src": "/assets/images/references/travel/travel-wild-field.webp",
+        "caption": "FRAME 02 · 山野夕照人像",
         "reference": true,
-        "referenceLabel": "样片参考图 · 非本机位实拍"
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "33014386",
+        "sourceUrl": "https://www.pexels.com/photo/woman-posing-in-scenic-sunset-landscape-33014386/",
+        "author": "Alexander Mass",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "不同人物姿态 / 山野日落"
+      },
+      {
+        "src": "/assets/images/references/travel/travel-wild-forest.webp",
+        "caption": "FRAME 03 · 林间徒步构图",
+        "reference": true,
+        "referenceLabel": "样片参考 · 非工作室作品",
+        "sourceId": "38214712",
+        "sourceUrl": "https://www.pexels.com/photo/woman-enjoying-nature-hike-in-forest-setting-38214712/",
+        "author": "İslam Abruev",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "山野环境 / 不同远近景"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "galleryNote": "本页为本地模拟项目。旅拍图片均为标注来源的 Pexels 许可参考样片（非屿光工作室客片），仅用于说明主题、场景与画面层次；不代表实际拍摄交付。",
     "typeSpecificData": {
       "theme": "山野风",
       "scene": "草坡 / 山径 / 林边",
@@ -1631,9 +1864,14 @@ module.exports = [
         "天气、路线、交通方式与交付范围请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "山野环境 / 远景构图",
+      "不同人物姿态 / 山野日落",
+      "山野环境 / 不同远近景"
+    ],
     "categoryName": "山野旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/products/sunset-windbreaker-cover.jpg"
+    "cover": "/assets/images/references/travel/travel-wild-hiker.webp"
   },
   {
     "id": "craft-knot-bag",
@@ -1651,19 +1889,46 @@ module.exports = [
     "publishedAt": "2026-11-18",
     "images": [
       {
-        "src": "/assets/images/products/dune-rib-knit-cover.jpg",
-        "caption": "STUDY 01 · 罗纹与结绳纹理参考",
+        "src": "/assets/images/references/handcraft/craft-knot-finished.webp",
+        "caption": "WORK 01 · 手编结绳包成品陈列",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "33194363",
+        "sourceUrl": "https://www.pexels.com/photo/handcrafted-macrame-bags-hanging-in-a-market-33194363/",
+        "author": "NGUYỄN THÀNH NHƠN",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "手作成品展示"
       },
       {
-        "src": "/assets/images/products/dune-rib-knit-look-02.jpg",
-        "caption": "STUDY 02 · 线材与配色参考",
+        "src": "/assets/images/references/handcraft/craft-knot-loom.webp",
+        "caption": "PROCESS 02 · 木制织机与线材",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "6634750",
+        "sourceUrl": "https://www.pexels.com/photo/rope-on-wooden-weaving-machine-6634750/",
+        "author": "kaboompics",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "材料与工具"
+      },
+      {
+        "src": "/assets/images/references/handcraft/craft-knot-weave.webp",
+        "caption": "PROCESS 03 · 手工编织过程",
+        "reference": true,
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "11617331",
+        "sourceUrl": "https://www.pexels.com/photo/elderly-woman-weaving-11617331/",
+        "author": "Mehmet Turgut Kirkgoz",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "制作过程"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "galleryNote": "本页为本地模拟项目。手作图片均为标注来源的 Pexels 许可工艺参考素材（非屿光工作室成品或现场），仅用于说明材质、过程与成品层次；不代表实际成品。",
     "typeSpecificData": {
       "experience": "认识基础绳结，选择配色，完成一只海风结绳小包。",
       "materials": "棉绳、织带与木珠等基础材料；颜色和配件以现场为准。",
@@ -1674,9 +1939,14 @@ module.exports = [
         "成品尺寸、材料颜色、难度与活动时间请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "手作成品展示",
+      "材料与工具",
+      "制作过程"
+    ],
     "categoryName": "织物手作",
     "businessName": "手作",
-    "cover": "/assets/images/products/dune-rib-knit-cover.jpg"
+    "cover": "/assets/images/references/handcraft/craft-knot-finished.webp"
   },
   {
     "id": "craft-dye-scarf",
@@ -1694,19 +1964,46 @@ module.exports = [
     "publishedAt": "2026-11-20",
     "images": [
       {
-        "src": "/assets/images/products/forest-denim-jacket-look-02.jpg",
-        "caption": "STUDY 01 · 染色与布料参考",
+        "src": "/assets/images/references/handcraft/craft-dye-process.webp",
+        "caption": "PROCESS 01 · 扎染浸染过程",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "6850775",
+        "sourceUrl": "https://www.pexels.com/photo/crop-craftsperson-immersing-clothes-in-water-while-showing-shibori-technique-6850775/",
+        "author": "Teona Swift",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "制作过程"
       },
       {
-        "src": "/assets/images/editorial/mood-stripes.jpg",
-        "caption": "STUDY 02 · 条纹与色彩参考",
+        "src": "/assets/images/references/handcraft/craft-dye-texture.webp",
+        "caption": "DETAIL 02 · 蓝白扎染纹理",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "6850548",
+        "sourceUrl": "https://www.pexels.com/photo/dyed-white-and-blue-cloth-in-water-6850548/",
+        "author": "Teona Swift",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "局部纹理与细节"
+      },
+      {
+        "src": "/assets/images/references/handcraft/craft-dye-workshop.webp",
+        "caption": "WORKSHOP 03 · 植物染工作台",
+        "reference": true,
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "6851132",
+        "sourceUrl": "https://www.pexels.com/photo/woman-with-color-fabric-at-workshop-6851132/",
+        "author": "Teona Swift",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "制作过程 / 不同角度展示"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "galleryNote": "本页为本地模拟项目。手作图片均为标注来源的 Pexels 许可工艺参考素材（非屿光工作室成品或现场），仅用于说明材质、过程与成品层次；不代表实际成品。",
     "typeSpecificData": {
       "experience": "学习扎结方法，用植物色染料完成一次染色体验。",
       "materials": "棉布方巾、植物色染材与媒染材料（演示说明）。",
@@ -1717,9 +2014,14 @@ module.exports = [
         "染料、颜色、成品尺寸与衣物沾染风险请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "制作过程",
+      "局部纹理与细节",
+      "制作过程 / 不同角度展示"
+    ],
     "categoryName": "织物手作",
     "businessName": "手作",
-    "cover": "/assets/images/products/forest-denim-jacket-look-02.jpg"
+    "cover": "/assets/images/references/handcraft/craft-dye-process.webp"
   },
   {
     "id": "craft-candle",
@@ -1737,19 +2039,46 @@ module.exports = [
     "publishedAt": "2026-11-22",
     "images": [
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
-        "caption": "STUDY 01 · 午后氛围参考",
+        "src": "/assets/images/references/handcraft/craft-candle-finished.webp",
+        "caption": "WORK 01 · 蜂蜡香氛蜡烛成品",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "37540729",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-beeswax-candle-with-lavender-accent-37540729/",
+        "author": "Luriko Yamaguchi",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "手作成品展示"
       },
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-look-02.jpg",
-        "caption": "STUDY 02 · 暖调气味联想",
+        "src": "/assets/images/references/handcraft/craft-candle-pour.webp",
+        "caption": "PROCESS 02 · 融蜡与入模",
         "reference": true,
-        "referenceLabel": "材质参考图 · 非本项成品实拍"
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "8271824",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-holding-a-pot-8271824/",
+        "author": "Ron Lach",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "制作过程 / 材料工具"
+      },
+      {
+        "src": "/assets/images/references/handcraft/craft-candle-oils.webp",
+        "caption": "DETAIL 03 · 香精油与调香",
+        "reference": true,
+        "referenceLabel": "工艺参考 · 非工作室作品",
+        "sourceId": "7772170",
+        "sourceUrl": "https://www.pexels.com/photo/woman-putting-oil-into-a-green-glass-bottle-7772170/",
+        "author": "Anna Tarazevich",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "材料与调香细节"
       }
     ],
-    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "galleryNote": "本页为本地模拟项目。手作图片均为标注来源的 Pexels 许可工艺参考素材（非屿光工作室成品或现场），仅用于说明材质、过程与成品层次；不代表实际成品。",
     "typeSpecificData": {
       "experience": "挑选香调，体验融蜡、入模并完成一只香氛蜡烛。",
       "materials": "植物蜡、棉芯、杯器与香精油等基础材料（演示说明）。",
@@ -1760,8 +2089,13 @@ module.exports = [
         "香气、容量、燃烧时长与明火安全提醒请在联系商家时确认。"
       ]
     },
+    "referenceUsage": [
+      "手作成品展示",
+      "制作过程 / 材料工具",
+      "材料与调香细节"
+    ],
     "categoryName": "香氛手作",
     "businessName": "手作",
-    "cover": "/assets/images/products/bridge-plaid-shirt-cover.jpg"
+    "cover": "/assets/images/references/handcraft/craft-candle-finished.webp"
   }
 ];

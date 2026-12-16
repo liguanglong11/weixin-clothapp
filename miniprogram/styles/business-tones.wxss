@@ -1,0 +1,20 @@
+/* P0.5：四业务唯一颜色语义。所有业务页都用 tone-* 继承，不在页面重复硬编码。 */
+.tone-clothing {
+  --biz-color: var(--color-biz-clothing);
+  --biz-soft: var(--color-biz-clothing-soft);
+}
+
+.tone-makeup {
+  --biz-color: var(--color-biz-makeup);
+  --biz-soft: var(--color-biz-makeup-soft);
+}
+
+.tone-travel {
+  --biz-color: var(--color-biz-travel);
+  --biz-soft: var(--color-biz-travel-soft);
+}
+
+.tone-handcraft {
+  --biz-color: var(--color-biz-handcraft);
+  --biz-soft: var(--color-biz-handcraft-soft);
+}
