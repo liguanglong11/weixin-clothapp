@@ -8,17 +8,17 @@ module.exports = {
     "year": "2026"
   },
   "hero": {
-    "eyebrow": "COASTAL ISSUE · SUMMER 2026",
+    "eyebrow": "STUDIO ISSUE · SUMMER 2026",
     "title": "潮汐之间",
     "titleEn": "BETWEEN TIDES",
-    "subtitle": "挑一件喜欢的造型，按次租来穿。选好之后，联系商家确认档期。",
-    "image": "/assets/images/editorial/hero-tides.jpg",
-    "cta": "浏览本期可租衣橱"
+    "subtitle": "服装租赁、化妆、旅拍、手作。四种方式，一间屿光，把喜欢的过成今天。",
+    "image": "/assets/images/editorial/hero-tides.webp",
+    "cta": "打开四业务探索"
   },
   "note": {
-    "eyebrow": "EDITOR'S NOTE",
-    "title": "把海风，穿进日常。",
-    "body": "这一期，我们把镜头带到潮间带：退潮后的滩涂、风经过的草坡、傍晚亮起灯的街角。衣服不必被供在衣柜里，它应该去吹风、去走路，去成为你某个下午的记忆。",
+    "eyebrow": "EDITOR'S NOTE / 编辑手记",
+    "title": "喜欢的事，不只一件。",
+    "body": "这一期，我们把镜头从一件衣服转向一间工作室：从衣橱、妆造、旅拍到指尖的手作，四种日常在这里并排发生。它们不必分出主次，都是在有限的日子里，认真打点喜欢的事。",
     "signature": "屿光编辑部 · 2026 夏"
   },
   "feature": {
@@ -35,10 +35,10 @@ module.exports = {
   ],
   "curatedIntro": "不按流行排序，只看这一期想借给你的四件。",
   "mood": {
-    "image": "/assets/images/editorial/mood-stripes.jpg",
+    "image": "/assets/images/editorial/mood-stripes.webp",
     "eyebrow": "COLOR STUDY / 色彩手记",
-    "title": "把海盐条纹，穿进夏天。",
-    "body": "蓝与粉的细条纹，是海边最轻快的配色。",
-    "note": "造型灵感 · 非在租商品"
+    "title": "四种颜色，一间屿光。",
+    "body": "服装租赁是海岸绿，化妆是莓果红，旅拍是海天蓝，手作是琥珀橙。四种颜色在白纸与图片之间各占一小块，却指向同一间工作室。",
+    "note": "色彩识别 · 本地原型 · 非正式品牌规范"
   }
 };

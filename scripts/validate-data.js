@@ -145,6 +145,7 @@ function validateAll(options) {
   const countByCategory = {};
   const countByBusiness = {};
   const distinctImages = new Set();
+  const clothingReferenceSources = new Set();
 
   (Array.isArray(products) ? products : []).forEach((product, index) => {
     const label = `products[${index}] ${product && product.id ? product.id : '(缺少 id)'}`;
@@ -189,8 +190,8 @@ function validateAll(options) {
     } else {
       productImageBytes += assetBytes(product.cover);
     }
-    if (!Array.isArray(product.images) || product.images.length < 2) {
-      fail(`${label}.images 至少需要 2 张本地图片`);
+    if (!Array.isArray(product.images) || product.images.length < 3) {
+      fail(`${label}.images 至少需要 3 张本地图片（封面 + 多个不同内容）`);
     } else {
       if (product.images[0].src !== product.cover) fail(`${label}.images[0].src 应与 cover 一致`);
       const seenSources = new Set();
@@ -207,6 +208,18 @@ function validateAll(options) {
         if (!isNonEmptyString(image.caption)) fail(`${label}.images[${imageIndex}].caption 不能为空`);
         if (seenSources.has(image.src)) fail(`${label}.images[${imageIndex}].src 与本商品已有图片重复`);
         seenSources.add(image.src);
+        if (image.reference === true && !isNonEmptyString(image.referenceLabel)) fail(`${label}.images[${imageIndex}] 参考图必须有 referenceLabel`);
+        if (image.src.startsWith('/assets/images/references/clothing/')) {
+          if (image.reference !== true) fail(`${label}.images[${imageIndex}] 新增服装参考图必须 reference:true`);
+          if (!isNonEmptyString(image.sourceUrl) || !image.sourceUrl.startsWith('https://www.pexels.com/photo/')) fail(`${label}.images[${imageIndex}].sourceUrl 必须为 Pexels 原图页面 URL`);
+          if (!isNonEmptyString(image.sourceId) || !image.sourceUrl.includes(image.sourceId)) fail(`${label}.images[${imageIndex}].sourceUrl 应包含 sourceId`);
+          if (!isNonEmptyString(image.author)) fail(`${label}.images[${imageIndex}].author 不能为空`);
+          if (image.license !== 'Pexels License' || image.licenseUrl !== 'https://www.pexels.com/license/') fail(`${label}.images[${imageIndex}] 必须记录 Pexels License 及许可 URL`);
+          if (!isNonEmptyString(image.sourceNote)) fail(`${label}.images[${imageIndex}].sourceNote 不能为空`);
+          if (!isNonEmptyString(image.usage)) fail(`${label}.images[${imageIndex}].usage 不能为空`);
+          if (clothingReferenceSources.has(image.src)) fail(`${label}.images[${imageIndex}] 被多个服装项目重复使用`);
+          clothingReferenceSources.add(image.src);
+        }
       });
     }
     const guide = product.sizeGuide || {};
@@ -260,8 +273,8 @@ function validateAll(options) {
       });
     }
 
-    if (!Array.isArray(service.images) || service.images.length < 2) {
-      fail(`${label}.images 至少需要 2 张本地参考图`);
+    if (!Array.isArray(service.images) || service.images.length < 3) {
+      fail(`${label}.images 至少需要 3 张本地参考图`);
     } else {
       if (service.images[0].src === service.images[1].src) fail(`${label} 的图片不可重复`);
       service.images.forEach((image, imageIndex) => {

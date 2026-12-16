@@ -8,36 +8,36 @@ module.exports = [
     "nameEn": "TIDE STRAPLESS DRESS",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/tide-linen-dress-cover.jpg",
+    "cover": "/assets/images/products/tide-linen-dress-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/tide-linen-dress-cover.jpg",
+        "src": "/assets/images/products/tide-linen-dress-cover.webp",
         "caption": "LOOK 01 · 海边主造型"
       },
       {
-        "src": "/assets/images/products/tide-linen-dress-look-02.jpg",
+        "src": "/assets/images/products/tide-linen-dress-look-02.webp",
         "caption": "LOOK 02 · 腰线与垂坠"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
+        "src": "/assets/images/products/cloud-halter-dress-cover.webp",
         "caption": "LOOK 03 · 海岸系列 · 风里的白",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
+        "src": "/assets/images/products/cloud-halter-dress-look-02.webp",
         "caption": "LOOK 04 · 海岸系列 · 挂脖肩线",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
+        "src": "/assets/images/products/sea-linen-shirt-cover.webp",
         "caption": "LOOK 05 · 海岸系列 · 池畔留白",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
+        "src": "/assets/images/products/sea-linen-shirt-look-02.webp",
         "caption": "LOOK 06 · 海岸系列 · 落肩与领口",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
@@ -111,15 +111,41 @@ module.exports = [
     "nameEn": "CLOUDLINE HALTER DRESS",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/cloud-halter-dress-cover.jpg",
+    "cover": "/assets/images/products/cloud-halter-dress-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
+        "src": "/assets/images/products/cloud-halter-dress-cover.webp",
         "caption": "LOOK 01 · 海风主造型"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
+        "src": "/assets/images/products/cloud-halter-dress-look-02.webp",
         "caption": "LOOK 02 · 挂脖与肩线"
+      },
+      {
+        "src": "/assets/images/references/clothing/cloud-halter-dress-look-03.webp",
+        "caption": "LOOK 03 · 岩岸海风 · 白裙举臂",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "18938156",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-white-dress-and-brown-leather-boots-standing-on-beach-with-raised-arms-18938156/",
+        "author": "Manish Jangid",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "岩岸海岸 / 举臂动态参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/cloud-halter-dress-look-04.webp",
+        "caption": "LOOK 04 · 阳光与树影里的白裙",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "35086092",
+        "sourceUrl": "https://www.pexels.com/photo/young-woman-posing-in-sunlit-garden-35086092/",
+        "author": "César O'neill",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "树影日光 / 白裙侧身参考"
       }
     ],
     "intro": "雾白色的挂脖长裙，把肩颈线条留给海风。斜裁裙摆从腰侧轻轻展开，走动时有水波一样的垂坠。适合海边仪式、纪念日晚餐，也适合一个想认真打扮的傍晚。",
@@ -181,7 +207,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 2,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "sea-linen-shirt",
@@ -189,15 +216,41 @@ module.exports = [
     "nameEn": "SEA BREEZE LINEN SHIRT",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/sea-linen-shirt-cover.jpg",
+    "cover": "/assets/images/products/sea-linen-shirt-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
+        "src": "/assets/images/products/sea-linen-shirt-cover.webp",
         "caption": "LOOK 01 · 池畔白衬衫"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
+        "src": "/assets/images/products/sea-linen-shirt-look-02.webp",
         "caption": "LOOK 02 · 落肩与领口"
+      },
+      {
+        "src": "/assets/images/references/clothing/sea-linen-shirt-look-03.webp",
+        "caption": "LOOK 03 · 黑色棚景下的白色无袖套装",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "40107422",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-fashion-portrait-of-woman-in-white-outfit-40107422/",
+        "author": "Davide Comunian",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "白色造型 / 无袖轮廓参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/sea-linen-shirt-look-04.webp",
+        "caption": "LOOK 04 · 户外台阶上的白衬衫与牛仔裤",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "40675856",
+        "sourceUrl": "https://www.pexels.com/photo/young-woman-posing-outdoors-in-casual-outfit-40675856/",
+        "author": "Shotiko Photographer",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "白衬衫 / 日常坐姿参考"
       }
     ],
     "intro": "一件可以从海边穿回城市的盐白衬衫。宽松落肩和侧开衩让下摆自然垂落，当防晒外搭或直接当短裙穿都成立。纯亚麻会有自然褶皱，那是它放松的样子。",
@@ -258,7 +311,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 3,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "night-slip-dress",
@@ -266,15 +320,41 @@ module.exports = [
     "nameEn": "NIGHTFALL SLIP DRESS",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/night-slip-dress-cover.jpg",
+    "cover": "/assets/images/products/night-slip-dress-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/night-slip-dress-cover.jpg",
+        "src": "/assets/images/products/night-slip-dress-cover.webp",
         "caption": "LOOK 01 · 城市夜行"
       },
       {
-        "src": "/assets/images/products/night-slip-dress-look-02.jpg",
+        "src": "/assets/images/products/night-slip-dress-look-02.webp",
         "caption": "LOOK 02 · 吊带与裙长"
+      },
+      {
+        "src": "/assets/images/references/clothing/night-slip-dress-look-03.webp",
+        "caption": "LOOK 03 · 夜色街头的黑色短裙与披肩",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "29814002",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-woman-strolling-on-a-night-street-29814002/",
+        "author": "Felix Young",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "夜间城市 / 黑裙外搭参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/night-slip-dress-look-04.webp",
+        "caption": "LOOK 04 · 暗调蕾丝与夜色",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "36520889",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-woman-in-black-lace-evening-dress-at-night-36520889/",
+        "author": "Andrea Prochilo",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "暗调夜间 / 蕾丝纹理参考"
       }
     ],
     "intro": "一条干净利落的墨黑吊带裙，窄肩带和微弧领口把视线收在锁骨。醋酸缎有一点夜灯般的柔光，单穿是晚餐，叠一件薄衬衫就能去看展。",
@@ -336,7 +416,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 4,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "bridge-plaid-shirt",
@@ -344,15 +425,41 @@ module.exports = [
     "nameEn": "BRIDGE PLAID SHIRT",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
+    "cover": "/assets/images/products/bridge-plaid-shirt-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
+        "src": "/assets/images/products/bridge-plaid-shirt-cover.webp",
         "caption": "LOOK 01 · 桥边叠穿"
       },
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-look-02.jpg",
+        "src": "/assets/images/products/bridge-plaid-shirt-look-02.webp",
         "caption": "LOOK 02 · 格纹与袖口"
+      },
+      {
+        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-03.webp",
+        "caption": "LOOK 03 · 暖光下的格纹衬衫",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "32519319",
+        "sourceUrl": "https://www.pexels.com/photo/portrait-of-smiling-woman-outdoors-in-warm-light-32519319/",
+        "author": "Isaac Mesquita",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "格纹衬衫 / 暖光人像参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-04.webp",
+        "caption": "LOOK 04 · 树桩边的红黑格纹",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "3825905",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-red-and-black-plaid-long-sleeve-shirt-and-black-pants-sitting-on-tree-log-3825905/",
+        "author": "Vanessa Mendoza",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "格纹衬衫 / 户外坐姿参考"
       }
     ],
     "intro": "枫糖与炭黑交织的格纹，是一件不太规矩的衬衫。可以单穿，也可以系在腰间，让白 T 和半裙多一点层次。宽肩线与旧旧的格纹，是城市里刚刚好的随意。",
@@ -413,7 +520,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 5,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "dune-rib-knit",
@@ -421,15 +529,41 @@ module.exports = [
     "nameEn": "DUNE RIB KNIT",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/dune-rib-knit-cover.jpg",
+    "cover": "/assets/images/products/dune-rib-knit-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/dune-rib-knit-cover.jpg",
+        "src": "/assets/images/products/dune-rib-knit-cover.webp",
         "caption": "LOOK 01 · 沙色通勤"
       },
       {
-        "src": "/assets/images/products/dune-rib-knit-look-02.jpg",
+        "src": "/assets/images/products/dune-rib-knit-look-02.webp",
         "caption": "LOOK 02 · 罗纹与小高领"
+      },
+      {
+        "src": "/assets/images/references/clothing/dune-rib-knit-look-03.webp",
+        "caption": "LOOK 03 · 室内柔光里的白色针织",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "7737910",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-white-knitted-sweater-7737910/",
+        "author": "Мария",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "针织材质 / 柔和室内光参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/dune-rib-knit-look-04.webp",
+        "caption": "LOOK 04 · 秋日街头的米色针织",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "20155795",
+        "sourceUrl": "https://www.pexels.com/photo/brunette-woman-on-a-path-in-park-in-fall-20155795/",
+        "author": "Cromwell Ken",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "米色针织 / 秋日街头搭配参考"
       }
     ],
     "intro": "暖沙色的小高领罗纹针织衫，细密竖纹贴着身体，长袖刚好盖过手腕。贴身但不紧绷，搭配奶油色阔腿裤，就是干净松软的通勤造型。",
@@ -491,7 +625,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 6,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "sunset-windbreaker",
@@ -499,15 +634,41 @@ module.exports = [
     "nameEn": "SUNSET LIGHT WINDBREAKER",
     "categoryId": "outdoor",
     "categoryName": "户外轻行",
-    "cover": "/assets/images/products/sunset-windbreaker-cover.jpg",
+    "cover": "/assets/images/products/sunset-windbreaker-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/sunset-windbreaker-cover.jpg",
+        "src": "/assets/images/products/sunset-windbreaker-cover.webp",
         "caption": "LOOK 01 · 山脊上的日落"
       },
       {
-        "src": "/assets/images/products/sunset-windbreaker-look-02.jpg",
+        "src": "/assets/images/products/sunset-windbreaker-look-02.webp",
         "caption": "LOOK 02 · 同色系山野参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/sunset-windbreaker-look-03.webp",
+        "caption": "LOOK 03 · 岩山间的橙色外套",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "35813883",
+        "sourceUrl": "https://www.pexels.com/photo/adventurer-standing-on-rugged-rock-formation-35813883/",
+        "author": "M.Emin BİLİR",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "岩山户外 / 橙色外套远景参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/sunset-windbreaker-look-04.webp",
+        "caption": "LOOK 04 · 林间黄雨衣的亮色层次",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "30598071",
+        "sourceUrl": "https://www.pexels.com/photo/woman-in-yellow-raincoat-with-umbrella-in-forest-30598071/",
+        "author": "Vika Glitter",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "林间户外 / 亮色外套层次参考"
       }
     ],
     "intro": "把傍晚最亮的那一分钟穿在身上。轻量防泼水面料挡住山里的风，宽松连帽版型可以内搭一件薄针织，束口下摆利落不拖沓。",
@@ -571,7 +732,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 7,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "forest-denim-jacket",
@@ -579,15 +741,41 @@ module.exports = [
     "nameEn": "FOREST DENIM JACKET",
     "categoryId": "outdoor",
     "categoryName": "户外轻行",
-    "cover": "/assets/images/products/forest-denim-jacket-cover.jpg",
+    "cover": "/assets/images/products/forest-denim-jacket-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/forest-denim-jacket-cover.jpg",
+        "src": "/assets/images/products/forest-denim-jacket-cover.webp",
         "caption": "LOOK 01 · 林间蓝调"
       },
       {
-        "src": "/assets/images/products/forest-denim-jacket-look-02.jpg",
+        "src": "/assets/images/products/forest-denim-jacket-look-02.webp",
         "caption": "LOOK 02 · 水洗与口袋"
+      },
+      {
+        "src": "/assets/images/references/clothing/forest-denim-jacket-look-03.webp",
+        "caption": "LOOK 03 · 绿意里的牛仔夹克与眼镜",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "39053750",
+        "sourceUrl": "https://www.pexels.com/photo/portrait-of-a-woman-in-a-denim-jacket-outdoors-39053750/",
+        "author": "Helena Lopes",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "林间绿意 / 牛仔夹克近景参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/forest-denim-jacket-look-04.webp",
+        "caption": "LOOK 04 · 晴光下的牛仔夹克与帽子",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "36000053",
+        "sourceUrl": "https://www.pexels.com/photo/young-woman-in-denim-jacket-smiling-outdoors-36000053/",
+        "author": "Guillaume Dhalluin",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "晴朗户外 / 牛仔夹克日常参考"
       }
     ],
     "intro": "水洗湖蓝把牛仔的硬朗放软了一点。短款比例利落，落肩和宽袖方便叠穿卫衣；系上纽扣是干净利落的样子，敞开就是周末的松弛。",
@@ -649,7 +837,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 8,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "celadon-qipao",
@@ -657,15 +846,41 @@ module.exports = [
     "nameEn": "CELADON MODERN QIPAO",
     "categoryId": "oriental",
     "categoryName": "东方日常",
-    "cover": "/assets/images/products/celadon-qipao-cover.jpg",
+    "cover": "/assets/images/products/celadon-qipao-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/celadon-qipao-cover.jpg",
+        "src": "/assets/images/products/celadon-qipao-cover.webp",
         "caption": "LOOK 01 · 茶室一隅"
       },
       {
-        "src": "/assets/images/products/celadon-qipao-look-02.jpg",
+        "src": "/assets/images/products/celadon-qipao-look-02.webp",
         "caption": "LOOK 02 · 立领与暗纹"
+      },
+      {
+        "src": "/assets/images/references/clothing/celadon-qipao-look-03.webp",
+        "caption": "LOOK 03 · 草地上的青绿裙与橙色飘带",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "36517741",
+        "sourceUrl": "https://www.pexels.com/photo/young-woman-in-green-dress-holding-colorful-scarf-outdoors-36517741/",
+        "author": "Vika Glitter",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "青绿色裙 / 户外撞色参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/celadon-qipao-look-04.webp",
+        "caption": "LOOK 04 · 红墙前的立领旗袍",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "31497788",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-woman-in-traditional-red-cheongsam-31497788/",
+        "author": "Felix Young",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "旗袍廓形 / 立领与盘扣参考"
       }
     ],
     "intro": "青瓷色的暗纹提花，复古立领与无袖剪裁把旧时轮廓收得更轻。侧开衩方便行走，配一双简洁的鞋，就可以去喝茶、吃饭、看一场晚场电影。",
@@ -728,7 +943,8 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 9,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   },
   {
     "id": "mist-hanfu",
@@ -736,15 +952,41 @@ module.exports = [
     "nameEn": "MOONLIT HANFU SET",
     "categoryId": "oriental",
     "categoryName": "东方日常",
-    "cover": "/assets/images/products/mist-hanfu-cover.jpg",
+    "cover": "/assets/images/products/mist-hanfu-cover.webp",
     "images": [
       {
-        "src": "/assets/images/products/mist-hanfu-cover.jpg",
+        "src": "/assets/images/products/mist-hanfu-cover.webp",
         "caption": "LOOK 01 · 月下轻纱"
       },
       {
-        "src": "/assets/images/products/mist-hanfu-look-02.jpg",
+        "src": "/assets/images/products/mist-hanfu-look-02.webp",
         "caption": "LOOK 02 · 广袖与发饰"
+      },
+      {
+        "src": "/assets/images/references/clothing/mist-hanfu-look-03.webp",
+        "caption": "LOOK 03 · 彩灯下的汉服与层叠衣袂",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "35347628",
+        "sourceUrl": "https://www.pexels.com/photo/elegant-woman-in-traditional-hanfu-at-prayer-board-35347628/",
+        "author": "Sandi Yudha",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "汉服造型 / 衣袂层次参考"
+      },
+      {
+        "src": "/assets/images/references/clothing/mist-hanfu-look-04.webp",
+        "caption": "LOOK 04 · 庭园里的月白传统长衣",
+        "reference": true,
+        "referenceLabel": "造型参考 · 非本款实拍",
+        "sourceId": "31309234",
+        "sourceUrl": "https://www.pexels.com/photo/young-woman-in-traditional-white-ao-dai-outdoors-31309234/",
+        "author": "quang vinh",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "usage": "月白长衣 / 庭园轻纱感参考"
       }
     ],
     "intro": "月白色的轻纱在光里有一点雾感。交领与宽袖保留了传统轮廓，内搭吊带裙让日常穿着更自在。适合园林、节气和一组不赶时间的写真。",
@@ -806,6 +1048,7 @@ module.exports = [
     "businessId": "clothing",
     "sortOrder": 10,
     "enabled": true,
-    "isDemo": true
+    "isDemo": true,
+    "galleryNote": "LOOK 01—02 为本款演示写真；LOOK 03—04 为 Pexels 风格参考素材（非本款实拍、非工作室作品），仅说明相关主题的造型与场景。"
   }
 ];

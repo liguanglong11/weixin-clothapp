@@ -891,3 +891,7 @@
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
+
+.detail-head__credit {
+  margin-top: 6rpx;
+}

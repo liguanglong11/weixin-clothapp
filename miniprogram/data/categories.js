@@ -8,7 +8,7 @@ module.exports = [
     "name": "海岛度假",
     "englishName": "ISLAND DAYS",
     "description": "把风、盐粒和日落穿在身上。",
-    "coverImage": "/assets/images/products/tide-linen-dress-cover.jpg",
+    "coverImage": "/assets/images/products/tide-linen-dress-cover.webp",
     "coverReference": false,
     "sortOrder": 1,
     "enabled": true
@@ -19,7 +19,7 @@ module.exports = [
     "name": "城市漫游",
     "englishName": "CITY WALK",
     "description": "不赶路，在街角认真散步。",
-    "coverImage": "/assets/images/products/night-slip-dress-cover.jpg",
+    "coverImage": "/assets/images/products/night-slip-dress-cover.webp",
     "coverReference": false,
     "sortOrder": 2,
     "enabled": true
@@ -30,7 +30,7 @@ module.exports = [
     "name": "户外轻行",
     "englishName": "OPEN AIR",
     "description": "轻一点出发，去有风的山里。",
-    "coverImage": "/assets/images/products/sunset-windbreaker-cover.jpg",
+    "coverImage": "/assets/images/products/sunset-windbreaker-cover.webp",
     "coverReference": false,
     "sortOrder": 3,
     "enabled": true
@@ -41,7 +41,7 @@ module.exports = [
     "name": "东方日常",
     "englishName": "ORIENTAL DAILY",
     "description": "留白、提花与旧时光的新穿法。",
-    "coverImage": "/assets/images/products/mist-hanfu-cover.jpg",
+    "coverImage": "/assets/images/products/mist-hanfu-cover.webp",
     "coverReference": false,
     "sortOrder": 4,
     "enabled": true

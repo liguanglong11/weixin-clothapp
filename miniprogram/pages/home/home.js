@@ -16,12 +16,18 @@ function getStatusBarHeight() {
   }
 }
 
+const CHAPTER_VARIANTS = ['tall', 'short', 'square', 'tall'];
+
 Page({
   data: {
     brand: content.brand,
-    issue: content.editorial.issue,
-    businesses: [],
+    editorial: content.editorial,
     statusBarHeight: 24,
+    businesses: [],
+    chapterLeft: [],
+    chapterRight: [],
+    heroFailed: false,
+    moodFailed: false,
     motionOn: false
   },
 
@@ -30,10 +36,17 @@ Page({
       displayNo: padNumber(index + 1),
       categoryCount: content.listCategoriesByBusiness(business.id).length,
       itemCount: content.listServiceItemsByBusiness(business.id).length,
-      enterDelay: 80 + index * 70,
+      variant: CHAPTER_VARIANTS[index % CHAPTER_VARIANTS.length],
+      offsetTop: index === 1,
+      enterDelay: 60 + index * 60,
       imageFailed: false
     }));
-    this.setData({ statusBarHeight: getStatusBarHeight(), businesses });
+    this.setData({
+      statusBarHeight: getStatusBarHeight(),
+      businesses,
+      chapterLeft: [businesses[0], businesses[2]].filter(Boolean),
+      chapterRight: [businesses[1], businesses[3]].filter(Boolean)
+    });
   },
 
   onShow() {
@@ -56,10 +69,24 @@ Page({
     wx.switchTab({ url: '/pages/explore/explore' });
   },
 
-  onBusinessImageError(event) {
-    const index = Number(event.currentTarget.dataset.index);
-    if (!Number.isInteger(index) || index < 0) return;
-    if (!this.data.businesses[index]) return;
-    this.setData({ [`businesses[${index}].imageFailed`]: true });
+  onHeroError() {
+    this.setData({ heroFailed: true });
+  },
+
+  onMoodError() {
+    this.setData({ moodFailed: true });
+  },
+
+  onChapterImageError(event) {
+    const id = event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.id : '';
+    if (!id) return;
+    const patch = {};
+    this.data.chapterLeft.forEach((item, index) => {
+      if (item.id === id) patch[`chapterLeft[${index}].imageFailed`] = true;
+    });
+    this.data.chapterRight.forEach((item, index) => {
+      if (item.id === id) patch[`chapterRight[${index}].imageFailed`] = true;
+    });
+    if (Object.keys(patch).length) this.setData(patch);
   }
 });

@@ -26,6 +26,7 @@
       <text class="detail-head__no">{{product.frameWord}} 01 / {{product.galleryCountLabel}}</text>
       <text>{{product.gallery[0].caption}}</text>
     </view>
+    <text wx:if="{{product.gallery[0].author}}" class="detail-shot__credit detail-head__credit">参考素材 · {{product.gallery[0].author}} / {{product.gallery[0].license}}</text>
 
     <view class="detail__meta-row motion-rise motion-d2">
       <text class="eyebrow">{{product.categoryName}} / {{product.nameEn}}</text>

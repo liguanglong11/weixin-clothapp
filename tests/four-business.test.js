@@ -123,8 +123,8 @@ test('P0.4 原有十件服装、ID、分类与图片完整迁移到统一 servic
     assert.deepEqual(unified.typeSpecificData.sizeGuide, sourced.sizeGuide);
     assert.deepEqual(unified.typeSpecificData.rentalNotice, sourced.rentalNotice);
   });
-  assert.equal(products.reduce((n, product) => n + product.images.length, 0), 24);
-  assert.equal(new Set(products.flatMap((product) => product.images.map((image) => image.src))).size, 20);
+  assert.equal(products.reduce((n, product) => n + product.images.length, 0), 42);
+  assert.equal(new Set(products.flatMap((product) => product.images.map((image) => image.src))).size, 38);
   assert.equal(content.getActiveServiceItemById('tide-linen-dress').name, '潮汐抹胸亚麻裙');
 });
 

@@ -12,25 +12,47 @@
     </view>
     <view class="home-masthead__note motion-fade motion-d2">
       <text>ISLAND LIVING ATELIER / 生活美学工作室</text>
-      <text>{{issue.label}} · {{issue.year}}</text>
+      <text>{{editorial.issue.label}} · {{editorial.issue.year}}</text>
     </view>
   </view>
 
-  <view class="studio-cover page-body">
-    <view class="studio-cover__topline motion-fade motion-d1">
-      <text class="eyebrow">ISOLA STUDIO / 同一个品牌</text>
-      <text class="studio-cover__issue">{{issue.label}} · {{issue.season}}</text>
+  <view class="hero">
+    <image
+      wx:if="{{!heroFailed}}"
+      class="hero__image motion-photo motion-d2"
+      src="{{editorial.hero.image}}"
+      mode="aspectFill"
+      binderror="onHeroError"
+      aria-label="ISOLA STUDIO 本期品牌封面"
+    />
+    <view wx:else class="hero__fallback image-fallback">
+      <text class="image-fallback__mark">ISOLA</text>
+      <text>封面影像暂缺</text>
     </view>
-    <view class="studio-cover__display" aria-hidden="{{true}}">
-      <view class="line-window studio-cover__window">
-        <text class="display-word studio-cover__word line-slide line-slide--left line-delay-1">ISOLA</text>
+    <view class="hero__caption">
+      <text class="hero__caption-name">ISOLA STUDIO</text>
+      <text class="hero__caption-issue">{{editorial.issue.label}} / {{editorial.issue.season}}</text>
+    </view>
+  </view>
+
+  <view class="hero-copy">
+    <view class="hero-copy__issue motion-soft motion-d1">
+      <text class="eyebrow">{{editorial.hero.eyebrow}}</text>
+      <text class="hero-copy__issue-no">THE STUDIO ISSUE</text>
+    </view>
+    <view class="hero-copy__display" aria-hidden="{{true}}">
+      <view class="line-window hero-copy__display-left">
+        <text class="display-word hero-copy__display-word line-slide line-slide--left line-delay-1">ISOLA</text>
       </view>
-      <view class="line-window studio-cover__window studio-cover__window--right">
-        <text class="display-word studio-cover__word line-slide line-slide--right line-delay-2">STUDIO</text>
+      <view class="line-window hero-copy__display-right">
+        <text class="display-word hero-copy__display-word line-slide line-slide--right line-delay-2">STUDIO</text>
       </view>
     </view>
-    <text class="studio-cover__tagline serif motion-rise motion-d2">四件事，同一间工作室。</text>
-    <text class="studio-cover__intro motion-soft motion-d3">{{brand.businessIntro}}</text>
+    <view class="hero-copy__heading motion-rise motion-d1">
+      <text class="hero-copy__title serif">{{editorial.hero.title}}</text>
+      <text class="hero-copy__title-en">{{editorial.hero.titleEn}}</text>
+    </view>
+    <text class="hero-copy__subtitle motion-soft motion-d3">{{editorial.hero.subtitle}}</text>
 
     <view class="studio-cover__index motion-rise motion-d3" aria-label="四大业务快速入口">
       <button
@@ -48,65 +70,161 @@
         <text class="studio-cover__index-en">{{item.englishName}}</text>
       </button>
     </view>
+
+    <button
+      class="hero-copy__cta motion-rise motion-d4"
+      bindtap="goExplore"
+      hover-class="hero-copy__cta--pressed"
+      aria-label="打开四业务探索"
+    >
+      <text>{{editorial.hero.cta}}</text>
+      <image class="hero-copy__cta-arrow arrow-icon" src="/assets/icons/arrow-right-light.png" mode="aspectFit" aria-hidden="{{true}}" />
+    </button>
+    <text class="hero-copy__hint motion-fade motion-d4">四项业务由同一间工作室经营 · 本地原型</text>
   </view>
 
-  <view class="studio-directory page-body">
-    <view class="studio-directory__head motion-fade motion-d2">
-      <text class="eyebrow">THE FOUR CHAPTERS / 四项业务</text>
-      <text class="studio-directory__count">04 DISCIPLINES</text>
+  <view class="home-section chapters page-body motion-rise motion-d3">
+    <view class="section-marker">
+      <text class="section-marker__no">01</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">THE FOUR CHAPTERS / 四项业务</text>
+    </view>
+    <view class="line-window home-display home-display--right" aria-hidden="{{true}}">
+      <text class="display-word home-display__word home-display__word--long line-slide line-slide--right line-delay-2">THE FOUR CHAPTERS</text>
+    </view>
+    <text class="section-title serif">一间工作室，四个章节。</text>
+    <text class="section-copy">四项业务，一份同等的认真。选一个章节，直接看它自己的故事与项目。</text>
+
+    <view class="chapters__grid">
+      <view class="chapters__column">
+        <button
+          wx:for="{{chapterLeft}}"
+          wx:key="id"
+          class="chapter chapter--{{item.variant}} {{item.offsetTop ? 'chapter--offset' : ''}} tone-{{item.id}} motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="goBusiness"
+          hover-class="chapter--pressed"
+          aria-label="打开{{item.name}}，{{item.itemCount}} 个项目"
+        >
+          <view class="chapter__media">
+            <image
+              wx:if="{{!item.imageFailed}}"
+              class="chapter__image"
+              src="{{item.coverImage}}"
+              mode="aspectFill"
+              data-id="{{item.id}}"
+              binderror="onChapterImageError"
+            />
+            <view wx:else class="chapter__fallback image-fallback">
+              <text class="image-fallback__mark">ISOLA</text>
+              <text>影像暂缺</text>
+            </view>
+            <text class="chapter__no" aria-hidden="{{true}}">{{item.displayNo}}</text>
+            <text wx:if="{{item.coverReference}}" class="chapter__ref">参考视觉</text>
+          </view>
+          <view class="chapter__caption">
+            <view class="chapter__meta">
+              <text class="chapter__eyebrow">{{item.englishName}}</text>
+              <text class="chapter__meta-no">CH. {{item.displayNo}}</text>
+            </view>
+            <text class="chapter__title serif">{{item.name}}</text>
+            <text class="chapter__desc">{{item.description}}</text>
+            <view class="chapter__foot">
+              <text>{{item.itemCount}} 个项目</text>
+              <image class="chapter__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
+            </view>
+          </view>
+        </button>
+      </view>
+
+      <view class="chapters__column">
+        <button
+          wx:for="{{chapterRight}}"
+          wx:key="id"
+          class="chapter chapter--{{item.variant}} {{item.offsetTop ? 'chapter--offset' : ''}} tone-{{item.id}} motion-rise"
+          style="animation-delay: {{item.enterDelay}}ms;"
+          data-id="{{item.id}}"
+          bindtap="goBusiness"
+          hover-class="chapter--pressed"
+          aria-label="打开{{item.name}}，{{item.itemCount}} 个项目"
+        >
+          <view class="chapter__media">
+            <image
+              wx:if="{{!item.imageFailed}}"
+              class="chapter__image"
+              src="{{item.coverImage}}"
+              mode="aspectFill"
+              data-id="{{item.id}}"
+              binderror="onChapterImageError"
+            />
+            <view wx:else class="chapter__fallback image-fallback">
+              <text class="image-fallback__mark">ISOLA</text>
+              <text>影像暂缺</text>
+            </view>
+            <text class="chapter__no" aria-hidden="{{true}}">{{item.displayNo}}</text>
+            <text wx:if="{{item.coverReference}}" class="chapter__ref">参考视觉</text>
+          </view>
+          <view class="chapter__caption">
+            <view class="chapter__meta">
+              <text class="chapter__eyebrow">{{item.englishName}}</text>
+              <text class="chapter__meta-no">CH. {{item.displayNo}}</text>
+            </view>
+            <text class="chapter__title serif">{{item.name}}</text>
+            <text class="chapter__desc">{{item.description}}</text>
+            <view class="chapter__foot">
+              <text>{{item.itemCount}} 个项目</text>
+              <image class="chapter__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
+            </view>
+          </view>
+        </button>
+      </view>
     </view>
 
-    <view class="studio-grid">
-      <button
-        wx:for="{{businesses}}"
-        wx:key="id"
-        class="studio-card tone-{{item.id}} motion-rise"
-        style="animation-delay: {{item.enterDelay}}ms;"
-        data-id="{{item.id}}"
-        bindtap="goBusiness"
-        hover-class="studio-card--pressed"
-        hover-stay-time="80"
-        aria-label="进入{{item.name}}，{{item.itemCount}} 个项目"
-      >
-        <view class="studio-card__media">
-          <image
-            wx:if="{{!item.imageFailed}}"
-            class="studio-card__image"
-            src="{{item.coverImage}}"
-            mode="aspectFill"
-            data-index="{{index}}"
-            binderror="onBusinessImageError"
-          />
-          <view wx:else class="studio-card__fallback image-fallback">
-            <text class="image-fallback__mark">ISOLA</text>
-            <text>影像暂缺</text>
-          </view>
-          <text class="studio-card__no" aria-hidden="{{true}}">{{item.displayNo}}</text>
-          <text wx:if="{{item.coverReference}}" class="studio-card__ref">参考视觉</text>
-        </view>
-        <view class="studio-card__copy">
-          <text class="eyebrow">{{item.englishName}}</text>
-          <text class="studio-card__name serif">{{item.name}}</text>
-          <text class="studio-card__desc">{{item.description}}</text>
-          <view class="studio-card__foot">
-            <text>{{item.itemCount}} 个项目</text>
-            <image class="studio-card__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
-          </view>
-        </view>
-      </button>
-    </view>
-
-    <text class="studio-directory__note">四项业务由同一个工作室经营；业务名、分类、项目与价格仍为本地演示。</text>
+    <text class="chapters__note">四项业务由同一个工作室经营；业务名、分类、项目与价格仍为本地演示。</text>
   </view>
 
-  <view class="studio-manifesto page-body motion-rise motion-d4">
-    <view class="studio-manifesto__rule"></view>
-    <text class="eyebrow">THE STUDIO / 同一间工作室</text>
-    <text class="studio-manifesto__title serif">{{brand.tagline}}</text>
-    <text class="studio-manifesto__body">{{brand.intro}}</text>
-    <view class="studio-manifesto__meta">
-      <text>{{brand.name}} {{brand.nameEn}}</text>
-      <text>{{brand.descriptor}}</text>
+  <view class="home-section note page-body motion-rise motion-d4">
+    <view class="section-marker">
+      <text class="section-marker__no">02</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">{{editorial.note.eyebrow}}</text>
+    </view>
+    <view class="line-window home-display" aria-hidden="{{true}}">
+      <text class="display-word home-display__word home-display__word--long line-slide line-slide--left line-delay-2">THE EDIT</text>
+    </view>
+    <text class="note__title serif">{{editorial.note.title}}</text>
+    <text class="note__body">{{editorial.note.body}}</text>
+    <text class="note__signature">{{editorial.note.signature}}</text>
+  </view>
+
+  <view class="home-section mood motion-rise motion-d5">
+    <view class="section-marker page-body">
+      <text class="section-marker__no">03</text>
+      <view class="section-marker__line"></view>
+      <text class="section-marker__label">{{editorial.mood.eyebrow}}</text>
+    </view>
+    <view class="line-window home-display page-body" aria-hidden="{{true}}">
+      <text class="display-word home-display__word home-display__word--long line-slide line-slide--left line-delay-2">A COLOR STUDY</text>
+    </view>
+    <view class="mood__media">
+      <image
+        wx:if="{{!moodFailed}}"
+        class="mood__image"
+        src="{{editorial.mood.image}}"
+        mode="aspectFill"
+        binderror="onMoodError"
+        aria-label="工作室色彩手记"
+      />
+      <view wx:else class="mood__fallback image-fallback">
+        <text class="image-fallback__mark">COLOR STUDY</text>
+        <text>影像暂缺</text>
+      </view>
+    </view>
+    <view class="mood__copy">
+      <text class="mood__title serif">{{editorial.mood.title}}</text>
+      <text class="mood__body">{{editorial.mood.body}}</text>
+      <text class="mood__note">{{editorial.mood.note}}</text>
     </view>
   </view>
 
@@ -116,7 +234,7 @@
       <text class="home-footer__en">{{brand.nameEn}}</text>
     </view>
     <text class="home-footer__tagline">{{brand.tagline}}</text>
-    <text class="home-footer__small">LOCAL PROTOTYPE · P0.5 · 2026</text>
+    <text class="home-footer__small">LOCAL PROTOTYPE · P0.5.1 · 2026</text>
     <text class="home-footer__brandnote">原型工作品牌名，非已确认商用品牌信息</text>
   </view>
 </view>

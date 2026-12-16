@@ -1,4 +1,4 @@
-/* P0.5 首页：ISOLA STUDIO 品牌封面优先，四项业务 2×2 等权。 */
+/* P0.5.1 首页：P0.3 的杂志海报语言回到工作室品牌叙事；四业务由索引、章节和错落画册共同表达。 */
 
 .home {
   min-height: 100vh;
@@ -86,12 +86,66 @@
   flex: 0 0 auto;
 }
 
-.studio-cover {
-  padding-top: 30rpx;
-  padding-bottom: 34rpx;
+/* 大幅头图：回到 P0.3 的整幅照片与叠压文字块。 */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 600rpx;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-paper-deep);
 }
 
-.studio-cover__topline {
+.hero__image,
+.hero__fallback {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__caption {
+  position: absolute;
+  bottom: 94rpx;
+  left: 30rpx;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10rpx 16rpx 11rpx;
+  border: 2rpx solid var(--color-on-dark);
+  background: rgba(14, 30, 23, 0.55);
+  color: var(--color-on-dark);
+  line-height: 1.4;
+}
+
+.hero__caption-name {
+  font-family: var(--font-latin);
+  font-size: 22rpx;
+  letter-spacing: 0.2em;
+}
+
+.hero__caption-issue {
+  margin-top: 2rpx;
+  font-family: var(--font-latin);
+  font-size: 17rpx;
+  letter-spacing: 0.08em;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  margin: -70rpx 24rpx 0;
+  padding: 28rpx 26rpx 30rpx;
+  border-top: 8rpx solid var(--color-accent-vivid);
+  background: var(--color-paper-soft);
+  box-shadow: var(--shadow-print);
+}
+
+.hero-copy__issue {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -100,60 +154,73 @@
   border-bottom: 1px solid var(--color-line-strong);
 }
 
-.studio-cover__issue {
+.hero-copy__issue-no {
   flex: 0 0 auto;
   color: var(--color-muted);
   font-family: var(--font-latin);
-  font-size: 18rpx;
+  font-size: 17rpx;
   line-height: 1.5;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
 
-.studio-cover__display {
+.hero-copy__display {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12rpx;
-  width: 100%;
-  margin-top: 2rpx;
+  margin-top: 6rpx;
 }
 
-.studio-cover__window {
+.hero-copy__display-left,
+.hero-copy__display-right {
   flex: 0 0 auto;
   width: auto;
 }
 
-.studio-cover__window--right {
+.hero-copy__display-right {
   text-align: right;
 }
 
-.studio-cover__word {
-  display: block;
-  color: var(--color-studio);
+.hero-copy__display-word {
+  color: var(--color-accent-vivid);
   font-size: 94rpx;
-  line-height: 0.86;
-  letter-spacing: -0.055em;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
 }
 
-.studio-cover__tagline {
-  display: block;
+.hero-copy__heading {
   margin-top: 14rpx;
-  color: var(--color-studio);
-  font-family: var(--font-serif);
-  font-size: 52rpx;
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
 }
 
-.studio-cover__intro {
+.hero-copy__title {
   display: block;
-  margin-top: 12rpx;
-  color: var(--color-ink-2);
-  font-size: 25rpx;
-  line-height: 1.75;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 100rpx;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
 }
 
+.hero-copy__title-en {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 20rpx;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+}
+
+.hero-copy__subtitle {
+  display: block;
+  margin-top: 18rpx;
+  color: var(--color-ink-2);
+  font-size: 27rpx;
+  line-height: 1.85;
+}
+
+/* 保留 P0.5 顶部横向 1–4 四业务索引：结构、色彩语义与尺寸关系不推翻。 */
 .studio-cover__index {
   display: flex;
   align-items: stretch;
@@ -223,62 +290,150 @@
   text-overflow: ellipsis;
 }
 
-.studio-directory {
-  padding-top: 34rpx;
-}
-
-.studio-directory__head {
+.hero-copy__cta {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 16rpx;
-  padding-bottom: 10rpx;
-  border-bottom: 1px solid var(--color-line-strong);
+  width: 100%;
+  min-height: 98rpx;
+  margin-top: 30rpx;
+  padding: 0 32rpx;
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-button);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), opacity var(--motion-fast);
 }
 
-.studio-directory__count {
-  flex: 0 0 auto;
+.hero-copy__cta--pressed {
+  transform: translateY(3rpx) scale(0.99);
+  opacity: 0.88;
+  box-shadow: 0 4rpx 12rpx rgba(21, 75, 44, 0.15);
+}
+
+.hero-copy__cta-arrow {
+  margin-left: 18rpx;
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.hero-copy__hint {
+  display: block;
+  margin-top: 14rpx;
   color: var(--color-muted);
-  font-family: var(--font-latin);
-  font-size: 18rpx;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
+  font-size: 21rpx;
+  line-height: 1.6;
 }
 
-.studio-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-content: flex-start;
+.home-section {
+  padding-top: 76rpx;
+}
+
+.home-display {
+  margin-top: 16rpx;
+  margin-bottom: -2rpx;
+}
+
+.home-display--right {
+  text-align: right;
+}
+
+.home-display__word {
+  color: var(--color-accent-vivid);
+  font-size: 88rpx;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.home-display__word--long {
+  font-size: 58rpx;
+  letter-spacing: -0.045em;
+}
+
+/* 四业务章节：错落画册而不是四张等大方块。 */
+.section-title {
+  display: block;
   margin-top: 20rpx;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 50rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
 }
 
-.studio-card {
+.section-copy {
+  display: block;
+  margin-top: 14rpx;
+  color: var(--color-muted);
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.chapters__grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 24rpx;
+}
+
+.chapters__column {
   display: flex;
   flex-direction: column;
-  width: calc(50% - 9rpx);
-  margin-bottom: 28rpx;
-  padding: 0 0 12rpx;
+  width: calc(50% - 14rpx);
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 34rpx;
+  padding: 0;
+  border-top: 6rpx solid var(--biz-color, var(--color-studio));
   border-bottom: 2rpx solid var(--biz-color, var(--color-studio));
   color: var(--color-ink);
   text-align: left;
+  transition: transform var(--motion-fast), opacity var(--motion-fast);
 }
 
-.studio-card--pressed {
+.chapter:last-child {
+  margin-bottom: 0;
+}
+
+.chapter--offset {
+  margin-top: 64rpx;
+}
+
+.chapter--pressed {
+  transform: scale(0.992);
   opacity: 0.84;
 }
 
-.studio-card__media {
+.chapter__media {
   position: relative;
   width: 100%;
   height: 0;
-  padding-top: 68%;
   overflow: hidden;
   background: var(--color-paper-deep);
 }
 
-.studio-card__image,
-.studio-card__fallback {
+.chapter--tall .chapter__media {
+  padding-top: 125%;
+}
+
+.chapter--short .chapter__media {
+  padding-top: 100%;
+}
+
+.chapter--square .chapter__media {
+  padding-top: 110%;
+}
+
+.chapter__image,
+.chapter__fallback {
   position: absolute;
   top: 0;
   right: 0;
@@ -288,21 +443,21 @@
   height: 100%;
 }
 
-.studio-card__no {
+.chapter__no {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
-  padding: 2rpx 12rpx 7rpx;
+  padding: 3rpx 12rpx 8rpx;
   background: var(--color-paper);
   color: var(--biz-color, var(--color-studio));
   font-family: var(--font-display);
-  font-size: 48rpx;
+  font-size: 58rpx;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 
-.studio-card__ref {
+.chapter__ref {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -312,118 +467,183 @@
   color: var(--biz-color, var(--color-studio));
   font-size: 16rpx;
   line-height: 1.4;
-  letter-spacing: 0.02em;
 }
 
-.studio-card__copy {
+.chapter__caption {
   display: flex;
-  flex: 1;
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding-top: 10rpx;
+  padding: 12rpx 0 12rpx;
 }
 
-.studio-card__copy .eyebrow {
+.chapter__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8rpx;
+  width: 100%;
+}
+
+.chapter__eyebrow {
   color: var(--biz-color, var(--color-studio));
+  font-family: var(--font-latin);
   font-size: 17rpx;
   line-height: 1.4;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
 }
 
-.studio-card__name {
+.chapter__meta-no {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 15rpx;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.chapter__title {
   display: block;
-  margin-top: 2rpx;
+  margin-top: 3rpx;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 38rpx;
+  font-size: 40rpx;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 
-.studio-card__desc {
+.chapter__desc {
   display: -webkit-box;
   overflow: hidden;
-  min-height: 58rpx;
-  margin-top: 6rpx;
+  margin-top: 7rpx;
   color: var(--color-ink-2);
-  font-size: 20rpx;
-  line-height: 1.5;
+  font-size: 21rpx;
+  line-height: 1.55;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
 }
 
-.studio-card__foot {
+.chapter__foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  margin-top: auto;
-  padding-top: 10rpx;
+  margin-top: 10rpx;
+  padding-top: 8rpx;
   border-top: 1px solid var(--color-line);
   color: var(--color-ink-2);
   font-size: 18rpx;
   line-height: 1.4;
 }
 
-.studio-card__arrow {
+.chapter__arrow {
   width: 24rpx;
   height: 24rpx;
 }
 
-.studio-directory__note {
+.chapters__note {
   display: block;
-  margin-top: 2rpx;
+  margin-top: 14rpx;
   color: var(--color-muted);
   font-size: 20rpx;
   line-height: 1.6;
 }
 
-.studio-manifesto {
-  margin-top: 46rpx;
-  padding-top: 24rpx;
-  padding-bottom: 24rpx;
-  border-top: 2rpx solid var(--color-ink);
+/* 编辑手记：恢复 P0.3 的栏目编号、细线、大字与留白。 */
+.note {
+  padding-top: 88rpx;
 }
 
-.studio-manifesto__rule {
-  width: 64rpx;
-  height: 4rpx;
-  margin-bottom: 16rpx;
-  background: var(--color-studio);
-}
-
-.studio-manifesto__title {
+.note__title {
   display: block;
-  margin-top: 8rpx;
-  color: var(--color-studio);
+  margin-top: 22rpx;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 56rpx;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+}
+
+.note__body {
+  display: block;
+  margin-top: 26rpx;
+  color: var(--color-ink-2);
+  font-size: 28rpx;
+  line-height: 1.95;
+  text-align: justify;
+}
+
+.note__signature {
+  display: block;
+  margin-top: 22rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+}
+
+/* 色彩手记：沿用 P0.3 的偏置大图与叠压文字卡，不改原图。 */
+.mood {
+  padding-top: 88rpx;
+}
+
+.mood__media {
+  position: relative;
+  width: calc(100% - 68rpx);
+  height: 760rpx;
+  margin-right: 0;
+  margin-left: auto;
+  overflow: hidden;
+  background: var(--color-paper-deep);
+}
+
+.mood__image,
+.mood__fallback {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mood__copy {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 110rpx);
+  margin: -64rpx auto 0 var(--page-gutter);
+  padding: 24rpx 28rpx 26rpx;
+  border-left: 8rpx solid var(--color-accent-vivid);
+  background: var(--color-paper-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.mood__title {
+  display: block;
+  color: var(--color-ink);
   font-family: var(--font-serif);
   font-size: 44rpx;
   font-weight: 600;
   line-height: 1.4;
+  letter-spacing: 0.015em;
 }
 
-.studio-manifesto__body {
+.mood__body {
   display: block;
   margin-top: 14rpx;
   color: var(--color-ink-2);
-  font-size: 25rpx;
-  line-height: 1.85;
-  text-align: justify;
+  font-size: 26rpx;
+  line-height: 1.8;
 }
 
-.studio-manifesto__meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20rpx;
-  margin-top: 22rpx;
-  padding-top: 12rpx;
-  border-top: 1px solid var(--color-line);
+.mood__note {
+  display: block;
+  margin-top: 14rpx;
   color: var(--color-muted);
-  font-family: var(--font-latin);
-  font-size: 17rpx;
-  line-height: 1.5;
+  font-size: 21rpx;
+  line-height: 1.6;
   letter-spacing: 0.06em;
 }
 
@@ -431,7 +651,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 44rpx;
+  padding-top: 52rpx;
   padding-bottom: 28rpx;
   text-align: center;
 }
@@ -486,19 +706,35 @@
     padding-right: 180rpx;
   }
 
-  .studio-cover {
-    padding-top: 24rpx;
+  .hero {
+    height: 560rpx;
   }
 
-  .studio-cover__word {
-    font-size: 76rpx;
+  .hero__caption {
+    bottom: 86rpx;
+    left: 24rpx;
   }
 
-  .studio-cover__tagline {
-    font-size: 44rpx;
+  .hero-copy {
+    margin-right: 20rpx;
+    margin-left: 20rpx;
+    padding: 24rpx 22rpx 26rpx;
   }
 
-  .studio-cover__intro {
+  .hero-copy__display-word {
+    font-size: 78rpx;
+  }
+
+  .hero-copy__title {
+    font-size: 78rpx;
+  }
+
+  .hero-copy__title-en {
+    font-size: 18rpx;
+    letter-spacing: 0.2em;
+  }
+
+  .hero-copy__subtitle {
     font-size: 23rpx;
   }
 
@@ -514,19 +750,84 @@
     font-size: 32rpx;
   }
 
-  .studio-card__name {
+  .hero-copy__cta {
+    min-height: 88rpx;
+    padding-right: 24rpx;
+    padding-left: 24rpx;
+    font-size: 25rpx;
+  }
+
+  .home-display__word {
+    font-size: 66rpx;
+  }
+
+  .home-display__word--long {
+    font-size: 42rpx;
+  }
+
+  .section-title {
+    font-size: 42rpx;
+  }
+
+  .section-copy {
+    font-size: 22rpx;
+  }
+
+  .chapters__column {
+    width: calc(50% - 10rpx);
+  }
+
+  .chapter {
+    margin-bottom: 26rpx;
+  }
+
+  .chapter--offset {
+    margin-top: 38rpx;
+  }
+
+  .chapter__no {
+    font-size: 48rpx;
+  }
+
+  .chapter__title {
     font-size: 34rpx;
   }
 
-  .studio-card__desc {
-    font-size: 18rpx;
+  .chapter__desc {
+    font-size: 19rpx;
   }
 
-  .studio-manifesto__title {
-    font-size: 38rpx;
+  .chapter__meta-no {
+    display: none;
   }
 
-  .studio-manifesto__body {
+  .chapter__foot {
+    font-size: 17rpx;
+  }
+
+  .note__title {
+    font-size: 46rpx;
+  }
+
+  .note__body {
+    font-size: 25rpx;
+  }
+
+  .mood__media {
+    width: calc(100% - 46rpx);
+    height: 620rpx;
+  }
+
+  .mood__copy {
+    width: calc(100% - 84rpx);
+    padding: 22rpx 22rpx 24rpx;
+  }
+
+  .mood__title {
+    font-size: 37rpx;
+  }
+
+  .mood__body {
     font-size: 23rpx;
   }
 }

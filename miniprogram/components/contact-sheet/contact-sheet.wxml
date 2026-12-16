@@ -1,7 +1,8 @@
 <view wx:if="{{rendered}}" class="contact {{shown ? 'contact--shown' : ''}}">
   <view class="contact__mask" bindtap="handleMaskTap" catchtouchmove="noop"></view>
   <view class="contact__panel" catchtouchmove="noop" aria-role="dialog" aria-label="联系商家面板">
-    <view class="contact__heading">
+    <view class="contact__inner">
+      <view class="contact__heading">
       <view class="contact__heading-copy">
         <text class="eyebrow">CONTACT / 联系商家</text>
         <text class="contact__title serif">和屿光聊聊这个项目</text>
@@ -77,6 +78,7 @@
       <text class="contact__demo-mark">DEMO</text>
       <text class="contact__demo-text">{{brand.contact.note}}</text>
     </view>
-    <view wx:if="{{copyError}}" class="contact__error">{{copyError}}</view>
+      <view wx:if="{{copyError}}" class="contact__error">{{copyError}}</view>
+    </view>
   </view>
 </view>

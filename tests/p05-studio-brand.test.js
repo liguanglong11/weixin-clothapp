@@ -112,7 +112,10 @@ test('P0.5 探索 Tab 逻辑：服装保留5项二级分类(含全部)，其他�
     assert.equal(data.itemCount, 10);
     assert.equal(data.leftColumn.length, 5);
     assert.equal(data.rightColumn.length, 5);
-    assert.ok(data.leftColumn.concat(data.rightColumn).every((item) => item.businessId === 'clothing' && item.variant === 'compact' && item.offsetTop === false));
+    let flat = data.leftColumn.concat(data.rightColumn);
+    assert.ok(flat.every((item) => item.businessId === 'clothing' && item.coverReference === (item.images[0].reference === true)));
+    assert.equal(new Set(flat.map((item) => item.variant)).size, 4, '服装列表应有四种错落图片比例');
+    assert.ok(flat.some((item) => item.offsetTop === true) && flat.some((item) => item.offsetTop === false), '应有局部错位');
 
     page.onCategoryTap({ currentTarget: { dataset: { id: 'island' } } });
     data = page.data;
@@ -127,7 +130,9 @@ test('P0.5 探索 Tab 逻辑：服装保留5项二级分类(含全部)，其他�
       assert.equal(data.categoryTabs.length, 0, id + ' 应直达项目，不出现分类 Tab');
       assert.equal(data.activeCategoryId, '');
       assert.equal(data.itemCount, expected);
-      assert.ok(data.leftColumn.concat(data.rightColumn).every((item) => item.businessId === id && item.variant === 'compact'));
+      const items = data.leftColumn.concat(data.rightColumn);
+      assert.ok(items.every((item) => item.businessId === id && item.coverReference === (item.images[0].reference === true)));
+      assert.ok(new Set(items.map((item) => item.variant)).size >= 3, id + ' 图片高度应有节奏变化');
     }
 
     page.onBusinessTap({ currentTarget: { dataset: { id: 'clothing' } } });
@@ -229,10 +234,10 @@ test('P0.5 新业务图片全部是独立 Pexels 许可参考图，30 个 src �
       allSources.push(image.src);
     });
   });
-  assert.equal(allSources.length, 30);
-  assert.equal(new Set(allSources).size, 30);
+  assert.equal(allSources.length, 37);
+  assert.equal(new Set(allSources).size, 37);
   assert.equal(allSources.some((src) => productSources.has(src)), false);
-  assert.deepEqual(services.map((service) => service.images.length), [5, 3, 3, 4, 3, 3, 3, 3, 3]);
+  assert.deepEqual(services.map((service) => service.images.length), [5, 4, 4, 4, 4, 4, 4, 4, 4]);
 });
 
 test('P0.5 三类素材角色覆盖：妆容整体/眼唇/肤质/造型，旅拍场景/姿态/过程/远近，手作成品/材料/过程/纹理', () => {
@@ -249,7 +254,7 @@ test('P0.5 三类素材角色覆盖：妆容整体/眼唇/肤质/造型，旅拍
 test('P0.5 详情画廊按各项目实际张数动态展开，服装六图原样保留', () => {
   assert.equal(content.getServiceItemById('makeup-daylight').images.length, 5);
   assert.equal(content.getServiceItemById('travel-tide').images.length, 4);
-  assert.equal(content.getServiceItemById('craft-knot-bag').images.length, 3);
+  assert.equal(content.getServiceItemById('craft-knot-bag').images.length, 4);
   assert.equal(new Set(getGalleryLayout(5).map((item) => item.layout)).size, 5);
   assert.equal(getGalleryLayout(4)[3].layout, 'offset');
   const tide = content.getServiceItemById('tide-linen-dress');
@@ -270,24 +275,31 @@ test('P0.5 详情页用业务色、来源标签与作者/许可可见，仍区�
   assert.ok(css.includes('.detail-hero__reference') && css.includes('.detail-shot__credit'));
 });
 
-test('P0.5 项目卡统一 compact 双列：图片比例一致、说明价格保留、不再使用多比例 variant', () => {
+test('P0.5.1 项目卡双列错落排版：多比例/局部错位保留可读性与点击卡', () => {
   const explore = read('pages/explore/explore.js');
   const tileWxml = read('components/product-tile/product-tile.wxml');
   const tileCss = read('components/product-tile/product-tile.wxss');
-  assert.ok(explore.includes("variant: 'compact'"));
-  assert.ok(!explore.includes('GRID_VARIANTS'));
-  assert.ok(!explore.includes("variant: 'tall'") && !explore.includes("variant: 'wide'"));
+  assert.ok(explore.includes("CARD_VARIANTS = ['compact', 'short', 'square', 'tall']"));
+  assert.ok(explore.includes('index % CARD_VARIANTS.length'));
+  assert.ok(explore.includes('offsetTop: index % 4 === 1'));
   assert.ok(tileWxml.includes('tone-{{product.businessId}}'));
   assert.ok(tileWxml.includes('tile__desc'));
   assert.ok(tileCss.includes('.tile__media--compact') && tileCss.includes('padding-top: 82%'));
+  assert.ok(tileCss.includes('.tile__media--short') && tileCss.includes('padding-top: 100%'));
+  assert.ok(tileCss.includes('.tile__media--square') && tileCss.includes('padding-top: 110%'));
+  assert.ok(tileCss.includes('.tile__media--tall') && tileCss.includes('padding-top: 125%'));
   assert.ok(tileCss.includes('--biz-color'));
+  assert.ok(tileWxml.includes('product.coverReference'));
+  assert.ok(!tileWxml.includes("product.businessId !== 'clothing'"));
 });
 
 test('P0.5 首页和探索所有业务入口语义完整，不使用过时单业务文案', () => {
   const home = read('pages/home/home.wxml');
   const explore = read('pages/explore/explore.wxml');
-  assert.ok(home.includes('同一个品牌'));
+  assert.ok(home.includes('ISOLA STUDIO'));
   assert.ok(home.includes('四项业务'));
+  assert.ok(home.includes('hero__image'));
+  assert.ok(home.includes('class="chapter chapter--{{item.variant}}'));
   assert.ok(explore.includes('四项业务由同一个商家经营'));
   assert.ok(explore.includes('四个章节，一间工作室。'));
   assert.ok(!home.includes('浏览本期可租衣橱'));

@@ -48,6 +48,7 @@ function clothingService(product, index, category) {
     businessId: product.businessId || 'clothing',
     categoryName: category ? category.name : product.categoryName,
     cover: product.cover || product.images[0].src,
+    coverReference: Boolean(product.images[0] && product.images[0].reference === true),
     description: product.description || product.intro,
     price: product.price || product.rentalPrice,
     sortOrder: product.sortOrder || index + 1,
@@ -61,7 +62,8 @@ function newService(service, category, business) {
   return Object.assign({}, service, {
     categoryName: category ? category.name : '',
     businessName: business ? business.name : '',
-    cover: service.images[0].src
+    cover: service.images[0].src,
+    coverReference: Boolean(service.images[0] && service.images[0].reference === true)
   });
 }
 

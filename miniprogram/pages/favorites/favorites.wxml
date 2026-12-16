@@ -51,7 +51,7 @@
             <view class="saved__meta">
               <text class="saved__no">{{item.displayNo}}</text>
               <text class="saved__category">{{item.businessName}} · {{item.categoryName}}</text>
-              <text wx:if="{{item.businessId !== 'clothing'}}" class="saved__reference">参考素材</text>
+              <text wx:if="{{item.coverReference}}" class="saved__reference">参考素材</text>
             </view>
             <text class="saved__name serif">{{item.name}}</text>
             <view class="saved__price-line">

@@ -55,15 +55,25 @@ test('P0.3 六图样例使用六张不同本地照片，并明确标注四张同
   });
 });
 
-test('P0.3 十件商品均无重复图片来源，整体仍只有二十张独立商品图', () => {
+test('P0.5.1 十件服装图片补齐且不重复，原有主图与六图样例保留', () => {
   products.forEach((product) => {
     assert.equal(
       new Set(product.images.map((image) => image.src)).size,
       product.images.length,
       `${product.id} 同一商品内存在重复图片`
     );
+    assert.ok(product.images.length >= 3, `${product.id} 至少需要 3 张`);
+    assert.equal(product.images[0].src, product.cover);
   });
-  assert.equal(products.reduce((total, product) => total + product.images.length, 0), 24);
-  assert.equal(new Set(products.flatMap((product) => product.images.map((image) => image.src))).size, 20);
-  assert.ok(products.filter((product) => product.id !== 'tide-linen-dress').every((product) => product.images.length === 2));
+  const tide = products.find((product) => product.id === 'tide-linen-dress');
+  assert.equal(tide.images.length, 6);
+  assert.equal(tide.images.filter((image) => image.reference).length, 4);
+  const remaining = products.filter((product) => product.id !== 'tide-linen-dress');
+  assert.ok(remaining.every((product) => product.images.length === 4));
+  remaining.forEach((product) => {
+    assert.ok(product.images.slice(0, 2).every((image) => !image.reference), product.id + ' 原主图仍是主图');
+    assert.ok(product.images.slice(2).every((image) => image.reference === true && image.referenceLabel && image.sourceUrl && image.author && image.license === 'Pexels License'), product.id + ' 新补参考图应有逐图来源');
+  });
+  assert.equal(products.reduce((total, product) => total + product.images.length, 0), 42);
+  assert.equal(new Set(products.flatMap((product) => product.images.map((image) => image.src))).size, 38);
 });

@@ -4,6 +4,9 @@ const content = require('../../data/index.js');
 const { syncTabBar, setTabBarHidden } = require('../../utils/tabbar.js');
 const { takeExploreTarget } = require('../../utils/explore-target.js');
 
+// P0.5.1：保持双列，但用四种适当的图片比例与局部错位形成画册节奏。
+const CARD_VARIANTS = ['compact', 'short', 'square', 'tall'];
+
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
 }
@@ -88,8 +91,9 @@ Page({
 
     const items = sourceItems.map((item, index) => Object.assign({}, item, {
       displayNo: padNumber(index + 1),
-      variant: 'compact',
-      offsetTop: false,
+      variant: CARD_VARIANTS[index % CARD_VARIANTS.length],
+      offsetTop: index % 4 === 1,
+      coverReference: Boolean(item.images && item.images[0] && item.images[0].reference === true),
       enterDelay: 35 + index * 35,
       rentalPrice: item.price,
       categoryName: item.categoryName || business.name,

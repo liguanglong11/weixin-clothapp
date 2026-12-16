@@ -2,7 +2,7 @@
   "name": "yuguang-island-wardrobe",
   "version": "0.1.0",
   "private": true,
-  "description": "屿光 ISOLA — 微信原生四业务工作室品牌体验原型（服装租赁 / 化妆 / 旅拍 / 手作，本地模拟数据）",
+  "description": "屿光 ISOLA — 微信原生四业务工作室品牌体验 P0.5.1（服装租赁 / 化妆 / 旅拍 / 手作，本地模拟数据）",
   "scripts": {
     "build:data": "node scripts/build-data.js",
     "validate": "node scripts/validate-data.js",
