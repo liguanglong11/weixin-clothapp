@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE. DO NOT EDIT BY HAND.
 // Source: data/products.json
-// Run `npm run build:data` after editing the JSON source.
+// Run `npm run build:data` after editing the source JSON.
 module.exports = [
   {
     "id": "tide-linen-dress",
@@ -95,7 +95,11 @@ module.exports = [
       "亚麻混纺请低温蒸汽熨烫，避免长时间浸泡与暴晒。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 1,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "cloud-halter-dress",
@@ -169,7 +173,11 @@ module.exports = [
       "醋酸混纺请悬挂收纳，低温熨烫，避免与粗糙饰物摩擦。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 2,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "sea-linen-shirt",
@@ -242,7 +250,11 @@ module.exports = [
       "亚麻洗后易有自然褶皱，低温熨烫即可，请勿漂白。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 3,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "night-slip-dress",
@@ -316,7 +328,11 @@ module.exports = [
       "醋酸缎请反面低温熨烫，避免接触粗糙表面与香水直喷。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 4,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "bridge-plaid-shirt",
@@ -389,7 +405,11 @@ module.exports = [
       "格纹面料请翻面冷水轻柔洗涤，避免高温烘干。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 5,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "dune-rib-knit",
@@ -463,7 +483,11 @@ module.exports = [
       "针织请反面轻柔洗涤，平铺晾干，避免衣架悬挂导致拉长。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 6,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "sunset-windbreaker",
@@ -539,7 +563,11 @@ module.exports = [
       "防泼水涂层不可机洗或烘干，局部污渍请用湿布轻拭。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 7,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "forest-denim-jacket",
@@ -613,7 +641,11 @@ module.exports = [
       "牛仔面料首次清洗请单独冷水手洗，轻微浮色属正常现象。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 8,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "celadon-qipao",
@@ -688,7 +720,11 @@ module.exports = [
       "提花面料易勾丝，请避开尖锐配饰，穿后交由商家专业养护。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 9,
+    "enabled": true,
+    "isDemo": true
   },
   {
     "id": "mist-hanfu",
@@ -762,6 +798,10 @@ module.exports = [
       "轻纱娇贵，外出时请避开树枝与尖锐饰物；归还前无需自行清洗。",
       "每件衣物经清洁养护后发出，签收时请及时检查并保留凭证。",
       "本原型不支持在线预订与支付，档期和库存以商家确认为准。"
-    ]
+    ],
+    "businessId": "clothing",
+    "sortOrder": 10,
+    "enabled": true,
+    "isDemo": true
   }
 ];

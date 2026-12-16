@@ -4,14 +4,14 @@
     <view class="contact__heading">
       <view class="contact__heading-copy">
         <text class="eyebrow">CONTACT / 联系商家</text>
-        <text class="contact__title serif">和屿光聊聊这件衣服</text>
+        <text class="contact__title serif">和屿光聊聊这个项目</text>
       </view>
       <button class="contact__close" bindtap="handleClose" aria-label="关闭联系商家面板">
         <image class="contact__close-icon" src="/assets/icons/close.png" mode="aspectFit" aria-hidden="{{true}}" />
       </button>
     </view>
 
-    <text class="contact__lead">复制手机号或微信号，和商家确认款式、档期与尺码。当前为本地演示，不支持在线支付。</text>
+    <text class="contact__lead">复制手机号或微信号，和商家确认项目、时间与具体内容。当前为本地演示，不支持在线支付。</text>
 
     <view class="contact__rows">
       <view class="contact__row">

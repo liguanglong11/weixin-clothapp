@@ -699,3 +699,148 @@
     margin-top: 0;
   }
 }
+
+/* P0.4：首页四业务索引。保留 P0.3 的杂志折页与直角语言，不改成商品货架。 */
+.home-house {
+  margin-top: 36rpx;
+  padding-top: 24rpx;
+  padding-bottom: 44rpx;
+  border-top: 2rpx solid var(--color-ink);
+}
+
+.home-house .section-marker__label {
+  flex: 0 0 auto;
+}
+
+.home-house__count {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 18rpx;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+
+.home-house__display {
+  margin-top: 8rpx;
+}
+
+.home-house__word {
+  display: block;
+  color: var(--color-accent-vivid);
+  font-size: 92rpx;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.home-house__title {
+  display: block;
+  margin-top: 4rpx;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-house__intro {
+  display: block;
+  margin-top: 8rpx;
+  color: var(--color-ink-2);
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.home-house__list {
+  margin-top: 16rpx;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.home-house__item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  width: 100%;
+  min-height: 100rpx;
+  padding: 14rpx 0;
+  border-bottom: 1px solid var(--color-line-strong);
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.home-house__item--pressed {
+  opacity: 0.62;
+}
+
+.home-house__no {
+  flex: 0 0 auto;
+  width: 38rpx;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.home-house__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.home-house__name {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-house__en {
+  color: var(--color-muted);
+  font-family: var(--font-latin);
+  font-size: 17rpx;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+}
+
+.home-house__meta {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-size: 19rpx;
+  line-height: 1.4;
+}
+
+.home-house__arrow {
+  flex: 0 0 auto;
+  width: 26rpx;
+  height: 26rpx;
+}
+
+@media (max-width: 350px) {
+  .home-house__word {
+    font-size: 74rpx;
+  }
+
+  .home-house__title {
+    font-size: 38rpx;
+  }
+
+  .home-house__intro {
+    font-size: 22rpx;
+  }
+
+  .home-house__item {
+    gap: 8rpx;
+  }
+
+  .home-house__name {
+    font-size: 31rpx;
+  }
+
+  .home-house__meta {
+    font-size: 17rpx;
+  }
+}

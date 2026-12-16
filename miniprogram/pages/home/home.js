@@ -20,6 +20,8 @@ Page({
     brand: content.brand,
     editorial: content.editorial,
     productCount: content.products.length,
+    businesses: [],
+    serviceItemCount: content.serviceItems.length,
     statusBarHeight: 24,
     feature: null,
     curatedLeft: [],
@@ -51,6 +53,11 @@ Page({
 
     this.setData({
       statusBarHeight: getStatusBarHeight(),
+      businesses: content.listBusinesses().map((business, index) => Object.assign({}, business, {
+        displayNo: padNumber(index + 1),
+        categoryCount: content.listCategoriesByBusiness(business.id).length,
+        itemCount: content.listServiceItemsByBusiness(business.id).length
+      })),
       feature,
       curatedLeft,
       curatedRight
@@ -68,6 +75,16 @@ Page({
 
   goExplore() {
     wx.switchTab({ url: '/pages/explore/explore' });
+  },
+
+  goClothing() {
+    wx.navigateTo({ url: '/pages/business/business?id=clothing' });
+  },
+
+  goBusiness(event) {
+    const id = event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.id : '';
+    if (!id) return;
+    wx.navigateTo({ url: `/pages/business/business?id=${encodeURIComponent(id)}` });
   },
 
   goDetail(event) {

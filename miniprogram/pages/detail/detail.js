@@ -3,9 +3,14 @@
 const content = require('../../data/index.js');
 const favorites = require('../../services/favorites.js');
 const { getGalleryLayout } = require('../../utils/editorial-gallery.js');
+const { getDetailCopy, buildDetailFields, buildNotices } = require('../../utils/service-detail.js');
 
 function padNumber(value) {
   return value < 10 ? `0${value}` : String(value);
+}
+
+function captionText(caption) {
+  return String(caption || '').replace(/^(?:LOOK|FRAME|STUDY)\s*\d+\s*·\s*/, '');
 }
 
 Page({
@@ -18,6 +23,8 @@ Page({
     contactVisible: false,
     sizeRows: [],
     notices: [],
+    detailFields: [],
+    detailCopy: getDetailCopy('clothing'),
     motionOn: false
   },
 
@@ -29,40 +36,44 @@ Page({
     } catch (error) {
       id = rawId;
     }
-    const product = content.getProductById(id);
+    const product = content.getActiveServiceItemById(id);
 
     if (!product) {
       this.setData({ notFound: true });
-      wx.setNavigationBarTitle({ title: '造型档案' });
+      wx.setNavigationBarTitle({ title: '项目档案' });
       return;
     }
 
+    const detailCopy = getDetailCopy(product.businessId);
     const roles = getGalleryLayout(product.images.length);
     const gallery = product.images.map((image, index) => Object.assign({}, image, {
       displayNo: padNumber(index + 1),
-      caption: image.caption.replace(/^LOOK\s*\d+\s*·\s*/, ''),
+      caption: captionText(image.caption),
       layout: roles[index].layout,
       roleLabel: roles[index].roleLabel,
-      revealed: index === 0
+      revealed: index === 0,
+      referenceLabel: image.reference
+        ? (image.referenceLabel || '参考视觉 · 非本服务实拍')
+        : ''
     }));
-    const productView = Object.assign({}, product, {
+    const productView = Object.assign({}, product, product.typeSpecificData || {}, {
       gallery,
       galleryCountLabel: padNumber(product.images.length),
-      publishedLabel: product.publishedAt.replace(/-/g, '.')
+      publishedLabel: (product.publishedAt || '').replace(/-/g, '.'),
+      heroStamp: detailCopy.heroStamp,
+      frameWord: product.businessId === 'clothing' ? 'LOOK' : 'FRAME'
     });
+    const sizeRows = productView.sizeGuide && Array.isArray(productView.sizeGuide.rows)
+      ? productView.sizeGuide.rows.map((cells, index) => ({ id: `size-row-${index}`, cells }))
+      : [];
 
     this.setData({
       product: productView,
       galleryFailed: product.images.map(() => false),
-      sizeRows: product.sizeGuide.rows.map((cells, index) => ({
-        id: `size-row-${index}`,
-        cells
-      })),
-      notices: product.rentalNotice.map((text, index) => ({
-        id: `notice-${index}`,
-        no: padNumber(index + 1),
-        text
-      }))
+      sizeRows,
+      notices: buildNotices(product),
+      detailFields: buildDetailFields(product),
+      detailCopy
     });
     wx.setNavigationBarTitle({ title: product.name });
   },
@@ -164,7 +175,11 @@ Page({
   toggleFavorite() {
     const product = this.data.product;
     if (!product) return;
-    const result = favorites.toggleFavorite(product.id);
+    const result = favorites.toggleFavorite({
+      id: product.id,
+      businessId: product.businessId,
+      categoryId: product.categoryId
+    });
     if (!result.ok) {
       wx.showToast({ title: '收藏未保存，请重试', icon: 'none' });
       return;

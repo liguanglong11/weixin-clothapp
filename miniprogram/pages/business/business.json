@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "业务专区",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

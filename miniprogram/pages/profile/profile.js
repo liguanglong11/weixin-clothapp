@@ -9,7 +9,8 @@ Page({
     brand: content.brand,
     editorial: content.editorial,
     favoriteCount: 0,
-    productCount: content.products.length,
+    businessCount: content.listBusinesses().length,
+    serviceItemCount: content.serviceItems.length,
     contactVisible: false,
     guideOpen: false,
     guideHeight: '0px',
@@ -20,7 +21,7 @@ Page({
   onShow() {
     syncTabBar(this, 3);
     this.setData({
-      favoriteCount: favorites.getFavoriteProducts(content.products).length,
+      favoriteCount: favorites.getFavoriteItems(content.serviceItems).length,
       motionOn: true
     });
   },

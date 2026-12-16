@@ -25,6 +25,8 @@ test('app.json 声明的页面和全局组件文件完整', () => {
   assert.deepEqual(appConfig.pages, [
     'pages/home/home',
     'pages/explore/explore',
+    'pages/business/business',
+    'pages/category/category',
     'pages/favorites/favorites',
     'pages/profile/profile',
     'pages/detail/detail'
@@ -180,24 +182,28 @@ test('首页首屏以大幅写真承载明确的服装租赁业务表达', () =>
   assert.ok(home.includes('editorial.hero.cta'));
 });
 
-test('探索页恢复双列紧凑画册，图片、名称、价格与动效层次保留', () => {
+test('P0.4 探索页为四大业务入口，不再直接展示服装商品列表', () => {
   const wxml = fs.readFileSync(path.join(MINI, 'pages/explore/explore.wxml'), 'utf8');
   const js = fs.readFileSync(path.join(MINI, 'pages/explore/explore.js'), 'utf8');
-  assert.ok(wxml.includes('class="looks__grid"'));
-  assert.ok(wxml.includes('class="looks__column"'));
-  assert.ok(wxml.includes('bindtap="onProductSelect"'));
+  assert.ok(wxml.includes('wx:for="{{businesses}}"'));
+  assert.ok(wxml.includes('class="business-entry business-entry--{{item.align}} motion-rise"'));
+  assert.ok(wxml.includes('bindtap="onBusinessTap"'));
   assert.ok(wxml.includes('data-id="{{item.id}}"'));
-  assert.ok(wxml.includes('motion-rise'));
-  assert.ok(wxml.includes('explore-display'));
-  assert.ok(wxml.includes('line-slide--left line-delay-1">THE'));
-  assert.ok(wxml.includes('line-slide--right line-delay-2">COLLECTION'));
-  assert.ok(wxml.includes('/assets/icons/chevron-down.png'));
-  assert.ok(!wxml.includes('look--{{item.layout}}'));
-  assert.ok(!wxml.includes('<swiper'));
-  assert.ok(js.includes("const GRID_VARIANTS = ['tall', 'square', 'short', 'wide', 'tall', 'short', 'square', 'tall', 'short', 'wide']"));
-  assert.ok(js.includes('const leftColumn = items.filter'));
-  assert.ok(js.includes('offsetTop: index === 1'));
-  assert.ok(js.includes('enterDelay: 40 + index * 40'));
+  assert.ok(wxml.includes('business-entry__title line-slide line-slide--{{item.align}}'));
+  assert.ok(wxml.includes('{{item.coverImage}}'));
+  assert.ok(wxml.includes('{{item.description}}'));
+  assert.ok(wxml.includes('{{item.categoryCount}}') && wxml.includes('{{item.itemCount}}'));
+  assert.ok(wxml.includes('参考视觉'));
+  assert.ok(wxml.includes('empty-state'));
+  assert.ok(!wxml.includes('<product-tile'));
+  assert.ok(!wxml.includes('looks__grid'));
+  assert.ok(!wxml.includes('onProductSelect'));
+  assert.ok(js.includes('content.listBusinesses()'));
+  assert.ok(js.includes('listCategoriesByBusiness'));
+  assert.ok(js.includes('listServiceItemsByCategory'));
+  assert.ok(js.includes('`/pages/business/business?id=${encodeURIComponent(id)}`'));
+  assert.ok(js.includes('onBusinessImageError'));
+  assert.ok(!/search|query|onSearch/i.test(js));
 });
 
 test('联系商家面板以更大的卡片内边距重排，并保留进出场过渡', () => {

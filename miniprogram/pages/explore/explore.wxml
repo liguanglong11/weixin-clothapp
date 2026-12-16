@@ -1,7 +1,7 @@
 <view class="explore page-with-tabbar {{motionOn ? 'motion-on' : ''}}">
   <view class="explore-head page-body">
     <view class="explore-head__top motion-soft motion-d1">
-      <text class="eyebrow">THE WARDROBE / 当季衣橱</text>
+      <text class="eyebrow">THE HOUSE / 屿光四事</text>
       <text class="explore-issue">{{issue.label}} · {{issue.season}}</text>
     </view>
     <view class="explore-display" aria-hidden="{{true}}">
@@ -13,133 +13,87 @@
       </view>
     </view>
     <view class="explore-head__row motion-soft motion-d2">
-      <text class="explore-title serif">本期衣橱</text>
-      <text class="explore-desc">{{totalCount}} 件可租造型 / 按次租赁</text>
+      <text class="explore-title serif">四件事，同一个屿光。</text>
+      <text class="explore-desc">{{brand.businessLine}} · 同一商家经营</text>
     </view>
   </view>
 
-  <view class="filter motion-soft motion-d2">
-    <scroll-view class="filter__scroll" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
-      <view class="filter__list">
+  <view wx:if="{{hasBusinesses}}" class="business-index page-body">
+    <view class="business-index__lead motion-soft motion-d2">
+      <text class="eyebrow">THE FOUR CHAPTERS / 选择一章</text>
+      <text class="business-index__lead-copy">从衣橱到指尖，四种生活方式都在这里。</text>
+    </view>
+
+    <view class="business-list">
+      <view
+        wx:for="{{businesses}}"
+        wx:key="id"
+        class="business-entry business-entry--{{item.align}} motion-rise"
+        style="animation-delay: {{item.enterDelay}}ms;"
+      >
         <button
-          wx:for="{{categories}}"
-          wx:key="id"
-          class="category-tab {{activeCategory == item.id ? 'category-tab--active' : ''}}"
+          class="business-entry__hit"
           data-id="{{item.id}}"
-          bindtap="onCategoryTap"
-          hover-class="category-tab--pressed"
-          aria-label="筛选分类 {{item.name}}，{{item.count}} 件"
+          bindtap="onBusinessTap"
+          hover-class="business-entry--pressed"
+          hover-stay-time="80"
+          aria-label="进入{{item.name}}专区，{{item.categoryCount}} 个分类，{{item.itemCount}} 个项目"
         >
-          <text class="category-tab__name">{{item.name}}</text>
-          <text class="category-tab__count">{{item.count}}</text>
+          <view class="business-entry__media">
+            <image
+              wx:if="{{!item.imageFailed}}"
+              class="business-entry__image"
+              src="{{item.coverImage}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              binderror="onBusinessImageError"
+            />
+            <view wx:else class="business-entry__fallback image-fallback">
+              <text class="image-fallback__mark">ISOLA</text>
+              <text>影像暂缺</text>
+            </view>
+            <text class="business-entry__serial" aria-hidden="{{true}}">{{item.displayNo}}</text>
+            <text wx:if="{{item.coverReference}}" class="business-entry__ref">EDITORIAL REFERENCE / 参考视觉</text>
+          </view>
+
+          <view class="business-entry__copy">
+            <view class="business-entry__topline">
+              <text class="eyebrow">{{item.name}} / {{item.categoryCount}} 个分类 · {{item.itemCount}} 个项目</text>
+              <image class="business-entry__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
+            </view>
+            <view class="line-window business-entry__window" aria-hidden="{{true}}">
+              <text class="display-word business-entry__title line-slide line-slide--{{item.align}} line-delay-1">{{item.englishName}}</text>
+            </view>
+            <text class="business-entry__name serif">{{item.name}}</text>
+            <text class="business-entry__desc">{{item.description}}</text>
+            <view class="business-entry__foot">
+              <text>进入{{item.name}}专区</text>
+              <text class="business-entry__foot-en">VIEW CHAPTER</text>
+            </view>
+          </view>
         </button>
       </view>
-    </scroll-view>
-  </view>
-
-  <view class="result-bar page-body motion-soft motion-d3">
-    <text class="result-bar__count">{{activeCategoryName}} · {{resultCount}} 件</text>
-    <button
-      class="sort-button {{sortVisible ? 'sort-button--active' : ''}}"
-      bindtap="onSortTap"
-      hover-class="sort-button--pressed"
-      aria-label="当前排序：{{sortLabel}}，点击更改"
-    >
-      <text class="sort-button__label">排序</text>
-      <text class="sort-button__value">{{sortLabel}}</text>
-      <image class="sort-button__mark arrow-icon" src="/assets/icons/chevron-down.png" mode="aspectFit" aria-hidden="{{true}}" />
-    </button>
-  </view>
-
-  <view wx:if="{{hasResults}}" class="looks page-body">
-    <view class="looks__grid">
-      <view class="looks__column">
-        <view
-          wx:for="{{leftColumn}}"
-          wx:key="id"
-          class="looks__item motion-rise"
-          style="animation-delay: {{item.enterDelay}}ms;"
-          data-id="{{item.id}}"
-          bindtap="onProductSelect"
-        >
-          <product-tile
-            product="{{item}}"
-            variant="{{item.variant}}"
-            index-label="{{item.displayNo}}"
-            offset-top="{{item.offsetTop}}"
-          />
-        </view>
-      </view>
-      <view class="looks__column">
-        <view
-          wx:for="{{rightColumn}}"
-          wx:key="id"
-          class="looks__item motion-rise"
-          style="animation-delay: {{item.enterDelay}}ms;"
-          data-id="{{item.id}}"
-          bindtap="onProductSelect"
-        >
-          <product-tile
-            product="{{item}}"
-            variant="{{item.variant}}"
-            index-label="{{item.displayNo}}"
-            offset-top="{{item.offsetTop}}"
-          />
-        </view>
-      </view>
     </view>
 
-    <view class="looks__end motion-fade motion-d6">
-      <view class="looks__end-line"></view>
-      <text>THE END OF THIS EDIT</text>
-      <view class="looks__end-line"></view>
+    <view class="business-index__note">
+      <text class="eyebrow">LOCAL MOCK STRUCTURE / 本地模拟结构</text>
+      <text class="business-index__note-copy">四业务的分类、项目和价格均为演示；名称、图片与经营信息需商家确认。</text>
+    </view>
+
+    <view class="explore-end motion-fade motion-d6">
+      <view class="explore-end__line"></view>
+      <text>ONE HOUSE · FOUR CHAPTERS</text>
+      <view class="explore-end__line"></view>
     </view>
   </view>
 
   <view wx:else class="empty-wrap motion-fade motion-d2">
     <empty-state
-      eyebrow="AN EMPTY PAGE"
-      title="这一辑暂时是空的"
-      description="换一个分类看看，衣橱里还有别的造型在等你。"
-      action-label="查看全部衣橱"
+      eyebrow="THE HOUSE IS QUIET"
+      title="四个章节暂时还没打开"
+      description="业务入口正在整理中，先回首页看看本期封面。"
+      action-label="回到首页"
       bind:action="onEmptyAction"
     />
-  </view>
-
-  <view wx:if="{{sortVisible}}" class="sort-layer">
-    <view class="sort-layer__mask" bindtap="closeSort" catchtouchmove="noop"></view>
-    <view class="sort-layer__panel" catchtouchmove="noop" aria-role="dialog" aria-label="排序方式">
-      <view class="sort-layer__top">
-        <text class="eyebrow">SORT BY / 排序</text>
-        <button class="sort-layer__close" bindtap="closeSort" aria-label="关闭排序面板">
-          <image class="sort-layer__close-icon" src="/assets/icons/close.png" mode="aspectFit" aria-hidden="{{true}}" />
-        </button>
-      </view>
-      <text class="sort-layer__title serif">换一种看法</text>
-      <view class="sort-layer__options">
-        <button
-          wx:for="{{sortOptions}}"
-          wx:key="value"
-          class="sort-option {{sort == item.value ? 'sort-option--active' : ''}}"
-          data-sort="{{item.value}}"
-          bindtap="selectSort"
-          hover-class="sort-option--pressed"
-          aria-label="按{{item.label}}排序，{{item.description}}"
-        >
-          <text class="sort-option__no">0{{index + 1}}</text>
-          <view class="sort-option__copy">
-            <text class="sort-option__label">{{item.label}}</text>
-            <text class="sort-option__desc">{{item.description}}</text>
-          </view>
-          <image
-            wx:if="{{sort == item.value}}"
-            class="sort-option__check"
-            src="/assets/icons/check.png"
-            mode="aspectFit"
-            aria-hidden="{{true}}"
-          />
-        </button>
-      </view>
-    </view>
   </view>
 </view>

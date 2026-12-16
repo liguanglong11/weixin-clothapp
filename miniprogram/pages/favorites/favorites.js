@@ -28,9 +28,15 @@ Page({
   },
 
   loadFavorites() {
-    const items = favorites.getFavoriteProducts(content.products).map((product, index) => {
-      return Object.assign({}, product, {
+    const items = favorites.getFavoriteItems(content.serviceItems).map((item, index) => {
+      const business = content.getBusinessById(item.businessId);
+      const category = content.getCategoryById(item.categoryId);
+      return Object.assign({}, item, {
         displayNo: padNumber(index + 1),
+        businessName: business ? business.name : '',
+        categoryName: category ? category.name : item.categoryName,
+        price: item.price,
+        cover: item.cover || (item.images && item.images[0] ? item.images[0].src : ''),
         imageFailed: false
       });
     });

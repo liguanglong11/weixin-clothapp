@@ -1,6 +1,6 @@
 // AUTO-GENERATED FILE. DO NOT EDIT BY HAND.
 // Source: data/editorial.json
-// Run `npm run build:data` after editing the JSON source.
+// Run `npm run build:data` after editing the source JSON.
 module.exports = {
   "issue": {
     "label": "VOL. 01",

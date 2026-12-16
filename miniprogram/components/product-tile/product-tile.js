@@ -20,6 +20,10 @@ Component({
     offsetTop: {
       type: Boolean,
       value: false
+    },
+    showDescription: {
+      type: Boolean,
+      value: false
     }
   },
   data: {

@@ -121,6 +121,17 @@
   transition: background-color var(--motion-fast), padding-left var(--motion-fast), padding-right var(--motion-fast);
 }
 
+.tile__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 8rpx;
+  color: var(--color-ink-2);
+  font-size: 22rpx;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
 .tile__category {
   color: var(--color-muted);
   font-family: var(--font-latin);

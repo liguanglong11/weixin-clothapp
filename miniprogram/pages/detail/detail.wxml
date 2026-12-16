@@ -17,30 +17,31 @@
       <text>FRAME</text>
       <text>01 / {{product.galleryCountLabel}}</text>
     </view>
-    <text class="detail-hero__stamp line-slide line-slide--left line-delay-1" aria-hidden="{{true}}">THE PIECE</text>
+    <text class="detail-hero__stamp line-slide line-slide--left line-delay-1" aria-hidden="{{true}}">{{product.heroStamp}}</text>
   </view>
 
   <view class="detail-head page-body">
     <view class="detail-head__caption motion-fade motion-d2">
-      <text class="detail-head__no">LOOK 01 / {{product.galleryCountLabel}}</text>
+      <text class="detail-head__no">{{product.frameWord}} 01 / {{product.galleryCountLabel}}</text>
       <text>{{product.gallery[0].caption}}</text>
     </view>
 
     <view class="detail__meta-row motion-rise motion-d2">
       <text class="eyebrow">{{product.categoryName}} / {{product.nameEn}}</text>
-      <text wx:if="{{product.isEditorPick}}" class="detail__pick">编辑精选</text>
+      <text wx:if="{{product.businessId === 'clothing' && product.isEditorPick}}" class="detail__pick">编辑精选</text>
+      <text wx:if="{{product.businessId !== 'clothing'}}" class="detail__pick detail__pick--demo">演示项目</text>
     </view>
     <text class="detail__name serif motion-rise motion-d3">{{product.name}}</text>
     <view class="price-row motion-rise motion-d4">
       <view class="price-row__main">
         <text class="price-row__symbol">¥</text>
-        <text class="price-row__price">{{product.rentalPrice}}</text>
+        <text class="price-row__price">{{product.price}}</text>
         <text class="price-row__unit"> / {{product.priceUnit}}</text>
       </view>
-      <text class="price-row__retail">参考吊牌价 ¥{{product.retailPrice}}</text>
+      <text wx:if="{{product.businessId === 'clothing'}}" class="price-row__retail">参考吊牌价 ¥{{product.retailPrice}}</text>
     </view>
     <text class="price-row__demo motion-fade motion-d4">演示价格 · 非正式报价</text>
-    <text class="detail__intro motion-soft motion-d4">{{product.intro}}</text>
+    <text class="detail__intro motion-soft motion-d4">{{product.description}}</text>
   </view>
 
   <view class="detail-gallery-lead page-body">
@@ -89,7 +90,7 @@
             <text wx:if="{{item.reference}}" class="detail-shot__ref">EDITORIAL REF</text>
           </view>
           <text class="detail-shot__text">{{item.caption}}</text>
-          <text wx:if="{{item.reference}}" class="detail-shot__reference">海岸系列搭配参考 · 非本款实拍</text>
+          <text wx:if="{{item.reference}}" class="detail-shot__reference">{{item.referenceLabel}}</text>
         </view>
       </view>
     </block>
@@ -107,33 +108,21 @@
     <view class="section-marker">
       <text class="section-marker__no">01</text>
       <view class="section-marker__line"></view>
-      <text class="section-marker__label">THE DETAILS / 衣服档案</text>
+      <text class="section-marker__label">{{detailCopy.fieldEyebrow}}</text>
     </view>
     <view class="section-title-row">
-      <text class="section-title__cn serif">衣服档案</text>
+      <text class="section-title__cn serif">{{detailCopy.fieldTitle}}</text>
       <text class="section-title__demo">演示资料</text>
     </view>
-    <view class="facts">
-      <view class="fact">
-        <text class="fact__label">颜色</text>
-        <text class="fact__value">{{product.color}}</text>
-      </view>
-      <view class="fact">
-        <text class="fact__label">版型</text>
-        <text class="fact__value">{{product.fit}}</text>
-      </view>
-      <view class="fact">
-        <text class="fact__label">材质</text>
-        <text class="fact__value">{{product.material}}</text>
-      </view>
-      <view class="fact">
-        <text class="fact__label">场景</text>
-        <text class="fact__value">{{product.scene}}</text>
+    <view class="facts {{product.businessId === 'clothing' ? '' : 'facts--service'}}">
+      <view class="fact" wx:for="{{detailFields}}" wx:key="id">
+        <text class="fact__label">{{item.label}}</text>
+        <text class="fact__value">{{item.value}}</text>
       </view>
     </view>
   </view>
 
-  <view class="detail__section page-body motion-rise motion-d5">
+  <view wx:if="{{product.businessId === 'clothing'}}" class="detail__section page-body motion-rise motion-d5">
     <view class="section-marker">
       <text class="section-marker__no">02</text>
       <view class="section-marker__line"></view>
@@ -171,12 +160,12 @@
 
   <view class="detail__section page-body motion-rise motion-d6">
     <view class="section-marker">
-      <text class="section-marker__no">03</text>
+      <text class="section-marker__no">{{product.businessId === 'clothing' ? '03' : '02'}}</text>
       <view class="section-marker__line"></view>
-      <text class="section-marker__label">RENTAL NOTES / 租赁须知</text>
+      <text class="section-marker__label">{{detailCopy.noticeEyebrow}}</text>
     </view>
     <view class="section-title-row">
-      <text class="section-title__cn serif">租赁须知</text>
+      <text class="section-title__cn serif">{{detailCopy.noticeTitle}}</text>
       <text class="section-title__demo">演示须知</text>
     </view>
     <view class="notices">
@@ -238,9 +227,9 @@
 
 <view wx:elif="{{notFound}}" class="detail-missing">
   <empty-state
-    eyebrow="LOOK NOT FOUND"
-    title="这件衣服不在衣橱里"
-    description="链接可能已经失效。去探索页看看，这一期还有别的什么可以借。"
+    eyebrow="PROJECT NOT FOUND"
+    title="这个项目没有找到"
+    description="链接可能已经失效。去探索页看看，服装租赁、化妆、旅拍与手作四个章节都在那里。"
     action-label="回到探索"
     bind:action="goExplore"
   />

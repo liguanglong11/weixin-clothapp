@@ -110,6 +110,10 @@
   letter-spacing: 0.04em;
 }
 
+.detail__pick--demo {
+  background: var(--color-accent-deep);
+}
+
 .detail__name {
   display: block;
   margin-top: 14rpx;
@@ -844,4 +848,23 @@
   .contact-button__sub {
     font-size: 19rpx;
   }
+}
+
+
+.facts--service {
+  display: block;
+  margin-top: 22rpx;
+}
+
+.facts--service .fact,
+.facts--service .fact:nth-child(2n) {
+  width: 100%;
+  min-height: 0;
+  padding: 18rpx 0;
+  border-left: 0;
+}
+
+.facts--service .fact__label {
+  width: 154rpx;
+  margin-right: 14rpx;
 }

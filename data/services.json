@@ -1,0 +1,365 @@
+[
+  {
+    "id": "makeup-daylight",
+    "businessId": "makeup",
+    "categoryId": "makeup-clean",
+    "name": "晨雾清透妆",
+    "nameEn": "MORNING VEIL",
+    "description": "一层薄透的底妆、自然眉眼和干净的唇色，像晨光刚落在脸上。为通勤、见友或日常拍摄准备。",
+    "price": 168,
+    "priceUnit": "次",
+    "sortOrder": 1,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": true,
+    "publishedAt": "2026-11-02",
+    "images": [
+      {
+        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
+        "caption": "LOOK 01 · 清透妆感参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      },
+      {
+        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
+        "caption": "LOOK 02 · 眉眼与肩线参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "typeSpecificData": {
+      "style": "清透日常 · 晨光感",
+      "serviceContent": "妆前保湿沟通、轻薄底妆、眉形整理、眼妆、唇妆与定妆。",
+      "serviceDuration": "约 60 分钟",
+      "occasion": "通勤 / 见友 / 日常拍摄",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "妆效、时长与是否提供上门服务，请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "makeup-salt-glow",
+    "businessId": "makeup",
+    "categoryId": "makeup-clean",
+    "name": "海盐微光妆",
+    "nameEn": "SALT GLOW",
+    "description": "带一点湿润光泽的海边度假妆，提亮颧骨与眉骨，配水光唇色和自然睫毛。",
+    "price": 198,
+    "priceUnit": "次",
+    "sortOrder": 2,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-05",
+    "images": [
+      {
+        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
+        "caption": "LOOK 01 · 池畔微光参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      },
+      {
+        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
+        "caption": "LOOK 02 · 自然眉睫参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "typeSpecificData": {
+      "style": "海风微光 · 松弛度假感",
+      "serviceContent": "润泽妆前、轻透底妆、颧骨与眉骨提亮、自然睫毛与水光唇妆。",
+      "serviceDuration": "约 75 分钟",
+      "occasion": "海边度假 / 周末拍照 / 夏季出门",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "妆效与所需时间会因个人状态不同，请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "makeup-sunset",
+    "businessId": "makeup",
+    "categoryId": "makeup-story",
+    "name": "落日霞光妆",
+    "nameEn": "AFTERGLOW",
+    "description": "把傍晚的暖色留在眼尾：暖调眼影、柔和眼线与有存在感的唇妆，适合天暗之后的活动。",
+    "price": 268,
+    "priceUnit": "次",
+    "sortOrder": 3,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-08",
+    "images": [
+      {
+        "src": "/assets/images/products/night-slip-dress-cover.jpg",
+        "caption": "LOOK 01 · 晚间氛围参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      },
+      {
+        "src": "/assets/images/products/night-slip-dress-look-02.jpg",
+        "caption": "LOOK 02 · 暖调眼尾参考",
+        "reference": true,
+        "referenceLabel": "造型参考图 · 非本服务实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格参考，并非本服务的真实照片。",
+    "typeSpecificData": {
+      "style": "落日暖调 · 氛围感",
+      "serviceContent": "底妆、暖调眼影、眼线、修容、高光与唇妆。",
+      "serviceDuration": "约 90 分钟",
+      "occasion": "晚间活动 / 主题拍摄 / 乐园夜游",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "是否包含额外贴饰、假睫毛等，请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "travel-tide",
+    "businessId": "travel",
+    "categoryId": "travel-coast",
+    "name": "潮汐日落旅拍",
+    "nameEn": "TIDE PORTRAIT",
+    "description": "沿着海岸线和礁石慢慢走，在日落前后拍一组有风、有光的照片。",
+    "price": 680,
+    "priceUnit": "组",
+    "sortOrder": 1,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": true,
+    "publishedAt": "2026-11-10",
+    "images": [
+      {
+        "src": "/assets/images/editorial/hero-tides.jpg",
+        "caption": "FRAME 01 · 海风与日落样片参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      },
+      {
+        "src": "/assets/images/products/tide-linen-dress-look-02.jpg",
+        "caption": "FRAME 02 · 海岸服装参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "typeSpecificData": {
+      "theme": "潮汐日落",
+      "scene": "海岸步道 / 礁石 / 沙滩",
+      "packageContent": "拍摄前沟通、路线建议、现场拍摄与 20 张精选电子照片（演示内容）。",
+      "shootDuration": "约 90 分钟",
+      "delivery": "演示：交付 20 张精选电子照片；拍摄张数、精修数量与交付周期以商家确认为准。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "天气、潮汐、拍摄路线与交付范围请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "travel-cliff",
+    "businessId": "travel",
+    "categoryId": "travel-coast",
+    "name": "白线漫游旅拍",
+    "nameEn": "WHITE LINE",
+    "description": "从海岸步道到观景台，沿着白色的海岸线取景，记录一次轻缓的漫步。",
+    "price": 760,
+    "priceUnit": "组",
+    "sortOrder": 2,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-12",
+    "images": [
+      {
+        "src": "/assets/images/products/tide-linen-dress-cover.jpg",
+        "caption": "FRAME 01 · 海岸留白样片参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      },
+      {
+        "src": "/assets/images/products/celadon-qipao-cover.jpg",
+        "caption": "FRAME 02 · 侧光人像参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "typeSpecificData": {
+      "theme": "白线漫游",
+      "scene": "白崖观景台 / 海岸步道 / 礁石边",
+      "packageContent": "拍摄前沟通、路线建议、现场拍摄与 25 张精选电子照片（演示内容）。",
+      "shootDuration": "约 120 分钟",
+      "delivery": "演示：交付 25 张精选电子照片；拍摄张数、精修数量与交付周期以商家确认为准。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "天气、潮汐、拍摄路线与交付范围请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "travel-wildwind",
+    "businessId": "travel",
+    "categoryId": "travel-wild",
+    "name": "山野风旅拍",
+    "nameEn": "OPEN AIR",
+    "description": "前往草坡与山径，在树影和风里拍一组更自由的户外样片。",
+    "price": 880,
+    "priceUnit": "组",
+    "sortOrder": 3,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-15",
+    "images": [
+      {
+        "src": "/assets/images/products/sunset-windbreaker-cover.jpg",
+        "caption": "FRAME 01 · 山野风样片参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      },
+      {
+        "src": "/assets/images/products/sunset-windbreaker-look-02.jpg",
+        "caption": "FRAME 02 · 户外光线参考",
+        "reference": true,
+        "referenceLabel": "样片参考图 · 非本机位实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的风格样片参考，并非本项目的实拍客片。",
+    "typeSpecificData": {
+      "theme": "山野风",
+      "scene": "草坡 / 山径 / 林边",
+      "packageContent": "拍摄前沟通、路线建议、现场拍摄与 25 张精选电子照片（演示内容）。",
+      "shootDuration": "约 120 分钟",
+      "delivery": "演示：交付 25 张精选电子照片；拍摄张数、精修数量与交付周期以商家确认为准。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "天气、路线、交通方式与交付范围请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "craft-knot-bag",
+    "businessId": "handcraft",
+    "categoryId": "craft-fiber",
+    "name": "海风结绳包",
+    "nameEn": "KNOT BAG",
+    "description": "从基础的结绳手法开始，选两三种颜色，完成一只可以日常使用的小包。",
+    "price": 128,
+    "priceUnit": "次",
+    "sortOrder": 1,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": true,
+    "publishedAt": "2026-11-18",
+    "images": [
+      {
+        "src": "/assets/images/products/dune-rib-knit-cover.jpg",
+        "caption": "STUDY 01 · 罗纹与结绳纹理参考",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      },
+      {
+        "src": "/assets/images/products/dune-rib-knit-look-02.jpg",
+        "caption": "STUDY 02 · 线材与配色参考",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "typeSpecificData": {
+      "experience": "认识基础绳结，选择配色，完成一只海风结绳小包。",
+      "materials": "棉绳、织带与木珠等基础材料；颜色和配件以现场为准。",
+      "duration": "约 120 分钟",
+      "finished": "一只结绳小包；尺寸、容量与样式为演示说明。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "成品尺寸、材料颜色、难度与活动时间请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "craft-dye-scarf",
+    "businessId": "handcraft",
+    "categoryId": "craft-fiber",
+    "name": "草木扎染方巾",
+    "nameEn": "DYE SCARF",
+    "description": "用扎结和植物色染出一块独一无二的方巾，看见布面慢慢显色。",
+    "price": 158,
+    "priceUnit": "次",
+    "sortOrder": 2,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-20",
+    "images": [
+      {
+        "src": "/assets/images/products/forest-denim-jacket-look-02.jpg",
+        "caption": "STUDY 01 · 染色与布料参考",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      },
+      {
+        "src": "/assets/images/editorial/mood-stripes.jpg",
+        "caption": "STUDY 02 · 条纹与色彩参考",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "typeSpecificData": {
+      "experience": "学习扎结方法，用植物色染料完成一次染色体验。",
+      "materials": "棉布方巾、植物色染材与媒染材料（演示说明）。",
+      "duration": "约 90 分钟",
+      "finished": "一条植物染小方巾；自然纹理与颜色深浅会不同。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "染料、颜色、成品尺寸与衣物沾染风险请在联系商家时确认。"
+      ]
+    }
+  },
+  {
+    "id": "craft-candle",
+    "businessId": "handcraft",
+    "categoryId": "craft-scent",
+    "name": "屿光午后香氛蜡烛",
+    "nameEn": "SLOW LIGHT",
+    "description": "挑一支喜欢的香调，体验融蜡、调香和入模，把一段午后的光装进杯子里。",
+    "price": 138,
+    "priceUnit": "次",
+    "sortOrder": 3,
+    "enabled": true,
+    "isDemo": true,
+    "isEditorPick": false,
+    "publishedAt": "2026-11-22",
+    "images": [
+      {
+        "src": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
+        "caption": "STUDY 01 · 午后氛围参考",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      },
+      {
+        "src": "/assets/images/products/bridge-plaid-shirt-look-02.jpg",
+        "caption": "STUDY 02 · 暖调气味联想",
+        "reference": true,
+        "referenceLabel": "材质参考图 · 非本项成品实拍"
+      }
+    ],
+    "galleryNote": "本页为本地模拟项目；展示照片是已有本地素材的材质与配色参考，并非本项目的成品实拍。",
+    "typeSpecificData": {
+      "experience": "挑选香调，体验融蜡、入模并完成一只香氛蜡烛。",
+      "materials": "植物蜡、棉芯、杯器与香精油等基础材料（演示说明）。",
+      "duration": "约 75 分钟",
+      "finished": "一只约 100g 香氛蜡烛；香气、容量与燃烧时长以商家确认为准。",
+      "notes": [
+        "本项目和价格为本地原型演示，不是商家已确认的经营信息。",
+        "香气、容量、燃烧时长与明火安全提醒请在联系商家时确认。"
+      ]
+    }
+  }
+]

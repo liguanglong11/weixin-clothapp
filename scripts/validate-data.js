@@ -8,6 +8,12 @@ const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const MINIPROGRAM_DIR = path.join(ROOT, 'miniprogram');
 const CONTACT_DEMO_WORD = '演示';
+const BUSINESS_IDS = ['clothing', 'makeup', 'travel', 'handcraft'];
+const TYPE_FIELDS = {
+  makeup: ['style', 'serviceContent', 'serviceDuration', 'occasion', 'notes'],
+  travel: ['theme', 'scene', 'packageContent', 'shootDuration', 'delivery', 'notes'],
+  handcraft: ['experience', 'materials', 'duration', 'finished', 'notes']
+};
 
 function readJson(fileName) {
   const filePath = path.join(DATA_DIR, fileName);
@@ -42,12 +48,14 @@ function validateAll(options) {
   const errors = [];
   const fail = (message) => errors.push(message);
   const brand = readJson('brand.json');
+  const businesses = readJson('businesses.json');
   const categories = readJson('categories.json');
   const editorial = readJson('editorial.json');
   const products = readJson('products.json');
+  const services = readJson('services.json');
 
   if (!brand || typeof brand !== 'object') fail('brand.json 应为对象');
-  ['name', 'nameEn', 'descriptor', 'tagline', 'intro', 'rentalPolicy', 'assetNote'].forEach((key) => {
+  ['name', 'nameEn', 'descriptor', 'tagline', 'intro', 'rentalPolicy', 'assetNote', 'businessLine', 'businessIntro'].forEach((key) => {
     if (!brand || !isNonEmptyString(brand[key])) fail(`brand.${key} 必须为非空字符串`);
   });
   if (!brand.contact || typeof brand.contact !== 'object') {
@@ -64,18 +72,56 @@ function validateAll(options) {
     fail('brand.servicePoints 至少需要 2 项');
   }
 
-  if (!Array.isArray(categories) || categories.length < 3) {
-    fail('categories.json 至少需要 3 个分类');
+  if (!Array.isArray(businesses) || businesses.length < 4) {
+    fail('businesses.json 至少需要四个业务');
+  }
+  const businessMap = {};
+  (Array.isArray(businesses) ? businesses : []).forEach((business, index) => {
+    const label = `businesses[${index}]`;
+    ['id', 'name', 'englishName', 'description', 'coverImage', 'coverCaption'].forEach((key) => {
+      if (!isNonEmptyString(business[key])) fail(`${label}.${key} 不能为空`);
+    });
+    if (!isNonEmptyString(business.id)) return;
+    if (businessMap[business.id]) fail(`业务 id 重复：${business.id}`);
+    businessMap[business.id] = business;
+    if (!isPositiveInteger(business.sortOrder)) fail(`${label}.sortOrder 应为正整数`);
+    if (typeof business.enabled !== 'boolean') fail(`${label}.enabled 应为布尔值`);
+    if (typeof business.coverReference !== 'boolean') fail(`${label}.coverReference 应为布尔值`);
+    if (!assetExists(business.coverImage)) fail(`${label}.coverImage 文件不存在：${business.coverImage}`);
+  });
+  BUSINESS_IDS.forEach((id) => {
+    if (!businessMap[id]) fail(`缺少业务：${id}`);
+  });
+  if (new Set(businesses.map((business) => business.coverImage)).size !== businesses.length) {
+    fail('不同业务入口不应共用同一张封面图');
+  }
+
+  if (!Array.isArray(categories) || categories.length < 4) {
+    fail('categories.json 至少需要 4 个分类');
   }
   const categoryMap = {};
+  const categoriesByBusiness = {};
   (Array.isArray(categories) ? categories : []).forEach((category, index) => {
     const label = `categories[${index}]`;
-    if (!isNonEmptyString(category.id)) fail(`${label}.id 不能为空`);
-    if (!isNonEmptyString(category.name)) fail(`${label}.name 不能为空`);
-    if (!isNonEmptyString(category.nameEn)) fail(`${label}.nameEn 不能为空`);
-    if (!isNonEmptyString(category.line)) fail(`${label}.line 不能为空`);
+    ['id', 'businessId', 'name', 'englishName', 'description', 'coverImage'].forEach((key) => {
+      if (!isNonEmptyString(category[key])) fail(`${label}.${key} 不能为空`);
+    });
+    if (!isNonEmptyString(category.id)) return;
     if (categoryMap[category.id]) fail(`分类 id 重复：${category.id}`);
     categoryMap[category.id] = category;
+    if (!businessMap[category.businessId]) fail(`${label}.businessId 未在 businesses.json 中定义`);
+    if (!isPositiveInteger(category.sortOrder)) fail(`${label}.sortOrder 应为正整数`);
+    if (typeof category.enabled !== 'boolean') fail(`${label}.enabled 应为布尔值`);
+    if (typeof category.coverReference !== 'boolean') fail(`${label}.coverReference 应为布尔值`);
+    if (!isNonEmptyString(category.englishName)) fail(`${label}.englishName 不能为空`);
+    if (!assetExists(category.coverImage)) fail(`${label}.coverImage 文件不存在：${category.coverImage}`);
+    categoriesByBusiness[category.businessId] = categoriesByBusiness[category.businessId] || [];
+    categoriesByBusiness[category.businessId].push(category);
+  });
+  BUSINESS_IDS.forEach((businessId) => {
+    if ((categoriesByBusiness[businessId] || []).length < 2) {
+      fail(`业务 ${businessId} 至少需要 2 个分类`);
+    }
   });
 
   if (!Array.isArray(products) || products.length < 8) {
@@ -83,12 +129,16 @@ function validateAll(options) {
   }
 
   const productIds = new Set();
+  const allItemIds = new Set();
   const featuredRanks = new Set();
   let productImageBytes = 0;
   let imageCount = 0;
+  let distinctImageCount = 0;
   let featuredCount = 0;
   let editorPickCount = 0;
   const countByCategory = {};
+  const countByBusiness = {};
+  const distinctImages = new Set();
 
   (Array.isArray(products) ? products : []).forEach((product, index) => {
     const label = `products[${index}] ${product && product.id ? product.id : '(缺少 id)'}`;
@@ -100,30 +150,33 @@ function validateAll(options) {
     });
     if (productIds.has(product.id)) fail(`商品 id 重复：${product.id}`);
     productIds.add(product.id);
+    allItemIds.add(product.id);
+    if (product.businessId !== 'clothing') fail(`${label}.businessId 必须为 clothing`);
+    if (!isPositiveInteger(product.sortOrder)) fail(`${label}.sortOrder 应为正整数`);
+    if (typeof product.enabled !== 'boolean') fail(`${label}.enabled 应为布尔值`);
+    if (typeof product.isDemo !== 'boolean') fail(`${label}.isDemo 应为布尔值`);
     const category = categoryMap[product.categoryId];
     if (!category) {
       fail(`${label}.categoryId 未在 categories.json 中定义`);
-    } else if (product.categoryName !== category.name) {
-      fail(`${label}.categoryName 与分类配置不一致`);
+    } else {
+      if (category.businessId !== 'clothing') fail(`${label}.categoryId 必须属于服装租赁`);
+      if (product.categoryName !== category.name) fail(`${label}.categoryName 与分类配置不一致`);
     }
     countByCategory[product.categoryId] = (countByCategory[product.categoryId] || 0) + 1;
+    countByBusiness.clothing = (countByBusiness.clothing || 0) + 1;
 
     if (!isPositiveInteger(product.rentalPrice)) fail(`${label}.rentalPrice 应为正整数`);
     if (!isPositiveInteger(product.retailPrice) || product.retailPrice < product.rentalPrice) {
       fail(`${label}.retailPrice 应为不低于租金的整数`);
     }
     if (!isPositiveInteger(product.featuredRank)) fail(`${label}.featuredRank 应为正整数`);
-    if (featuredRanks.has(product.featuredRank)) {
-      fail(`${label}.featuredRank 与其他商品重复`);
-    }
+    if (featuredRanks.has(product.featuredRank)) fail(`${label}.featuredRank 与其他商品重复`);
     featuredRanks.add(product.featuredRank);
     if (typeof product.isFeatured !== 'boolean') fail(`${label}.isFeatured 应为布尔值`);
     if (typeof product.isEditorPick !== 'boolean') fail(`${label}.isEditorPick 应为布尔值`);
     if (product.isFeatured) featuredCount += 1;
     if (product.isEditorPick) editorPickCount += 1;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(product.publishedAt || '')) {
-      fail(`${label}.publishedAt 应为 YYYY-MM-DD`);
-    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(product.publishedAt || '')) fail(`${label}.publishedAt 应为 YYYY-MM-DD`);
     if (!Array.isArray(product.tags) || product.tags.length < 3) fail(`${label}.tags 至少需要 3 项`);
     if (!assetExists(product.cover)) {
       fail(`${label}.cover 文件不存在：${product.cover}`);
@@ -133,9 +186,7 @@ function validateAll(options) {
     if (!Array.isArray(product.images) || product.images.length < 2) {
       fail(`${label}.images 至少需要 2 张本地图片`);
     } else {
-      if (product.images[0].src !== product.cover) {
-        fail(`${label}.images[0].src 应与 cover 一致`);
-      }
+      if (product.images[0].src !== product.cover) fail(`${label}.images[0].src 应与 cover 一致`);
       const seenSources = new Set();
       product.images.forEach((image, imageIndex) => {
         imageCount += 1;
@@ -146,10 +197,9 @@ function validateAll(options) {
         } else if (imageIndex > 0) {
           productImageBytes += assetBytes(image.src);
         }
+        if (isNonEmptyString(image.src)) distinctImages.add(image.src);
         if (!isNonEmptyString(image.caption)) fail(`${label}.images[${imageIndex}].caption 不能为空`);
-        if (seenSources.has(image.src)) {
-          fail(`${label}.images[${imageIndex}].src 与本商品已有图片重复`);
-        }
+        if (seenSources.has(image.src)) fail(`${label}.images[${imageIndex}].src 与本商品已有图片重复`);
         seenSources.add(image.src);
       });
     }
@@ -164,16 +214,87 @@ function validateAll(options) {
       });
     }
     if (!isNonEmptyString(guide.note)) fail(`${label}.sizeGuide.note 不能为空`);
-    if (!Array.isArray(product.rentalNotice) || product.rentalNotice.length < 3) {
-      fail(`${label}.rentalNotice 至少需要 3 条`);
+    if (!Array.isArray(product.rentalNotice) || product.rentalNotice.length < 3) fail(`${label}.rentalNotice 至少需要 3 条`);
+  });
+
+  if (!Array.isArray(services) || services.length < 3) fail('services.json 至少需要三个新增模拟项目');
+  const serviceImageSources = new Set();
+  const serviceIds = new Set();
+  (Array.isArray(services) ? services : []).forEach((service, index) => {
+    const label = `services[${index}] ${service && service.id ? service.id : '(缺少 id)'}`;
+    ['id', 'businessId', 'categoryId', 'name', 'nameEn', 'description', 'priceUnit', 'publishedAt'].forEach((key) => {
+      if (!isNonEmptyString(service[key])) fail(`${label}.${key} 不能为空`);
+    });
+    if (!isNonEmptyString(service.id)) return;
+    if (serviceIds.has(service.id) || allItemIds.has(service.id)) fail(`服务项目 id 重复：${service.id}`);
+    serviceIds.add(service.id);
+    allItemIds.add(service.id);
+    if (!businessMap[service.businessId]) fail(`${label}.businessId 未在 businesses.json 中定义`);
+    if (service.businessId === 'clothing') fail(`${label}.businessId 不应是 clothing，服装项目仍来自 products.json`);
+    const category = categoryMap[service.categoryId];
+    if (!category) fail(`${label}.categoryId 未在 categories.json 中定义`);
+    else if (category.businessId !== service.businessId) fail(`${label}.categoryId 不属于该业务`);
+    if (!isPositiveInteger(service.price)) fail(`${label}.price 应为正整数`);
+    if (!isPositiveInteger(service.sortOrder)) fail(`${label}.sortOrder 应为正整数`);
+    if (typeof service.enabled !== 'boolean') fail(`${label}.enabled 应为布尔值`);
+    if (service.isDemo !== true) fail(`${label}.isDemo 必须为 true，明确标记本地模拟`);
+    if (typeof service.isEditorPick !== 'boolean') fail(`${label}.isEditorPick 应为布尔值`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(service.publishedAt || '')) fail(`${label}.publishedAt 应为 YYYY-MM-DD`);
+
+    if (!service.typeSpecificData || typeof service.typeSpecificData !== 'object') {
+      fail(`${label}.typeSpecificData 必须存在`);
+    } else {
+      (TYPE_FIELDS[service.businessId] || []).forEach((field) => {
+        const value = service.typeSpecificData[field];
+        if (field === 'notes') {
+          if (!Array.isArray(value) || value.length < 1) fail(`${label}.typeSpecificData.notes 至少 1 条`);
+        } else if (!isNonEmptyString(value)) {
+          fail(`${label}.typeSpecificData.${field} 不能为空`);
+        }
+      });
     }
+
+    if (!Array.isArray(service.images) || service.images.length < 2) {
+      fail(`${label}.images 至少需要 2 张本地参考图`);
+    } else {
+      if (service.images[0].src === service.images[1].src) fail(`${label} 的图片不可重复`);
+      service.images.forEach((image, imageIndex) => {
+        imageCount += 1;
+        if (!isNonEmptyString(image.src) || /^https?:\/\//i.test(image.src)) {
+          fail(`${label}.images[${imageIndex}].src 必须为本地路径`);
+        } else if (!assetExists(image.src)) {
+          fail(`${label}.images[${imageIndex}] 文件不存在：${image.src}`);
+        }
+        if (!isNonEmptyString(image.caption)) fail(`${label}.images[${imageIndex}].caption 不能为空`);
+        if (image.reference !== true) fail(`${label}.images[${imageIndex}] 必须标记为参考图 reference:true`);
+        if (!isNonEmptyString(image.referenceLabel)) fail(`${label}.images[${imageIndex}].referenceLabel 不能为空`);
+        if (serviceImageSources.has(image.src)) fail(`${label}.images[${imageIndex}] 被多个新增模拟项目重复使用`);
+        serviceImageSources.add(image.src);
+        distinctImages.add(image.src);
+      });
+    }
+    if (!isNonEmptyString(service.galleryNote) || !service.galleryNote.includes('参考')) {
+      fail(`${label}.galleryNote 必须说明参考图性质`);
+    }
+    countByCategory[service.categoryId] = (countByCategory[service.categoryId] || 0) + 1;
+    countByBusiness[service.businessId] = (countByBusiness[service.businessId] || 0) + 1;
   });
 
   Object.keys(categoryMap).forEach((id) => {
-    if (!countByCategory[id]) fail(`分类「${categoryMap[id].name}」暂无商品`);
+    if (!countByCategory[id]) fail(`分类「${categoryMap[id].name}」暂无项目`);
   });
-  if (featuredCount < 3) fail('至少需要 3 件推荐/精选商品');
-  if (editorPickCount < 1) fail('至少需要 1 件编辑精选商品');
+  BUSINESS_IDS.forEach((businessId) => {
+    const cats = categoriesByBusiness[businessId] || [];
+    if (!cats.some((category) => (countByCategory[category.id] || 0) >= 2)) {
+      fail(`业务 ${businessId} 至少需要一个包含多个项目的分类`);
+    }
+  });
+  if (featuredCount < 3) fail('至少需要 3 件推荐/精选服装');
+  if (editorPickCount < 1) fail('至少需要 1 件编辑精选服装');
+  if (new Set(Array.isArray(services) ? services.flatMap((service) => service.images.map((image) => image.src)) : []).size !== (Array.isArray(services) ? services.reduce((n, service) => n + service.images.length, 0) : 0)) {
+    fail('新增模拟项目的参考图片必须彼此不同');
+  }
+  distinctImageCount = distinctImages.size;
 
   if (!editorial.hero || !isNonEmptyString(editorial.hero.title) || !assetExists(editorial.hero.image)) {
     fail('editorial.hero 配置或封面图片无效');
@@ -197,17 +318,21 @@ function validateAll(options) {
   }
 
   const summary = {
-    products: products.length,
+    businesses: businesses.length,
     categories: categories.length,
+    products: products.length,
+    services: services.length,
     imageCount,
+    distinctImageCount,
     productImageBytes,
     featuredCount,
     editorPickCount,
-    countByCategory
+    countByCategory,
+    countByBusiness
   };
   if (!silent) {
-    console.log(`数据校验通过：${summary.products} 件商品，${summary.categories} 个分类，${summary.imageCount} 张商品图。`);
-    console.log('分类分布：' + Object.keys(countByCategory).map((id) => `${categoryMap[id].name} ${countByCategory[id]} 件`).join(' / '));
+    console.log(`数据校验通过：${summary.businesses} 个业务，${summary.categories} 个分类，${summary.products} 件原有服装 + ${summary.services} 个新增模拟项目，${summary.imageCount} 条图片引用（${summary.distinctImageCount} 个不同本地文件）。`);
+    console.log('业务分布：' + BUSINESS_IDS.map((id) => `${businessMap[id].name} ${(categoriesByBusiness[id] || []).length} 分类/${countByBusiness[id] || 0} 项目`).join(' / '));
   }
   return summary;
 }

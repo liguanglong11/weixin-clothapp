@@ -28,6 +28,7 @@
       <text wx:if="{{product.isEditorPick}}" class="tile__pick">编辑精选</text>
     </view>
     <text class="tile__name">{{product.name}}</text>
+    <text wx:if="{{showDescription}}" class="tile__desc">{{product.description}}</text>
     <view class="tile__price-line">
       <text class="tile__price-symbol">¥</text><text class="tile__price">{{product.rentalPrice}}</text><text class="tile__unit"> / {{product.priceUnit}}</text>
     </view>

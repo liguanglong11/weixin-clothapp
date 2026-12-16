@@ -2,6 +2,8 @@
   "pages": [
     "pages/home/home",
     "pages/explore/explore",
+    "pages/business/business",
+    "pages/category/category",
     "pages/favorites/favorites",
     "pages/profile/profile",
     "pages/detail/detail"

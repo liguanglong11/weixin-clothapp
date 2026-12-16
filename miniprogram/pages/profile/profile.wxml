@@ -19,7 +19,7 @@
         <view class="line-window">
           <text class="colophon__title serif line-slide line-slide--right line-delay-3">屿光编辑部</text>
         </view>
-        <text class="colophon__deck motion-rise motion-d3">一本关于借衣、穿衣与出门的夏日小书。</text>
+        <text class="colophon__deck motion-rise motion-d3">一本关于穿衣、妆造、旅拍与手作的小书。</text>
       </view>
       <view class="colophon__plate motion-photo motion-d3">
         <image
@@ -65,7 +65,7 @@
         <text class="obi__title serif">{{brand.tagline}}</text>
         <view class="obi__footline">
           <text class="obi__meta">{{brand.name}} {{brand.nameEn}} · {{editorial.issue.season}}</text>
-          <text class="obi__note">借一件衣服，去过今天。</text>
+          <text class="obi__note">{{brand.businessLine}}</text>
         </view>
       </view>
     </view>
@@ -87,11 +87,11 @@
         class="stat"
         bindtap="goExplore"
         hover-class="stat--pressed"
-        aria-label="进入探索衣橱，共 {{productCount}} 件"
+        aria-label="进入探索四大业务，共 {{serviceItemCount}} 个项目"
       >
-        <text class="stat__label">可租衣橱</text>
-        <text class="stat__value">{{productCount}}</text>
-        <text class="stat__sub">查看本期造型</text>
+        <text class="stat__label">四大业务</text>
+        <text class="stat__value">{{businessCount}}</text>
+        <text class="stat__sub">{{serviceItemCount}} 个项目</text>
       </button>
     </view>
 
@@ -182,7 +182,7 @@
 
     <view class="profile-footer motion-fade motion-d7">
       <text>{{brand.name}} {{brand.nameEn}}</text>
-      <text>DEMO EDITION · P0.3</text>
+      <text>DEMO EDITION · P0.4</text>
     </view>
   </view>
 

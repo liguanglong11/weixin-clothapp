@@ -5,8 +5,8 @@
         <text class="brand-lockup__cn">屿光</text>
         <text class="brand-lockup__en">ISOLA</text>
       </view>
-      <button class="home-masthead__link" bindtap="goExplore" hover-class="pressed" aria-label="浏览全部可租衣橱">
-        <text>可租衣橱</text>
+      <button class="home-masthead__link" bindtap="goExplore" hover-class="pressed" aria-label="浏览屿光四大业务">
+        <text>四大业务</text>
         <image class="home-masthead__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
       </button>
     </view>
@@ -51,7 +51,7 @@
     <text class="hero-copy__subtitle motion-soft motion-d3">{{editorial.hero.subtitle}}</text>
     <button
       class="hero-copy__cta motion-rise motion-d4"
-      bindtap="goExplore"
+      bindtap="goClothing"
       hover-class="hero-copy__cta--pressed"
       aria-label="浏览本期可租衣橱"
     >
@@ -59,6 +59,38 @@
       <image class="hero-copy__cta-arrow arrow-icon" src="/assets/icons/arrow-right-light.png" mode="aspectFit" aria-hidden="{{true}}" />
     </button>
     <text class="hero-copy__hint motion-fade motion-d4">挑好喜欢的造型，联系商家确认档期。</text>
+  </view>
+
+  <view class="home-house page-body motion-rise motion-d2">
+    <view class="section-marker">
+      <text class="section-marker__label">THE HOUSE / 屿光四事</text>
+      <view class="section-marker__line"></view>
+      <text class="home-house__count">{{businesses.length}} BUSINESSES</text>
+    </view>
+    <view class="line-window home-house__display" aria-hidden="{{true}}">
+      <text class="display-word home-house__word line-slide line-slide--left line-delay-2">SAME HOUSE</text>
+    </view>
+    <text class="home-house__title serif">四件事，同一间屿光。</text>
+    <text class="home-house__intro">{{brand.businessIntro}}</text>
+    <view class="home-house__list">
+      <button
+        wx:for="{{businesses}}"
+        wx:key="id"
+        class="home-house__item"
+        data-id="{{item.id}}"
+        bindtap="goBusiness"
+        hover-class="home-house__item--pressed"
+        aria-label="进入{{item.name}}专区，{{item.categoryCount}} 个分类，{{item.itemCount}} 个项目"
+      >
+        <text class="home-house__no">{{item.displayNo}}</text>
+        <view class="home-house__copy">
+          <text class="home-house__name serif">{{item.name}}</text>
+          <text class="home-house__en">{{item.englishName}}</text>
+        </view>
+        <text class="home-house__meta">{{item.categoryCount}} 个分类 · {{item.itemCount}} 项</text>
+        <image class="home-house__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
+      </button>
+    </view>
   </view>
 
   <view class="home-section note page-body motion-rise motion-d2">
@@ -199,7 +231,7 @@
         </view>
       </view>
     </view>
-    <button class="all-link" bindtap="goExplore" hover-class="all-link--pressed" aria-label="查看全部可租衣橱">
+    <button class="all-link" bindtap="goClothing" hover-class="all-link--pressed" aria-label="查看全部可租衣橱">
       <text>查看全部 {{productCount}} 件可租衣橱</text>
       <image class="all-link__arrow arrow-icon" src="/assets/icons/arrow-right.png" mode="aspectFit" aria-hidden="{{true}}" />
     </button>
@@ -229,6 +261,6 @@
       <text class="home-footer__en">{{brand.nameEn}}</text>
     </view>
     <text class="home-footer__tagline">{{brand.tagline}}</text>
-    <text class="home-footer__small">LOCAL PROTOTYPE · P0.3 · 2026</text>
+    <text class="home-footer__small">LOCAL PROTOTYPE · P0.4 · 2026</text>
   </view>
 </view>
