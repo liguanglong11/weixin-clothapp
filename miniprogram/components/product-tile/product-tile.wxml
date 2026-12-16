@@ -8,7 +8,7 @@
   aria-label="查看 {{product.name}} 详情"
 >
   <view class="tile__media tile__media--{{variant}}">
-    <image webp="{{true}}"
+    <image
       wx:if="{{!imageFailed}}"
       class="tile__image"
       src="{{product.cover}}"

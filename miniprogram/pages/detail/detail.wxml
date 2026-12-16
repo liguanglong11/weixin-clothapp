@@ -1,6 +1,6 @@
 <view wx:if="{{product}}" class="detail tone-{{product.businessId}} {{motionOn ? 'motion-on' : ''}}">
   <view class="detail-hero">
-    <image webp="{{true}}"
+    <image
       wx:if="{{!galleryFailed[0]}}"
       class="detail-hero__image motion-photo"
       src="{{product.gallery[0].src}}"
@@ -69,7 +69,7 @@
         data-index="{{index}}"
       >
         <view class="detail-shot__frame">
-          <image webp="{{true}}"
+          <image
             wx:if="{{!galleryFailed[index]}}"
             class="detail-shot__image"
             src="{{item.src}}"

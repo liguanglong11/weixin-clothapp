@@ -37,7 +37,7 @@ test('P0.5.1 十九个项目都有4张以上不同图片，封面 reference 严�
   assert.equal(items.filter((item) => item.businessId !== 'clothing').every((item) => item.coverReference === true), true);
 });
 
-test('P0.5.1 25 张补充参考图均有逐图来源/许可，原 22 张 JPG 已无引用并换成同尺寸 WebP', () => {
+test('P0.5.1 25 张补充参考图均有逐图来源/许可，P0.5.2 起正式图统一为同尺寸 JPEG', () => {
   const newClothing = [];
   const newServices = [];
   content.serviceItems.forEach((item) => {
@@ -59,29 +59,24 @@ test('P0.5.1 25 张补充参考图均有逐图来源/许可，原 22 张 JPG 已
     assert.ok(fs.existsSync(path.join(MINI, image.src.slice(1))));
   });
   const allAssets = walkFiles(path.join(MINI, 'assets'), []);
-  assert.equal(allAssets.filter((file) => /\.jpg$/i.test(file)).length, 0);
+  assert.equal(allAssets.filter((file) => /\.jpg$/i.test(file)).length, 77);
+  assert.equal(allAssets.filter((file) => /\.webp$/i.test(file)).length, 0);
   const mainFiles = walkFiles(MINI, []);
   const mainBytes = mainFiles.reduce((total, file) => total + fs.statSync(file).size, 0);
   assert.ok(mainBytes < 2 * 1024 * 1024, '主包必须仍低于 2MiB');
   assert.ok(mainBytes < 2_000_000, '为主包留出合理余量');
 });
 
-test('P0.5.1 真机预览资源：关闭 unused-files、强制包含 assets/images，并给本地 WebP 内容图加 webp 属性', () => {
+test('P0.5.2 回退无效的 WebP 预览设置与 webp 属性，恢复原 project.config 配置', () => {
   const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'project.config.json'), 'utf8'));
-  assert.equal(config.setting.ignoreUploadUnusedFiles, false);
-  assert.equal(config.setting.ignoreDevUnusedFiles, false);
-  assert.ok(config.packOptions.include.some((rule) => rule.type === 'folder' && rule.value === 'assets/images'));
+  assert.equal(config.setting.ignoreUploadUnusedFiles, true);
+  assert.equal('ignoreDevUnusedFiles' in config.setting, false);
+  assert.deepEqual(config.packOptions.include, []);
   assert.ok(config.miniprogramRoot === 'miniprogram/');
-  const expected = {
-    'components/product-tile/product-tile.wxml': 1,
-    'pages/home/home.wxml': 4,
-    'pages/detail/detail.wxml': 2,
-    'pages/favorites/favorites.wxml': 1,
-    'pages/profile/profile.wxml': 1
-  };
-  Object.keys(expected).forEach((file) => {
-    const tags = read(file).match(/<image\b[^>]*webp="\{\{true\}\}"[^>]*>/g) || [];
-    assert.equal(tags.length, expected[file], file + ' 的视觉图片需要 webp 属性');
+  const files = walkFiles(MINI, []).filter((file) => file.endsWith('.wxml'));
+  files.forEach((file) => {
+    const text = fs.readFileSync(file, 'utf8');
+    assert.equal(/<image\b[^>]*\bwebp=/.test(text), false, path.relative(MINI, file) + ' 不应保留无效 webp 属性');
   });
 });
 

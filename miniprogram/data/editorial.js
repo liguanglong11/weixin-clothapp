@@ -12,7 +12,7 @@ module.exports = {
     "title": "潮汐之间",
     "titleEn": "BETWEEN TIDES",
     "subtitle": "服装租赁、化妆、旅拍、手作。四种方式，一间屿光，把喜欢的过成今天。",
-    "image": "/assets/images/editorial/hero-tides.webp",
+    "image": "/assets/images/editorial/hero-tides.jpg",
     "cta": "打开四业务探索"
   },
   "note": {
@@ -35,7 +35,7 @@ module.exports = {
   ],
   "curatedIntro": "不按流行排序，只看这一期想借给你的四件。",
   "mood": {
-    "image": "/assets/images/editorial/mood-stripes.webp",
+    "image": "/assets/images/editorial/mood-stripes.jpg",
     "eyebrow": "COLOR STUDY / 色彩手记",
     "title": "四种颜色，一间屿光。",
     "body": "服装租赁是海岸绿，化妆是莓果红，旅拍是海天蓝，手作是琥珀橙。四种颜色在白纸与图片之间各占一小块，却指向同一间工作室。",

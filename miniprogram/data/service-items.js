@@ -8,36 +8,36 @@ module.exports = [
     "nameEn": "TIDE STRAPLESS DRESS",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/tide-linen-dress-cover.webp",
+    "cover": "/assets/images/products/tide-linen-dress-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/tide-linen-dress-cover.webp",
+        "src": "/assets/images/products/tide-linen-dress-cover.jpg",
         "caption": "LOOK 01 · 海边主造型"
       },
       {
-        "src": "/assets/images/products/tide-linen-dress-look-02.webp",
+        "src": "/assets/images/products/tide-linen-dress-look-02.jpg",
         "caption": "LOOK 02 · 腰线与垂坠"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-cover.webp",
+        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
         "caption": "LOOK 03 · 海岸系列 · 风里的白",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-look-02.webp",
+        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
         "caption": "LOOK 04 · 海岸系列 · 挂脖肩线",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-cover.webp",
+        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
         "caption": "LOOK 05 · 海岸系列 · 池畔留白",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-look-02.webp",
+        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
         "caption": "LOOK 06 · 海岸系列 · 落肩与领口",
         "reference": true,
         "referenceLabel": "海岸系列搭配参考 · 非本款实拍"
@@ -169,18 +169,18 @@ module.exports = [
     "nameEn": "CLOUDLINE HALTER DRESS",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/cloud-halter-dress-cover.webp",
+    "cover": "/assets/images/products/cloud-halter-dress-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/cloud-halter-dress-cover.webp",
+        "src": "/assets/images/products/cloud-halter-dress-cover.jpg",
         "caption": "LOOK 01 · 海风主造型"
       },
       {
-        "src": "/assets/images/products/cloud-halter-dress-look-02.webp",
+        "src": "/assets/images/products/cloud-halter-dress-look-02.jpg",
         "caption": "LOOK 02 · 挂脖与肩线"
       },
       {
-        "src": "/assets/images/references/clothing/cloud-halter-dress-look-03.webp",
+        "src": "/assets/images/references/clothing/cloud-halter-dress-look-03.jpg",
         "caption": "LOOK 03 · 岩岸海风 · 白裙举臂",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -189,11 +189,11 @@ module.exports = [
         "author": "Manish Jangid",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "岩岸海岸 / 举臂动态参考"
       },
       {
-        "src": "/assets/images/references/clothing/cloud-halter-dress-look-04.webp",
+        "src": "/assets/images/references/clothing/cloud-halter-dress-look-04.jpg",
         "caption": "LOOK 04 · 阳光与树影里的白裙",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -202,7 +202,7 @@ module.exports = [
         "author": "César O'neill",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "树影日光 / 白裙侧身参考"
       }
     ],
@@ -332,18 +332,18 @@ module.exports = [
     "nameEn": "SEA BREEZE LINEN SHIRT",
     "categoryId": "island",
     "categoryName": "海岛度假",
-    "cover": "/assets/images/products/sea-linen-shirt-cover.webp",
+    "cover": "/assets/images/products/sea-linen-shirt-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/sea-linen-shirt-cover.webp",
+        "src": "/assets/images/products/sea-linen-shirt-cover.jpg",
         "caption": "LOOK 01 · 池畔白衬衫"
       },
       {
-        "src": "/assets/images/products/sea-linen-shirt-look-02.webp",
+        "src": "/assets/images/products/sea-linen-shirt-look-02.jpg",
         "caption": "LOOK 02 · 落肩与领口"
       },
       {
-        "src": "/assets/images/references/clothing/sea-linen-shirt-look-03.webp",
+        "src": "/assets/images/references/clothing/sea-linen-shirt-look-03.jpg",
         "caption": "LOOK 03 · 黑色棚景下的白色无袖套装",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -352,11 +352,11 @@ module.exports = [
         "author": "Davide Comunian",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "白色造型 / 无袖轮廓参考"
       },
       {
-        "src": "/assets/images/references/clothing/sea-linen-shirt-look-04.webp",
+        "src": "/assets/images/references/clothing/sea-linen-shirt-look-04.jpg",
         "caption": "LOOK 04 · 户外台阶上的白衬衫与牛仔裤",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -365,7 +365,7 @@ module.exports = [
         "author": "Shotiko Photographer",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "白衬衫 / 日常坐姿参考"
       }
     ],
@@ -493,18 +493,18 @@ module.exports = [
     "nameEn": "NIGHTFALL SLIP DRESS",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/night-slip-dress-cover.webp",
+    "cover": "/assets/images/products/night-slip-dress-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/night-slip-dress-cover.webp",
+        "src": "/assets/images/products/night-slip-dress-cover.jpg",
         "caption": "LOOK 01 · 城市夜行"
       },
       {
-        "src": "/assets/images/products/night-slip-dress-look-02.webp",
+        "src": "/assets/images/products/night-slip-dress-look-02.jpg",
         "caption": "LOOK 02 · 吊带与裙长"
       },
       {
-        "src": "/assets/images/references/clothing/night-slip-dress-look-03.webp",
+        "src": "/assets/images/references/clothing/night-slip-dress-look-03.jpg",
         "caption": "LOOK 03 · 夜色街头的黑色短裙与披肩",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -513,11 +513,11 @@ module.exports = [
         "author": "Felix Young",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "夜间城市 / 黑裙外搭参考"
       },
       {
-        "src": "/assets/images/references/clothing/night-slip-dress-look-04.webp",
+        "src": "/assets/images/references/clothing/night-slip-dress-look-04.jpg",
         "caption": "LOOK 04 · 暗调蕾丝与夜色",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -526,7 +526,7 @@ module.exports = [
         "author": "Andrea Prochilo",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "暗调夜间 / 蕾丝纹理参考"
       }
     ],
@@ -656,18 +656,18 @@ module.exports = [
     "nameEn": "BRIDGE PLAID SHIRT",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/bridge-plaid-shirt-cover.webp",
+    "cover": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-cover.webp",
+        "src": "/assets/images/products/bridge-plaid-shirt-cover.jpg",
         "caption": "LOOK 01 · 桥边叠穿"
       },
       {
-        "src": "/assets/images/products/bridge-plaid-shirt-look-02.webp",
+        "src": "/assets/images/products/bridge-plaid-shirt-look-02.jpg",
         "caption": "LOOK 02 · 格纹与袖口"
       },
       {
-        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-03.webp",
+        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-03.jpg",
         "caption": "LOOK 03 · 暖光下的格纹衬衫",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -676,11 +676,11 @@ module.exports = [
         "author": "Isaac Mesquita",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "格纹衬衫 / 暖光人像参考"
       },
       {
-        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-04.webp",
+        "src": "/assets/images/references/clothing/bridge-plaid-shirt-look-04.jpg",
         "caption": "LOOK 04 · 树桩边的红黑格纹",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -689,7 +689,7 @@ module.exports = [
         "author": "Vanessa Mendoza",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "格纹衬衫 / 户外坐姿参考"
       }
     ],
@@ -817,18 +817,18 @@ module.exports = [
     "nameEn": "DUNE RIB KNIT",
     "categoryId": "city",
     "categoryName": "城市漫游",
-    "cover": "/assets/images/products/dune-rib-knit-cover.webp",
+    "cover": "/assets/images/products/dune-rib-knit-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/dune-rib-knit-cover.webp",
+        "src": "/assets/images/products/dune-rib-knit-cover.jpg",
         "caption": "LOOK 01 · 沙色通勤"
       },
       {
-        "src": "/assets/images/products/dune-rib-knit-look-02.webp",
+        "src": "/assets/images/products/dune-rib-knit-look-02.jpg",
         "caption": "LOOK 02 · 罗纹与小高领"
       },
       {
-        "src": "/assets/images/references/clothing/dune-rib-knit-look-03.webp",
+        "src": "/assets/images/references/clothing/dune-rib-knit-look-03.jpg",
         "caption": "LOOK 03 · 室内柔光里的白色针织",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -837,11 +837,11 @@ module.exports = [
         "author": "Мария",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "针织材质 / 柔和室内光参考"
       },
       {
-        "src": "/assets/images/references/clothing/dune-rib-knit-look-04.webp",
+        "src": "/assets/images/references/clothing/dune-rib-knit-look-04.jpg",
         "caption": "LOOK 04 · 秋日街头的米色针织",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -850,7 +850,7 @@ module.exports = [
         "author": "Cromwell Ken",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "米色针织 / 秋日街头搭配参考"
       }
     ],
@@ -980,18 +980,18 @@ module.exports = [
     "nameEn": "SUNSET LIGHT WINDBREAKER",
     "categoryId": "outdoor",
     "categoryName": "户外轻行",
-    "cover": "/assets/images/products/sunset-windbreaker-cover.webp",
+    "cover": "/assets/images/products/sunset-windbreaker-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/sunset-windbreaker-cover.webp",
+        "src": "/assets/images/products/sunset-windbreaker-cover.jpg",
         "caption": "LOOK 01 · 山脊上的日落"
       },
       {
-        "src": "/assets/images/products/sunset-windbreaker-look-02.webp",
+        "src": "/assets/images/products/sunset-windbreaker-look-02.jpg",
         "caption": "LOOK 02 · 同色系山野参考"
       },
       {
-        "src": "/assets/images/references/clothing/sunset-windbreaker-look-03.webp",
+        "src": "/assets/images/references/clothing/sunset-windbreaker-look-03.jpg",
         "caption": "LOOK 03 · 岩山间的橙色外套",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1000,11 +1000,11 @@ module.exports = [
         "author": "M.Emin BİLİR",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "岩山户外 / 橙色外套远景参考"
       },
       {
-        "src": "/assets/images/references/clothing/sunset-windbreaker-look-04.webp",
+        "src": "/assets/images/references/clothing/sunset-windbreaker-look-04.jpg",
         "caption": "LOOK 04 · 林间黄雨衣的亮色层次",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1013,7 +1013,7 @@ module.exports = [
         "author": "Vika Glitter",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "林间户外 / 亮色外套层次参考"
       }
     ],
@@ -1146,18 +1146,18 @@ module.exports = [
     "nameEn": "FOREST DENIM JACKET",
     "categoryId": "outdoor",
     "categoryName": "户外轻行",
-    "cover": "/assets/images/products/forest-denim-jacket-cover.webp",
+    "cover": "/assets/images/products/forest-denim-jacket-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/forest-denim-jacket-cover.webp",
+        "src": "/assets/images/products/forest-denim-jacket-cover.jpg",
         "caption": "LOOK 01 · 林间蓝调"
       },
       {
-        "src": "/assets/images/products/forest-denim-jacket-look-02.webp",
+        "src": "/assets/images/products/forest-denim-jacket-look-02.jpg",
         "caption": "LOOK 02 · 水洗与口袋"
       },
       {
-        "src": "/assets/images/references/clothing/forest-denim-jacket-look-03.webp",
+        "src": "/assets/images/references/clothing/forest-denim-jacket-look-03.jpg",
         "caption": "LOOK 03 · 绿意里的牛仔夹克与眼镜",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1166,11 +1166,11 @@ module.exports = [
         "author": "Helena Lopes",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "林间绿意 / 牛仔夹克近景参考"
       },
       {
-        "src": "/assets/images/references/clothing/forest-denim-jacket-look-04.webp",
+        "src": "/assets/images/references/clothing/forest-denim-jacket-look-04.jpg",
         "caption": "LOOK 04 · 晴光下的牛仔夹克与帽子",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1179,7 +1179,7 @@ module.exports = [
         "author": "Guillaume Dhalluin",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "晴朗户外 / 牛仔夹克日常参考"
       }
     ],
@@ -1309,18 +1309,18 @@ module.exports = [
     "nameEn": "CELADON MODERN QIPAO",
     "categoryId": "oriental",
     "categoryName": "东方日常",
-    "cover": "/assets/images/products/celadon-qipao-cover.webp",
+    "cover": "/assets/images/products/celadon-qipao-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/celadon-qipao-cover.webp",
+        "src": "/assets/images/products/celadon-qipao-cover.jpg",
         "caption": "LOOK 01 · 茶室一隅"
       },
       {
-        "src": "/assets/images/products/celadon-qipao-look-02.webp",
+        "src": "/assets/images/products/celadon-qipao-look-02.jpg",
         "caption": "LOOK 02 · 立领与暗纹"
       },
       {
-        "src": "/assets/images/references/clothing/celadon-qipao-look-03.webp",
+        "src": "/assets/images/references/clothing/celadon-qipao-look-03.jpg",
         "caption": "LOOK 03 · 草地上的青绿裙与橙色飘带",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1329,11 +1329,11 @@ module.exports = [
         "author": "Vika Glitter",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "青绿色裙 / 户外撞色参考"
       },
       {
-        "src": "/assets/images/references/clothing/celadon-qipao-look-04.webp",
+        "src": "/assets/images/references/clothing/celadon-qipao-look-04.jpg",
         "caption": "LOOK 04 · 红墙前的立领旗袍",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1342,7 +1342,7 @@ module.exports = [
         "author": "Felix Young",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "旗袍廓形 / 立领与盘扣参考"
       }
     ],
@@ -1474,18 +1474,18 @@ module.exports = [
     "nameEn": "MOONLIT HANFU SET",
     "categoryId": "oriental",
     "categoryName": "东方日常",
-    "cover": "/assets/images/products/mist-hanfu-cover.webp",
+    "cover": "/assets/images/products/mist-hanfu-cover.jpg",
     "images": [
       {
-        "src": "/assets/images/products/mist-hanfu-cover.webp",
+        "src": "/assets/images/products/mist-hanfu-cover.jpg",
         "caption": "LOOK 01 · 月下轻纱"
       },
       {
-        "src": "/assets/images/products/mist-hanfu-look-02.webp",
+        "src": "/assets/images/products/mist-hanfu-look-02.jpg",
         "caption": "LOOK 02 · 广袖与发饰"
       },
       {
-        "src": "/assets/images/references/clothing/mist-hanfu-look-03.webp",
+        "src": "/assets/images/references/clothing/mist-hanfu-look-03.jpg",
         "caption": "LOOK 03 · 彩灯下的汉服与层叠衣袂",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1494,11 +1494,11 @@ module.exports = [
         "author": "Sandi Yudha",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "汉服造型 / 衣袂层次参考"
       },
       {
-        "src": "/assets/images/references/clothing/mist-hanfu-look-04.webp",
+        "src": "/assets/images/references/clothing/mist-hanfu-look-04.jpg",
         "caption": "LOOK 04 · 庭园里的月白传统长衣",
         "reference": true,
         "referenceLabel": "造型参考 · 非本款实拍",
@@ -1507,7 +1507,7 @@ module.exports = [
         "author": "quang vinh",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "月白长衣 / 庭园轻纱感参考"
       }
     ],
@@ -1647,7 +1647,7 @@ module.exports = [
     "publishedAt": "2026-11-02",
     "images": [
       {
-        "src": "/assets/images/references/makeup/makeup-daylight-natural.webp",
+        "src": "/assets/images/references/makeup/makeup-daylight-natural.jpg",
         "caption": "LOOK 01 · 晨光下的清透整体妆容",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1656,11 +1656,11 @@ module.exports = [
         "author": "ren lavsad",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "整体妆容效果"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-daylight-eye.webp",
+        "src": "/assets/images/references/makeup/makeup-daylight-eye.jpg",
         "caption": "DETAIL 02 · 眼影晕染与眼部特写",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1669,11 +1669,11 @@ module.exports = [
         "author": "khezez خزاز",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "眼妆局部特写 / 上妆过程"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-daylight-lip.webp",
+        "src": "/assets/images/references/makeup/makeup-daylight-lip.jpg",
         "caption": "DETAIL 03 · 唇妆上妆过程",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1682,11 +1682,11 @@ module.exports = [
         "author": "Hadi Saerani",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "唇妆局部特写 / 上妆过程"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-daylight-skin.webp",
+        "src": "/assets/images/references/makeup/makeup-daylight-skin.jpg",
         "caption": "DETAIL 04 · 自然光下的肤质与底妆纹理",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1695,11 +1695,11 @@ module.exports = [
         "author": "Maria M.",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "肤质、底妆细节"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-daylight-styling.webp",
+        "src": "/assets/images/references/makeup/makeup-daylight-styling.jpg",
         "caption": "STYLING 05 · 妆造师与整体造型",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1708,7 +1708,7 @@ module.exports = [
         "author": "Vitaly Gariev",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "搭配服饰后的整体妆造 / 工作过程"
       }
     ],
@@ -1732,7 +1732,7 @@ module.exports = [
     ],
     "categoryName": "清透日常妆",
     "businessName": "化妆",
-    "cover": "/assets/images/references/makeup/makeup-daylight-natural.webp",
+    "cover": "/assets/images/references/makeup/makeup-daylight-natural.jpg",
     "coverReference": true
   },
   {
@@ -1751,7 +1751,7 @@ module.exports = [
     "publishedAt": "2026-11-05",
     "images": [
       {
-        "src": "/assets/images/references/makeup/makeup-salt-glow-mood.webp",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-mood.jpg",
         "caption": "LOOK 01 · 暮色紫光里的细闪妆感",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1760,11 +1760,11 @@ module.exports = [
         "author": "Tatyana Doloman",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同氛围的妆造效果"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-salt-glow-shine.webp",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-shine.jpg",
         "caption": "LOOK 02 · 高光、眼线与配饰造型",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1773,11 +1773,11 @@ module.exports = [
         "author": "Shahin Mren",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同角度 / 高光与眼线细节"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-salt-glow-portrait.webp",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-portrait.jpg",
         "caption": "LOOK 03 · 深发色与干净底妆参考",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1786,11 +1786,11 @@ module.exports = [
         "author": "El gringo photo",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "整体妆容 / 干净底妆"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-salt-glow-pearl.webp",
+        "src": "/assets/images/references/makeup/makeup-salt-glow-pearl.jpg",
         "caption": "LOOK 04 · 珍珠光下的闭眼妆面",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1799,7 +1799,7 @@ module.exports = [
         "author": "Andrea Prochilo",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "珍珠光妆面 / 闭眼特写参考"
       }
     ],
@@ -1821,7 +1821,7 @@ module.exports = [
     ],
     "categoryName": "清透日常妆",
     "businessName": "化妆",
-    "cover": "/assets/images/references/makeup/makeup-salt-glow-mood.webp",
+    "cover": "/assets/images/references/makeup/makeup-salt-glow-mood.jpg",
     "coverReference": true
   },
   {
@@ -1840,7 +1840,7 @@ module.exports = [
     "publishedAt": "2026-11-08",
     "images": [
       {
-        "src": "/assets/images/references/makeup/makeup-sunset-lip.webp",
+        "src": "/assets/images/references/makeup/makeup-sunset-lip.jpg",
         "caption": "LOOK 01 · 浓郁红唇与眼妆特写",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1849,11 +1849,11 @@ module.exports = [
         "author": "Inna Mykytas",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "整体妆容 / 唇妆特写 / 不同角度"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-sunset-palette.webp",
+        "src": "/assets/images/references/makeup/makeup-sunset-palette.jpg",
         "caption": "DETAIL 02 · 彩妆盘配色与唇色参考",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1862,11 +1862,11 @@ module.exports = [
         "author": "pedro furtado",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "材料工具：彩妆盘与配色"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-sunset-creative.webp",
+        "src": "/assets/images/references/makeup/makeup-sunset-creative.jpg",
         "caption": "LOOK 03 · 创意色彩与夜间氛围参考",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1875,11 +1875,11 @@ module.exports = [
         "author": "Errich Cross",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同氛围的妆造效果"
       },
       {
-        "src": "/assets/images/references/makeup/makeup-sunset-colorplay.webp",
+        "src": "/assets/images/references/makeup/makeup-sunset-colorplay.jpg",
         "caption": "LOOK 04 · 红唇与金绿眼妆的手部姿态",
         "reference": true,
         "referenceLabel": "造型参考 · 非工作室作品",
@@ -1888,7 +1888,7 @@ module.exports = [
         "author": "Vince Mariel Conlu",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "创意妆面 / 色彩与手部姿态参考"
       }
     ],
@@ -1910,7 +1910,7 @@ module.exports = [
     ],
     "categoryName": "主题氛围妆",
     "businessName": "化妆",
-    "cover": "/assets/images/references/makeup/makeup-sunset-lip.webp",
+    "cover": "/assets/images/references/makeup/makeup-sunset-lip.jpg",
     "coverReference": true
   },
   {
@@ -1929,7 +1929,7 @@ module.exports = [
     "publishedAt": "2026-11-10",
     "images": [
       {
-        "src": "/assets/images/references/travel/travel-tide-silhouette.webp",
+        "src": "/assets/images/references/travel/travel-tide-silhouette.jpg",
         "caption": "FRAME 01 · 潮汐日落人物剪影",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -1938,11 +1938,11 @@ module.exports = [
         "author": "Alena Evseenko",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "人物旅拍成片 / 海岸日落环境"
       },
       {
-        "src": "/assets/images/references/travel/travel-tide-shore.webp",
+        "src": "/assets/images/references/travel/travel-tide-shore.jpg",
         "caption": "FRAME 02 · 礁石岸线的坐姿构图",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -1951,11 +1951,11 @@ module.exports = [
         "author": "Vika Glitter",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同人物姿态 / 海岸环境"
       },
       {
-        "src": "/assets/images/references/travel/travel-tide-camera.webp",
+        "src": "/assets/images/references/travel/travel-tide-camera.jpg",
         "caption": "BEHIND 03 · 户外取景与摄影过程",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -1964,11 +1964,11 @@ module.exports = [
         "author": "Abhisek Tripathy",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "拍摄过程 / 摄影师工作场景"
       },
       {
-        "src": "/assets/images/references/travel/travel-tide-dusk.webp",
+        "src": "/assets/images/references/travel/travel-tide-dusk.jpg",
         "caption": "FRAME 04 · 暮色海滩远景",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -1977,7 +1977,7 @@ module.exports = [
         "author": "Mica Bassa",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同远近景 / 海岸暮色构图"
       }
     ],
@@ -2001,7 +2001,7 @@ module.exports = [
     ],
     "categoryName": "海岸旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/references/travel/travel-tide-silhouette.webp",
+    "cover": "/assets/images/references/travel/travel-tide-silhouette.jpg",
     "coverReference": true
   },
   {
@@ -2020,7 +2020,7 @@ module.exports = [
     "publishedAt": "2026-11-12",
     "images": [
       {
-        "src": "/assets/images/references/travel/travel-cliff-seat.webp",
+        "src": "/assets/images/references/travel/travel-cliff-seat.jpg",
         "caption": "FRAME 01 · 海边石台与侧影",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2029,11 +2029,11 @@ module.exports = [
         "author": "Zulfugar Karimov",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同人物姿态 / 海岸环境"
       },
       {
-        "src": "/assets/images/references/travel/travel-cliff-horizon.webp",
+        "src": "/assets/images/references/travel/travel-cliff-horizon.jpg",
         "caption": "FRAME 02 · 海岸线上的日落人像",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2042,11 +2042,11 @@ module.exports = [
         "author": "Marek Piwnicki",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "海岸远景 / 不同构图"
       },
       {
-        "src": "/assets/images/references/travel/travel-cliff-tripod.webp",
+        "src": "/assets/images/references/travel/travel-cliff-tripod.jpg",
         "caption": "BEHIND 03 · 海岸机位与相机工作照",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2055,11 +2055,11 @@ module.exports = [
         "author": "Tahir Osman",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "拍摄过程 / 摄影师工作场景"
       },
       {
-        "src": "/assets/images/references/travel/travel-cliff-bw-photographer.webp",
+        "src": "/assets/images/references/travel/travel-cliff-bw-photographer.jpg",
         "caption": "BEHIND 04 · 黑白影调里的女摄影师",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2068,7 +2068,7 @@ module.exports = [
         "author": "Wahyu Prabowo",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "拍摄过程 / 摄影师工作参考"
       }
     ],
@@ -2091,7 +2091,7 @@ module.exports = [
     ],
     "categoryName": "海岸旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/references/travel/travel-cliff-seat.webp",
+    "cover": "/assets/images/references/travel/travel-cliff-seat.jpg",
     "coverReference": true
   },
   {
@@ -2110,7 +2110,7 @@ module.exports = [
     "publishedAt": "2026-11-15",
     "images": [
       {
-        "src": "/assets/images/references/travel/travel-wild-hiker.webp",
+        "src": "/assets/images/references/travel/travel-wild-hiker.jpg",
         "caption": "FRAME 01 · 山脊上的背包客远景",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2119,11 +2119,11 @@ module.exports = [
         "author": "Plato Terentev",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "山野环境 / 远景构图"
       },
       {
-        "src": "/assets/images/references/travel/travel-wild-field.webp",
+        "src": "/assets/images/references/travel/travel-wild-field.jpg",
         "caption": "FRAME 02 · 山野夕照人像",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2132,11 +2132,11 @@ module.exports = [
         "author": "Alexander Mass",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "不同人物姿态 / 山野日落"
       },
       {
-        "src": "/assets/images/references/travel/travel-wild-forest.webp",
+        "src": "/assets/images/references/travel/travel-wild-forest.jpg",
         "caption": "FRAME 03 · 林间徒步构图",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2145,11 +2145,11 @@ module.exports = [
         "author": "İslam Abruev",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "山野环境 / 不同远近景"
       },
       {
-        "src": "/assets/images/references/travel/travel-wildwind-filmmaker.webp",
+        "src": "/assets/images/references/travel/travel-wildwind-filmmaker.jpg",
         "caption": "BEHIND 04 · 林间摄影机与拍摄者",
         "reference": true,
         "referenceLabel": "样片参考 · 非工作室作品",
@@ -2158,7 +2158,7 @@ module.exports = [
         "author": "Kyle Loftus",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "拍摄过程 / 林间摄影工作参考"
       }
     ],
@@ -2181,7 +2181,7 @@ module.exports = [
     ],
     "categoryName": "山野旅拍",
     "businessName": "旅拍",
-    "cover": "/assets/images/references/travel/travel-wild-hiker.webp",
+    "cover": "/assets/images/references/travel/travel-wild-hiker.jpg",
     "coverReference": true
   },
   {
@@ -2200,7 +2200,7 @@ module.exports = [
     "publishedAt": "2026-11-18",
     "images": [
       {
-        "src": "/assets/images/references/handcraft/craft-knot-finished.webp",
+        "src": "/assets/images/references/handcraft/craft-knot-finished.jpg",
         "caption": "WORK 01 · 手编结绳包成品陈列",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2209,11 +2209,11 @@ module.exports = [
         "author": "NGUYỄN THÀNH NHƠN",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "手作成品展示"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-knot-loom.webp",
+        "src": "/assets/images/references/handcraft/craft-knot-loom.jpg",
         "caption": "PROCESS 02 · 木制织机与线材",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2222,11 +2222,11 @@ module.exports = [
         "author": "kaboompics",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "材料与工具"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-knot-weave.webp",
+        "src": "/assets/images/references/handcraft/craft-knot-weave.jpg",
         "caption": "PROCESS 03 · 手工编织过程",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2235,11 +2235,11 @@ module.exports = [
         "author": "Mehmet Turgut Kirkgoz",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "制作过程"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-knot-baskets.webp",
+        "src": "/assets/images/references/handcraft/craft-knot-baskets.jpg",
         "caption": "WORK 04 · 编织篮成品群像",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2248,7 +2248,7 @@ module.exports = [
         "author": "Leticia Curvelo",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "编织成品 / 多件陈列参考"
       }
     ],
@@ -2270,7 +2270,7 @@ module.exports = [
     ],
     "categoryName": "织物手作",
     "businessName": "手作",
-    "cover": "/assets/images/references/handcraft/craft-knot-finished.webp",
+    "cover": "/assets/images/references/handcraft/craft-knot-finished.jpg",
     "coverReference": true
   },
   {
@@ -2289,7 +2289,7 @@ module.exports = [
     "publishedAt": "2026-11-20",
     "images": [
       {
-        "src": "/assets/images/references/handcraft/craft-dye-process.webp",
+        "src": "/assets/images/references/handcraft/craft-dye-process.jpg",
         "caption": "PROCESS 01 · 扎染浸染过程",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2298,11 +2298,11 @@ module.exports = [
         "author": "Teona Swift",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "制作过程"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-dye-texture.webp",
+        "src": "/assets/images/references/handcraft/craft-dye-texture.jpg",
         "caption": "DETAIL 02 · 蓝白扎染纹理",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2311,11 +2311,11 @@ module.exports = [
         "author": "Teona Swift",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "局部纹理与细节"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-dye-workshop.webp",
+        "src": "/assets/images/references/handcraft/craft-dye-workshop.jpg",
         "caption": "WORKSHOP 03 · 植物染工作台",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2324,11 +2324,11 @@ module.exports = [
         "author": "Teona Swift",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "制作过程 / 不同角度展示"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-dye-batik.webp",
+        "src": "/assets/images/references/handcraft/craft-dye-batik.jpg",
         "caption": "PROCESS 04 · 蜡染布上的手工勾勒",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2337,7 +2337,7 @@ module.exports = [
         "author": "Ruyat Supriazi",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "织物染色 / 传统蜡染过程参考"
       }
     ],
@@ -2359,7 +2359,7 @@ module.exports = [
     ],
     "categoryName": "织物手作",
     "businessName": "手作",
-    "cover": "/assets/images/references/handcraft/craft-dye-process.webp",
+    "cover": "/assets/images/references/handcraft/craft-dye-process.jpg",
     "coverReference": true
   },
   {
@@ -2378,7 +2378,7 @@ module.exports = [
     "publishedAt": "2026-11-22",
     "images": [
       {
-        "src": "/assets/images/references/handcraft/craft-candle-finished.webp",
+        "src": "/assets/images/references/handcraft/craft-candle-finished.jpg",
         "caption": "WORK 01 · 蜂蜡香氛蜡烛成品",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2387,11 +2387,11 @@ module.exports = [
         "author": "Luriko Yamaguchi",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "手作成品展示"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-candle-pour.webp",
+        "src": "/assets/images/references/handcraft/craft-candle-pour.jpg",
         "caption": "PROCESS 02 · 融蜡与入模",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2400,11 +2400,11 @@ module.exports = [
         "author": "Ron Lach",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "制作过程 / 材料工具"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-candle-oils.webp",
+        "src": "/assets/images/references/handcraft/craft-candle-oils.jpg",
         "caption": "DETAIL 03 · 香精油与调香",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2413,11 +2413,11 @@ module.exports = [
         "author": "Anna Tarazevich",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "材料与调香细节"
       },
       {
-        "src": "/assets/images/references/handcraft/craft-candle-wick.webp",
+        "src": "/assets/images/references/handcraft/craft-candle-wick.jpg",
         "caption": "PROCESS 04 · 固定烛芯的手作瞬间",
         "reference": true,
         "referenceLabel": "工艺参考 · 非工作室作品",
@@ -2426,7 +2426,7 @@ module.exports = [
         "author": "Yan Krukau",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/",
-        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 WebP；仅作参考，非屿光工作室真实作品或客片。",
+        "sourceNote": "Pexels License；2026-12-16 下载并裁切为 4:5 JPEG；仅作参考，非屿光工作室真实作品或客片。",
         "usage": "制作过程 / 烛芯与蜡液参考"
       }
     ],
@@ -2448,7 +2448,7 @@ module.exports = [
     ],
     "categoryName": "香氛手作",
     "businessName": "手作",
-    "cover": "/assets/images/references/handcraft/craft-candle-finished.webp",
+    "cover": "/assets/images/references/handcraft/craft-candle-finished.jpg",
     "coverReference": true
   }
 ];

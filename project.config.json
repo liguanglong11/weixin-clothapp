@@ -2,12 +2,7 @@
   "description": "屿光 ISOLA 服装租赁微信小程序交互原型（P0）",
   "packOptions": {
     "ignore": [],
-    "include": [
-      {
-        "type": "folder",
-        "value": "assets/images"
-      }
-    ]
+    "include": []
   },
   "setting": {
     "urlCheck": false,
@@ -25,7 +20,7 @@
     "uploadWithSourceMap": true,
     "minifyWXSS": true,
     "minifyWXML": true,
-    "ignoreUploadUnusedFiles": false,
+    "ignoreUploadUnusedFiles": true,
     "compileWorklet": false,
     "uglifyFileName": false,
     "packNpmManually": false,
@@ -38,8 +33,7 @@
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
-    },
-    "ignoreDevUnusedFiles": false
+    }
   },
   "compileType": "miniprogram",
   "libVersion": "3.17.3",
