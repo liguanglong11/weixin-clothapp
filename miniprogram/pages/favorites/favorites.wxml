@@ -32,7 +32,7 @@
           aria-label="查看 {{item.name}} 详情"
         >
           <view class="saved__media">
-            <image
+            <image webp="{{true}}"
               wx:if="{{!item.imageFailed}}"
               class="saved__image"
               src="{{item.cover}}"

@@ -18,8 +18,8 @@ P0.5.1 关键截图在本地 `.review-artifacts/p0.5.1/`（gitignored，不入�
 | 信息架构 | 唯一工作室 → 4 个平级业务。服装 4 个主题分类（+ 全部）→ 10 件；化妆 / 旅拍 / 手作不展示分类层，各直达 3 个项目 |
 | 首页视觉 | P0.3 风格的 600rpx 大幅头图 + 叠压标题块；保留顶部横排 1–4 四业务索引；业务内容为错落的双列章节画册 |
 | 内容资产 | 19 个项目都有 **4–6 张不同图片**；79 条图片引用 / 75 个不同本地文件；55 张 references 参考图（P0.5 的 30 张 + P0.5.1 新补 25 张） |
-| 主包 | **159 个文件，1,959,713 字节**（约 1.87 MiB；余量 137,439 字节） |
-| 自动校验 | `npm test`：**51 / 51 通过**；`npm run validate`：4 业务 / 10 分类 / 19 项目 / 79 条图片引用 / 75 个不同文件 |
+| 主包 | **159 个文件，1,959,857 字节**（约 1.87 MiB；余量 137,295 字节） |
+| 自动校验 | `npm test`：**52 / 52 通过**；`npm run validate`：4 业务 / 10 分类 / 19 项目 / 79 条图片引用 / 75 个不同文件 |
 | 开发者工具 | Stable 2.02.2608070、基础库 3.17.3，实际编译运行；390 / 375 / 320 关键首页、探索卡片、详情与联系弹窗已检查 |
 | 真机 | **未验证**；仅开发者工具模拟器 |
 | 搜索 / 多商家 | 搜索仍删除；没有多商家 |
@@ -34,6 +34,7 @@ P0.5.1 关键截图在本地 `.review-artifacts/p0.5.1/`（gitignored，不入�
 6. **按单张图片判断 reference**：build 为每个 ServiceItem 派生 `coverReference = images[0].reference === true`；探索项目卡与收藏卡角标改看 `item.coverReference`，不再判断 `businessId`。详情本来就按每张 `image.reference`。
 7. **详情首图来源信息**：首图下补 `参考素材 · 作者 / Pexels License`（条件 `product.gallery[0].author`），与后续图片的 credit 一致；首图左上保留「参考素材 · 非工作室实拍」。
 8. **联系弹窗内距**：WXML 新增真正的内容容器 `.contact__inner`；`.contact__panel` 改为 `left/right/bottom:16px` + `padding:0`，`.contact__inner` 为 `24px 24px 20px`（≤350px 为 `20px 20px 16px`），并加 `max-height: calc(100vh - 32px)` / 内部滚动保护。320 / 375 / 390 实测内容左边缘距内层 24/20px，无贴边或按钮挤压。
+10. **真机预览本地 WebP**：P0.5.1 把内容图改成了本地 `.webp`。官方 `image` 组件的 WebView 专用 `webp` 属性默认为 `false`（默认不解析本地 WebP，只支持网络资源），开发者工具会解码但真机可能不显示。已在 9 个内容 `<image>`（首页 hero/chapter/mood、项目 tile、详情 hero/shot、收藏封面、我的 colophon）加 `webp="{{true}}"`；未转图片、未改版式。同时把 `ignoreUploadUnusedFiles` / `ignoreDevUnusedFiles` 设为 false，并在 `packOptions.include` 加入 `assets/images` 文件夹，作为动态绑定图片不被无依赖分析误过滤的保险。
 9. **修正比例描述错误**：P0.5 文稿把 `.tile__media--compact { padding-top:82% }` 写成“4:5 观感”是不准确的——82% 是**高/宽比**，实际宽:高 ≈ 1.22:1（约 5:4 横向），不是 4:5 竖图。P0.5.1 已改正 README 与说明；P0.5 文档加 errata。
 
 ## 推荐体验
@@ -49,7 +50,7 @@ P0.5.1 关键截图在本地 `.review-artifacts/p0.5.1/`（gitignored，不入�
 ```bash
 npm run build:data   # JSON → miniprogram/data/*.js（19 个 serviceItems）
 npm run validate     # 业务/项目/图片/许可/provider 元数据校验
-npm test             # 51 项 Node 单测（含 P0.5.1 图片和弹窗结构）
+npm test             # 52 项 Node 单测（含 P0.5.1 图片和弹窗结构）
 npm run check        # validate + test
 ```
 
@@ -81,7 +82,7 @@ miniprogram/
   assets/images/products/*.webp  assets/images/editorial/*.webp
   styles/{tokens,business-tones}.wxss  utils/explore-target.js
 scripts/{build-data,validate-data}.js
-tests/                      51 项：project / four-business / favorites / product / editorial-gallery / p05 / p051
+tests/                      52 项：project / four-business / favorites / product / editorial-gallery / p05 / p051
 docs/                       P0.5 / P0.5.1 说明、素材、文件清单与历史文档
 ```
 

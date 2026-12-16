@@ -17,7 +17,7 @@
   </view>
 
   <view class="hero">
-    <image
+    <image webp="{{true}}"
       wx:if="{{!heroFailed}}"
       class="hero__image motion-photo motion-d2"
       src="{{editorial.hero.image}}"
@@ -108,7 +108,7 @@
           aria-label="打开{{item.name}}，{{item.itemCount}} 个项目"
         >
           <view class="chapter__media">
-            <image
+            <image webp="{{true}}"
               wx:if="{{!item.imageFailed}}"
               class="chapter__image"
               src="{{item.coverImage}}"
@@ -150,7 +150,7 @@
           aria-label="打开{{item.name}}，{{item.itemCount}} 个项目"
         >
           <view class="chapter__media">
-            <image
+            <image webp="{{true}}"
               wx:if="{{!item.imageFailed}}"
               class="chapter__image"
               src="{{item.coverImage}}"
@@ -208,7 +208,7 @@
       <text class="display-word home-display__word home-display__word--long line-slide line-slide--left line-delay-2">A COLOR STUDY</text>
     </view>
     <view class="mood__media">
-      <image
+      <image webp="{{true}}"
         wx:if="{{!moodFailed}}"
         class="mood__image"
         src="{{editorial.mood.image}}"

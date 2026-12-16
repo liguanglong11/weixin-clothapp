@@ -66,6 +66,25 @@ test('P0.5.1 25 张补充参考图均有逐图来源/许可，原 22 张 JPG 已
   assert.ok(mainBytes < 2_000_000, '为主包留出合理余量');
 });
 
+test('P0.5.1 真机预览资源：关闭 unused-files、强制包含 assets/images，并给本地 WebP 内容图加 webp 属性', () => {
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'project.config.json'), 'utf8'));
+  assert.equal(config.setting.ignoreUploadUnusedFiles, false);
+  assert.equal(config.setting.ignoreDevUnusedFiles, false);
+  assert.ok(config.packOptions.include.some((rule) => rule.type === 'folder' && rule.value === 'assets/images'));
+  assert.ok(config.miniprogramRoot === 'miniprogram/');
+  const expected = {
+    'components/product-tile/product-tile.wxml': 1,
+    'pages/home/home.wxml': 4,
+    'pages/detail/detail.wxml': 2,
+    'pages/favorites/favorites.wxml': 1,
+    'pages/profile/profile.wxml': 1
+  };
+  Object.keys(expected).forEach((file) => {
+    const tags = read(file).match(/<image\b[^>]*webp="\{\{true\}\}"[^>]*>/g) || [];
+    assert.equal(tags.length, expected[file], file + ' 的视觉图片需要 webp 属性');
+  });
+});
+
 test('P0.5.1 详情首图有 credit 行，联系卡片有真实内层容器与至少16px内距', () => {
   const detail = read('pages/detail/detail.wxml');
   const contactWxml = read('components/contact-sheet/contact-sheet.wxml');

@@ -22,7 +22,7 @@
         <text class="colophon__deck motion-rise motion-d3">一本关于穿衣、妆造、旅拍与手作的小书。</text>
       </view>
       <view class="colophon__plate motion-photo motion-d3">
-        <image
+        <image webp="{{true}}"
           wx:if="{{!coverFailed}}"
           class="colophon__plate-image"
           src="{{editorial.hero.image}}"
